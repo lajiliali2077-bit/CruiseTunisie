@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte d'événement : ligne de route à gauche (signature), type, titre, date, lieux, distance, remplissage. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Cruise.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/screen_gutter"
+    android:layout_marginBottom="@dimen/home_card_gap"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/space_8"
+        android:paddingTop="@dimen/space_16"
+        android:paddingEnd="@dimen/space_16"
+        android:paddingBottom="@dimen/space_16">
+
+        <!-- Rail de 24dp rempli par le code : point de départ, segments, étapes, anneau d'arrivée, ou épingle. -->
+        <LinearLayout
+            android:id="@+id/routeRail"
+            android:layout_width="@dimen/route_rail_width"
+            android:layout_height="0dp"
+            android:gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/place"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/title" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/tagSortie"
+            style="@style/Widget.Cruise.Chip.Tag.Sortie"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:text="@string/home_tag_sortie"
+            app:layout_constraintStart_toEndOf="@id/routeRail"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/tagCarMeet"
+            style="@style/Widget.Cruise.Chip.Tag.CarMeet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:text="@string/home_tag_car_meet"
+            android:visibility="gone"
+            app:layout_constraintStart_toEndOf="@id/routeRail"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/tagBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="end"
+            app:constraint_referenced_ids="tagSortie,tagCarMeet" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/tagBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="tagSortie,tagCarMeet" />
+
+        <!-- « En cours » (ambre) ou « Masqué » (admin). -->
+        <TextView
+            android:id="@+id/statusLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+            android:textColor="?attr/colorTextSecondary"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tagBottom"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tagBarrier"
+            tools:text="@string/home_hidden"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/joinedLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_joined"
+            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+            android:textColor="?attr/colorSuccess"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tagBottom"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:layout_marginTop="@dimen/space_8"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.Cruise.Title"
+            android:textColor="?attr/colorOnSurface"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/routeRail"
+            app:layout_constraintTop_toBottomOf="@id/tagBottom"
+            tools:text="Corniche de nuit jusqu'à Hammamet" />
+
+        <TextView
+            android:id="@+id/date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:textAppearance="@style/TextAppearance.Cruise.Label"
+            android:textColor="?attr/colorOnSurface"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/title"
+            app:layout_constraintTop_toBottomOf="@id/title"
+            tools:text="17 déc. 2026 à 19:30" />
+
+        <TextView
+            android:id="@+id/place"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.Cruise.Body"
+            android:textColor="?attr/colorTextSecondary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/title"
+            app:layout_constraintTop_toBottomOf="@id/date"
+            tools:text="Départ de Sidi Bou Saïd vers Hammamet" />
+
+        <TextView
+            android:id="@+id/distance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+            android:textColor="?attr/colorTextSecondary"
+            app:layout_constraintEnd_toStartOf="@id/capacityText"
+            app:layout_constraintStart_toStartOf="@id/title"
+            app:layout_constraintTop_toBottomOf="@id/place"
+            tools:text="À 12,5 km de toi" />
+
+        <TextView
+            android:id="@+id/capacityText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+            android:textColor="?attr/colorOnSurface"
+            app:layout_constraintBaseline_toBaselineOf="@id/distance"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="12 / 20 participants" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/capacityBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:importantForAccessibility="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/title"
+            app:layout_constraintTop_toBottomOf="@id/distance"
+            app:trackThickness="@dimen/home_capacity_track"
+            tools:progress="60" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

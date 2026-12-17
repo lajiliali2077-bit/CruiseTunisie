@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape 1 : deux grandes tuiles sélectionnables. Le rail de gauche reprend la ligne de route des cartes d'événement. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/space_8">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/typeSortieCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:checkable="true"
+        android:clickable="true"
+        android:focusable="true"
+        app:checkedIcon="@null">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="112dp"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_16"
+            android:paddingEnd="@dimen/space_16">
+
+            <LinearLayout
+                android:layout_width="@dimen/route_rail_width"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/space_12"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="no"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="@dimen/route_line_width"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/route_line_segment" />
+
+                <ImageView
+                    android:layout_width="@dimen/route_stop_size"
+                    android:layout_height="@dimen/route_stop_size"
+                    android:layout_marginVertical="@dimen/space_4"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/route_stop_dot" />
+
+                <View
+                    android:layout_width="@dimen/route_line_width"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/route_line_segment" />
+
+                <ImageView
+                    android:layout_width="@dimen/route_end_size"
+                    android:layout_height="@dimen/route_end_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/route_end_ring" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_type_sortie"
+                    android:textAppearance="@style/TextAppearance.Cruise.Title"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/create_event_type_sortie_hint"
+                    android:textAppearance="@style/TextAppearance.Cruise.Body"
+                    android:textColor="?attr/colorTextSecondary" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/typeMeetCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:checkable="true"
+        android:clickable="true"
+        android:focusable="true"
+        app:checkedIcon="@null">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="112dp"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_16"
+            android:paddingEnd="@dimen/space_16">
+
+            <FrameLayout
+                android:layout_width="@dimen/route_rail_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12">
+
+                <ImageView
+                    android:layout_width="@dimen/meet_pin_width"
+                    android:layout_height="@dimen/meet_pin_height"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/meet_pin" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_type_meet"
+                    android:textAppearance="@style/TextAppearance.Cruise.Title"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/create_event_type_meet_hint"
+                    android:textAppearance="@style/TextAppearance.Cruise.Body"
+                    android:textColor="?attr/colorTextSecondary" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/typeError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorError"
+        android:visibility="gone" />
+</LinearLayout>

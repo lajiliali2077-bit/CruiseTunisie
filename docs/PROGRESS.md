@@ -1,14 +1,17 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 5.1 IN PROGRESS (Phase 5 events)
-- Last done: Phase 4 done (groups, detail tabs, realtime chat text/photo/voice, voice room placeholder)
+- Phase/task: 6.1 IN PROGRESS (Phase 6 map, location, ongoing sortie)
+- Last done: Phase 5 done (events list/filter, wizard + OSRM, detail countdown + intents, admin cancel/hide)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-17 | Event queries have no startAt/hidden filters; past and hidden events filtered client-side by EventFilter | avoids composite indexes (SPEC §4)
+- 2026-12-17 | Organizer added as first participant on create | organizer counts in capacity
+- 2026-12-17 | Phase 8 to verify with emulator: events list query with groupIds array-contains-any vs rule groupIds.hasAny(user.groupIds) (no PERMISSION_DENIED seen on device) | rules proof of list queries
 - 2026-12-17 | Group join/leave/create use one Firestore WriteBatch (SDK offline queue) instead of PendingOps | rules need atomic group+member+users.groupIds changes
 - 2026-12-17 | Removed member keeps a stale users.groupIds entry (others cannot edit it) | may still see GROUPS-visibility events until they leave
 - 2026-12-17 | Voice note duration not stored (no field in data model); player reads it | stays on SPEC data model
@@ -75,13 +78,13 @@
 - [x] 4.5 Phase end: lint, smoke run, push
 
 ## Phase 5 — Events (§5.3)
-- [ ] 5.1 EventRepo + rules-shaped queries (PUBLIC + GROUPS array-contains-any)
-- [ ] 5.2 Home list: cards, tag colors, distance, capacity bar, sort/filter/search (EventFilter + tests)
-- [ ] 5.3 Creation wizard (type → details → date → map points → visibility → capacity) + EventValidator tests
-- [ ] 5.4 OsrmApi (HttpURLConnection) + ProgressBar + fallback straight lines
-- [ ] 5.5 Detail: map + path, CountDownTimer, participants, join/leave, implicit intents (maps, dial, sms, share, calendar)
-- [ ] 5.6 Admin cancel/hide event
-- [ ] 5.7 Phase end: lint, smoke run, push
+- [x] 5.1 EventRepo + rules-shaped queries (PUBLIC + GROUPS array-contains-any)
+- [x] 5.2 Home list: cards, tag colors, distance, capacity bar, sort/filter/search (EventFilter + tests)
+- [x] 5.3 Creation wizard (type → details → date → map points → visibility → capacity) + EventValidator tests
+- [x] 5.4 OsrmApi (HttpURLConnection) + ProgressBar + fallback straight lines
+- [x] 5.5 Detail: map + path, CountDownTimer, participants, join/leave, implicit intents (maps, dial, sms, share, calendar)
+- [x] 5.6 Admin cancel/hide event
+- [x] 5.7 Phase end: lint, smoke run, push
 
 ## Phase 6 — Map, location, ongoing sortie (§5.4)
 - [ ] 6.1 LocationTracker + LocationRepo (audience = friends ∪ group members, tests)

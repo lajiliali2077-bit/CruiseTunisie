@@ -9,11 +9,13 @@ import tn.cruisetunisie.data.local.AppPreferences
 import tn.cruisetunisie.data.remote.AuthDataSource
 import tn.cruisetunisie.data.remote.FirebaseAvailability
 import tn.cruisetunisie.data.remote.FirestoreDataSource
+import tn.cruisetunisie.data.remote.OsrmApi
 import tn.cruisetunisie.data.remote.media.CloudinaryMediaStorage
 import tn.cruisetunisie.data.remote.media.LocalMediaStorage
 import tn.cruisetunisie.data.remote.media.MediaStorage
 import tn.cruisetunisie.data.repo.AuthRepo
 import tn.cruisetunisie.data.repo.ChatRepo
+import tn.cruisetunisie.data.repo.EventRepo
 import tn.cruisetunisie.data.repo.FriendRepo
 import tn.cruisetunisie.data.repo.GroupRepo
 import tn.cruisetunisie.data.repo.UserRepo
@@ -43,6 +45,9 @@ class AppContainer(context: Context) {
     val firestore: FirestoreDataSource by lazy { FirestoreDataSource(firebase) }
     val authDataSource: AuthDataSource by lazy { AuthDataSource(firebase) }
 
+    /** OSRM road routing (public demo server, no key). */
+    val osrmApi: OsrmApi by lazy { OsrmApi() }
+
     /** Snapshot listeners Firestore -> Room, started at login and stopped at logout. */
     val remoteListeners: RemoteListeners by lazy { RemoteListeners(this) }
 
@@ -60,5 +65,6 @@ class AppContainer(context: Context) {
     val friendRepo: FriendRepo by lazy { FriendRepo(this) }
     val groupRepo: GroupRepo by lazy { GroupRepo(this) }
     val chatRepo: ChatRepo by lazy { ChatRepo(this) }
+    val eventRepo: EventRepo by lazy { EventRepo(this) }
     val demoSeeder: DemoSeeder by lazy { DemoSeeder(this) }
 }

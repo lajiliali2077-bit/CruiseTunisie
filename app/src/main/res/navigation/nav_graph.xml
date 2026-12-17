@@ -49,6 +49,34 @@
         android:name="tn.cruisetunisie.ui.home.HomeFragment"
         android:label="@string/tab_home">
         <deepLink app:uri="cruisetunisie://home" />
+        <action
+            android:id="@+id/action_homeFragment_to_createEventFragment"
+            app:destination="@id/createEventFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_eventDetailFragment"
+            app:destination="@id/eventDetailFragment" />
+    </fragment>
+
+    <!-- Events area (SPEC §5.3). -->
+    <fragment
+        android:id="@+id/createEventFragment"
+        android:name="tn.cruisetunisie.ui.events.create.CreateEventFragment"
+        android:label="@string/home_create_event">
+        <action
+            android:id="@+id/action_createEventFragment_to_eventDetailFragment"
+            app:destination="@id/eventDetailFragment"
+            app:popUpTo="@id/createEventFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/eventDetailFragment"
+        android:name="tn.cruisetunisie.ui.events.detail.EventDetailFragment"
+        android:label="@string/home_event_detail_label">
+        <argument
+            android:name="eventId"
+            app:argType="string" />
+        <deepLink app:uri="cruisetunisie://event/{eventId}" />
     </fragment>
 
     <fragment
@@ -94,6 +122,9 @@
         <action
             android:id="@+id/action_groupDetail_to_voiceRoom"
             app:destination="@id/voiceRoomFragment" />
+        <action
+            android:id="@+id/action_groupDetailFragment_to_eventDetailFragment"
+            app:destination="@id/eventDetailFragment" />
     </fragment>
 
     <fragment

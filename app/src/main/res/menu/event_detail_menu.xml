@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu de débordement du détail d'un événement : Waze, annulation (organisateur ou admin), masquage (admin). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_event_waze"
+        android:title="@string/event_detail_menu_waze"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_event_cancel"
+        android:title="@string/event_detail_menu_cancel"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_event_hide"
+        android:title="@string/event_detail_menu_hide"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_event_show"
+        android:title="@string/event_detail_menu_show"
+        android:visible="false"
+        app:showAsAction="never" />
+</menu>

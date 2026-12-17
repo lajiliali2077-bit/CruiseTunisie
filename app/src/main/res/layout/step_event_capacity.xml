@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape 6 : capacité (curseur 2–200) puis récapitulatif au format des cartes d'événement (rail de route). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/space_8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/capacityValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Cruise.Number.Large"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="20" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:layout_weight="1"
+            android:text="@string/create_event_capacity_caption"
+            android:textAppearance="@style/TextAppearance.Cruise.Body"
+            android:textColor="?attr/colorTextSecondary" />
+    </LinearLayout>
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/capacitySlider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:contentDescription="@string/create_event_capacity_description"
+        android:stepSize="1"
+        android:value="20"
+        android:valueFrom="2"
+        android:valueTo="200" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/create_event_capacity_hint"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary" />
+
+    <TextView
+        android:id="@+id/capacityError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorError"
+        android:visibility="gone" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_24"
+        android:accessibilityHeading="true"
+        android:text="@string/create_event_summary_title"
+        android:textAppearance="@style/TextAppearance.Cruise.Title"
+        android:textColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/summaryCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_16"
+            android:paddingEnd="@dimen/space_16">
+
+            <!-- Rail SORTIE : ligne rouge, un point ambre par arrêt (ajoutés dans le code), anneau d'arrivée. -->
+            <LinearLayout
+                android:id="@+id/summaryRouteRail"
+                android:layout_width="@dimen/route_rail_width"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/space_12"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="no"
+                android:orientation="vertical" />
+
+            <!-- Rail CAR_MEET : une seule épingle bleue. -->
+            <FrameLayout
+                android:id="@+id/summaryMeetRail"
+                android:layout_width="@dimen/route_rail_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/meet_pin_width"
+                    android:layout_height="@dimen/meet_pin_height"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/meet_pin" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/summaryTagSortie"
+                    style="@style/Widget.Cruise.Chip.Tag.Sortie"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_type_sortie" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/summaryTagMeet"
+                    style="@style/Widget.Cruise.Chip.Tag.CarMeet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/create_event_type_meet"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/summaryEventTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.Cruise.Title"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Balade du dimanche" />
+
+                <TextView
+                    android:id="@+id/summaryDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.Cruise.Body"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Départ le 17 déc. 2026 à 19:30" />
+
+                <TextView
+                    android:id="@+id/summaryMeeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:textAppearance="@style/TextAppearance.Cruise.Body"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="Rendez-vous : Les Berges du Lac" />
+
+                <TextView
+                    android:id="@+id/summaryStops"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cruise.Body"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="2 arrêts en route" />
+
+                <TextView
+                    android:id="@+id/summaryDestination"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cruise.Body"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="Arrivée : Port El Kantaoui" />
+
+                <TextView
+                    android:id="@+id/summaryRoute"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:textAppearance="@style/TextAppearance.Cruise.Number.Small"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="142 km, environ 1 h 55" />
+
+                <TextView
+                    android:id="@+id/summaryVisibility"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="Ouvert à toute la communauté" />
+
+                <TextView
+                    android:id="@+id/summaryCapacity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="20 places" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

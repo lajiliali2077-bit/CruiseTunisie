@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keeps the last event card above the extended FAB. -->
+    <dimen name="home_list_bottom_padding">96dp</dimen>
+    <!-- Gap between two event cards. -->
+    <dimen name="home_card_gap">12dp</dimen>
+    <!-- Capacity bar on event cards: thinner than the default 4dp track. -->
+    <dimen name="home_capacity_track">3dp</dimen>
+</resources>

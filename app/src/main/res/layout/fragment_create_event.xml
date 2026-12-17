@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Assistant « Nouvel événement » (SPEC §5.3) : en-tête d'étape + barre segmentée, une étape visible à la fois,
+     boutons Retour / Continuer en bas. L'étape « lieux » (carte) n'est pas dans le défilement. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical"
+    tools:context=".ui.events.create.CreateEventFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/createEventToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/create_event_back_description"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/create_event_title" />
+
+    <!-- En-tête d'étape -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_gutter"
+        android:paddingBottom="@dimen/space_12">
+
+        <TextView
+            android:id="@+id/stepCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Cruise.Label"
+            android:textColor="?attr/colorTextSecondary"
+            tools:text="Étape 2 sur 6" />
+
+        <TextView
+            android:id="@+id/stepTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:accessibilityHeading="true"
+            android:textAppearance="@style/TextAppearance.Cruise.Headline"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Donne-lui un nom" />
+
+        <!-- Barre segmentée : un segment par étape, rempli en rouge jusqu'à l'étape courante (construit dans le code). -->
+        <LinearLayout
+            android:id="@+id/stepSegments"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/route_line_width"
+            android:layout_marginTop="@dimen/space_12"
+            android:importantForAccessibility="no"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/bannedBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:text="@string/error_banned"
+            android:textAppearance="@style/TextAppearance.Cruise.Body"
+            android:textColor="?attr/colorError"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/formScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/space_24">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/stepType"
+                    layout="@layout/step_event_type" />
+
+                <include
+                    android:id="@+id/stepDetails"
+                    layout="@layout/step_event_details"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/stepDate"
+                    layout="@layout/step_event_date"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/stepVisibility"
+                    layout="@layout/step_event_visibility"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/stepCapacity"
+                    layout="@layout/step_event_capacity"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/stepPlaces"
+            layout="@layout/step_event_places"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stroke_hairline"
+        android:background="@drawable/bg_divider" />
+
+    <LinearLayout
+        android:id="@+id/wizardActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/screen_gutter"
+        android:paddingVertical="@dimen/space_12">
+
+        <Button
+            android:id="@+id/backButton"
+            style="@style/Widget.Cruise.Button.Ghost"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_12"
+            android:layout_weight="1"
+            android:text="@string/create_event_action_back" />
+
+        <Button
+            android:id="@+id/nextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:text="@string/create_event_action_next" />
+    </LinearLayout>
+</LinearLayout>

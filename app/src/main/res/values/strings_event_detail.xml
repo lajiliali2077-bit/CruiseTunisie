@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Détail d'un événement (SPEC §5.3). Français uniquement. -->
+<resources>
+    <string name="event_detail_back">Retour</string>
+    <string name="event_detail_not_found">Événement introuvable. Il a peut-être été supprimé, ou tu n\'y as pas accès.</string>
+
+    <!-- Carte -->
+    <string name="event_detail_map_hint">Toucher pour explorer la carte</string>
+    <string name="event_detail_map_enable">Activer la carte pour la déplacer et zoomer</string>
+
+    <!-- Bandeaux -->
+    <string name="event_detail_cancelled_banner">Cet événement a été annulé.</string>
+    <string name="event_detail_hidden_banner">Événement masqué : seuls les administrateurs le voient.</string>
+
+    <!-- En-tête -->
+    <string name="event_detail_tag_sortie">Sortie</string>
+    <string name="event_detail_tag_carmeet">Car meet</string>
+    <string name="event_detail_status_ongoing">En cours</string>
+    <string name="event_detail_organizer">Organisé par %1$s</string>
+
+    <!-- Compte à rebours -->
+    <string name="event_detail_countdown_label">Départ dans</string>
+    <string name="event_detail_countdown_days">%1$d j %2$s</string>
+    <string name="event_detail_phase_started">C\'est parti</string>
+    <string name="event_detail_phase_started_hint">Départ prévu à %1$s</string>
+    <string name="event_detail_phase_ongoing">En route</string>
+    <string name="event_detail_phase_ongoing_hint">L\'événement a commencé, rejoins le groupe.</string>
+    <string name="event_detail_phase_done">Terminé</string>
+    <string name="event_detail_phase_done_hint">Merci à tous les participants.</string>
+    <string name="event_detail_start">Démarrer la sortie</string>
+    <string name="event_detail_started">La sortie est lancée</string>
+
+    <!-- Actions -->
+    <string name="event_detail_action_route">Itinéraire</string>
+    <string name="event_detail_action_route_desc">Itinéraire vers le point de rendez-vous</string>
+    <string name="event_detail_action_call">Appeler</string>
+    <string name="event_detail_action_call_desc">Appeler l\'organisateur</string>
+    <string name="event_detail_action_sms">SMS</string>
+    <string name="event_detail_action_sms_desc">Envoyer un SMS à l\'organisateur</string>
+    <string name="event_detail_action_share">Partager</string>
+    <string name="event_detail_action_share_desc">Partager l\'événement</string>
+    <string name="event_detail_action_calendar">Agenda</string>
+    <string name="event_detail_action_calendar_desc">Ajouter l\'événement à l\'agenda</string>
+    <string name="event_detail_no_app">Aucune application installée ne peut ouvrir ce lien.</string>
+    <string name="event_detail_share_chooser">Partager l\'événement</string>
+    <string name="event_detail_share_subject">%1$s sur Cruise Tunisie</string>
+    <string name="event_detail_share_text">%1$s, le %2$s. Rendez-vous : %3$s. Tous les détails dans l\'app : %4$s</string>
+    <string name="event_detail_sms_body">Bonjour, à propos de « %1$s » : </string>
+    <string name="event_detail_calendar_description">%1$s\n\nOrganisé par %2$s sur Cruise Tunisie.</string>
+
+    <!-- Parcours -->
+    <string name="event_detail_section_route">Parcours</string>
+    <string name="event_detail_section_meet">Point de rendez-vous</string>
+    <string name="event_detail_distance_label">Distance</string>
+    <string name="event_detail_duration_label">Durée estimée</string>
+    <string name="event_detail_distance_km">%1$s km</string>
+    <string name="event_detail_distance_mi">%1$s mi</string>
+    <string name="event_detail_duration_hm">%1$d h %2$02d</string>
+    <string name="event_detail_duration_h">%1$d h</string>
+    <string name="event_detail_duration_min">%1$d min</string>
+    <string name="event_detail_stop_departure">Départ</string>
+    <string name="event_detail_stop_repos">Pause repos</string>
+    <string name="event_detail_stop_photo">Arrêt photo</string>
+    <string name="event_detail_stop_meet">Point de regroupement</string>
+    <string name="event_detail_stop_arrival">Arrivée</string>
+    <string name="event_detail_stop_carmeet">Lieu du car meet</string>
+
+    <!-- Description et participants -->
+    <string name="event_detail_section_about">À propos</string>
+    <string name="event_detail_section_participants">Participants</string>
+    <plurals name="event_detail_capacity">
+        <item quantity="one">%1$d inscrit sur %2$d</item>
+        <item quantity="many">%1$d inscrits sur %2$d</item>
+        <item quantity="other">%1$d inscrits sur %2$d</item>
+    </plurals>
+    <string name="event_detail_participants_empty">Personne n\'est encore inscrit.</string>
+    <plurals name="event_detail_participants_more">
+        <item quantity="one">et %d autre participant</item>
+        <item quantity="many">et %d autres participants</item>
+        <item quantity="other">et %d autres participants</item>
+    </plurals>
+    <string name="event_detail_badge_organizer">Organisateur</string>
+    <string name="event_detail_badge_me">Toi</string>
+
+    <!-- Inscription -->
+    <string name="event_detail_join">Je participe</string>
+    <string name="event_detail_leave">Me désinscrire</string>
+    <string name="event_detail_full">Complet</string>
+    <string name="event_detail_closed">Inscriptions fermées</string>
+    <string name="event_detail_full_hint">Toutes les places sont prises.</string>
+    <string name="event_detail_joined">Inscription confirmée, à bientôt sur la route.</string>
+    <string name="event_detail_left">Tu t\'es désinscrit.</string>
+
+    <!-- Menu et modération -->
+    <string name="event_detail_menu_waze">Ouvrir dans Waze</string>
+    <string name="event_detail_menu_cancel">Annuler l\'événement</string>
+    <string name="event_detail_menu_hide">Masquer</string>
+    <string name="event_detail_menu_show">Afficher</string>
+    <string name="event_detail_cancel_title">Annuler l\'événement ?</string>
+    <string name="event_detail_cancel_message">Les participants verront qu\'il est annulé. Cette action est définitive.</string>
+    <string name="event_detail_cancel_keep">Garder</string>
+    <string name="event_detail_cancel_confirm">Annuler l\'événement</string>
+    <string name="event_detail_cancelled_done">Événement annulé.</string>
+    <string name="event_detail_hidden_done">Événement masqué.</string>
+    <string name="event_detail_shown_done">Événement de nouveau visible.</string>
+</resources>

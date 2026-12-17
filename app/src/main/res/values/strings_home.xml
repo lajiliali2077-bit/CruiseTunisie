@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accueil : liste des sorties et car meets (SPEC §5.3). -->
+<resources>
+    <!-- Libellés de navigation -->
+    <string name="home_create_event">Créer une sortie</string>
+    <string name="home_event_detail_label">Événement</string>
+
+    <!-- En-tête -->
+    <string name="home_greeting">Salut %1$s</string>
+    <string name="home_greeting_anonymous">Salut</string>
+    <string name="home_subtitle">Les prochaines sorties et car meets qui te concernent</string>
+    <string name="home_search_hint">Rechercher un lieu, un titre</string>
+
+    <!-- Tri et filtres -->
+    <string name="home_sort_date">Date</string>
+    <string name="home_sort_distance">Distance</string>
+    <string name="home_sort_popularity">Popularité</string>
+    <string name="home_filters">Filtres</string>
+    <string name="home_filters_active">Filtres (%1$d)</string>
+    <string name="home_sort_distance_unavailable">Sans ta position, les événements restent classés par date.</string>
+
+    <!-- Carte d\'événement -->
+    <string name="home_tag_sortie">Sortie</string>
+    <string name="home_tag_car_meet">Car meet</string>
+    <string name="home_hidden">Masqué</string>
+    <string name="home_ongoing">En cours</string>
+    <string name="home_joined">Tu participes</string>
+    <string name="home_meeting">Départ de %1$s</string>
+    <string name="home_meeting_car_meet">Rendez-vous à %1$s</string>
+    <string name="home_route">Départ de %1$s vers %2$s</string>
+    <string name="home_distance_km">À %1$s km de toi</string>
+    <string name="home_distance_mi">À %1$s mi de toi</string>
+    <string name="home_distance_unknown">Distance inconnue</string>
+    <string name="home_full">Complet</string>
+    <plurals name="home_participants">
+        <item quantity="one">%1$d / %2$d participant</item>
+        <item quantity="many">%1$d / %2$d participants</item>
+        <item quantity="other">%1$d / %2$d participants</item>
+    </plurals>
+
+    <!-- États vides -->
+    <string name="home_empty_title">Aucun événement pour l\'instant</string>
+    <string name="home_empty_body">Lance la première sortie de la semaine, les membres de tes groupes la verront tout de suite.</string>
+    <string name="home_empty_filtered_title">Rien ne correspond à ces filtres</string>
+    <string name="home_empty_filtered_body">Élargis le rayon ou la période, ou repars de zéro.</string>
+    <string name="home_empty_reset">Effacer les filtres</string>
+
+    <!-- Localisation -->
+    <string name="home_location_title">Afficher la distance</string>
+    <string name="home_location_message">Cruise Tunisie utilise ta position approximative pour afficher la distance jusqu\'aux points de rendez-vous et trier par proximité. Elle n\'est pas partagée depuis cet écran.</string>
+    <string name="home_location_allow">Autoriser</string>
+    <string name="home_location_later">Plus tard</string>
+
+    <!-- Feuille de filtres -->
+    <string name="filters_title">Filtres</string>
+    <string name="filters_type">Type</string>
+    <string name="filters_visibility">Visibilité</string>
+    <string name="filters_visibility_all">Toutes</string>
+    <string name="filters_visibility_public">Publiques</string>
+    <string name="filters_visibility_groups">Mes groupes</string>
+    <string name="filters_period">Période</string>
+    <string name="filters_period_all">Toutes</string>
+    <string name="filters_period_today">Aujourd\'hui</string>
+    <string name="filters_period_week">Cette semaine</string>
+    <string name="filters_period_month">Ce mois-ci</string>
+    <string name="filters_radius">Limiter à un rayon autour de moi</string>
+    <string name="filters_radius_value_km">%1$s km</string>
+    <string name="filters_radius_value_mi">%1$s mi</string>
+    <string name="filters_radius_off">Désactivé</string>
+    <string name="filters_radius_hint">Sans ta position, le rayon n\'est pas appliqué.</string>
+    <string name="filters_reset">Réinitialiser</string>
+    <string name="filters_apply">Appliquer</string>
+</resources>

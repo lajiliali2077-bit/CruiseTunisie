@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Erreurs du dépôt des événements (EventRepo) et du calcul d'itinéraire (OsrmApi). -->
+    <string name="event_error_not_found">Cet événement n\'existe plus.</string>
+    <string name="event_error_full">Complet : il n\'y a plus de place pour cet événement.</string>
+    <string name="event_error_closed">Cet événement est terminé ou annulé.</string>
+    <string name="event_error_organizer_leave">Tu organises cet événement : tu peux l\'annuler, mais pas le quitter.</string>
+    <string name="event_error_route_points">Place au moins un point de départ et une destination.</string>
+    <string name="event_error_route_network">Impossible de calculer l\'itinéraire sans connexion.</string>
+    <string name="event_error_route_not_found">Aucune route praticable ne relie ces points.</string>
+    <string name="event_error_route_too_big">Trop d\'étapes pour calculer l\'itinéraire.</string>
+    <string name="event_error_route_busy">Le service d\'itinéraire est saturé. Réessaie dans un instant.</string>
+    <string name="event_error_route_failed">Le calcul de l\'itinéraire a échoué.</string>
+</resources>

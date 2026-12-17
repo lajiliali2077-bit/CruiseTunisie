@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Participant d'un événement : avatar ou initiales, nom, badge « Organisateur » ou « Toi ». -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/space_48"
+    android:paddingVertical="@dimen/space_8">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/participantAvatar"
+        style="@style/Widget.Cruise.Avatar"
+        android:layout_width="@dimen/avatar_small"
+        android:layout_height="@dimen/avatar_small"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/participantInitials"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintBottom_toBottomOf="@id/participantAvatar"
+        app:layout_constraintEnd_toEndOf="@id/participantAvatar"
+        app:layout_constraintStart_toStartOf="@id/participantAvatar"
+        app:layout_constraintTop_toTopOf="@id/participantAvatar"
+        tools:text="YB" />
+
+    <TextView
+        android:id="@+id/participantName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_12"
+        android:layout_marginEnd="@dimen/space_8"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/participantBadge"
+        app:layout_constraintStart_toEndOf="@id/participantAvatar"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Yassine Ben Salah" />
+
+    <com.google.android.material.chip.Chip
+        android:id="@+id/participantBadge"
+        style="@style/Widget.Cruise.Chip.Tag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Organisateur"
+        tools:visibility="visible" />
+</androidx.constraintlayout.widget.ConstraintLayout>

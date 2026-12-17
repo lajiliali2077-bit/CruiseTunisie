@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Assistant de création d'un événement (SPEC §5.3) : sortie ou car meet, en 6 étapes. -->
+<resources>
+    <string name="create_event_title">Nouvel événement</string>
+    <string name="create_event_back_description">Quitter la création</string>
+    <string name="create_event_step_counter">Étape %1$d sur %2$d</string>
+
+    <!-- Titres des étapes -->
+    <string name="create_event_step_type">Quel genre de rendez-vous ?</string>
+    <string name="create_event_step_details">Donne-lui un nom</string>
+    <string name="create_event_step_date">Quand part-on ?</string>
+    <string name="create_event_step_places_sortie">Trace l\'itinéraire</string>
+    <string name="create_event_step_places_meet">Choisis le lieu</string>
+    <string name="create_event_step_visibility">Qui peut le voir ?</string>
+    <string name="create_event_step_capacity">Combien de voitures ?</string>
+
+    <!-- Boutons -->
+    <string name="create_event_action_next">Continuer</string>
+    <string name="create_event_action_back">Retour</string>
+    <string name="create_event_action_publish">Publier</string>
+    <string name="create_event_action_publishing">Publication…</string>
+
+    <!-- Étape 1 : type -->
+    <string name="create_event_type_sortie">Sortie</string>
+    <string name="create_event_type_sortie_hint">Un convoi d\'un point de départ à une destination, avec des arrêts en route.</string>
+    <string name="create_event_type_meet">Car meet</string>
+    <string name="create_event_type_meet_hint">Un rassemblement à un seul endroit, sans itinéraire.</string>
+    <string name="create_event_type_changed">Arrêts et destination retirés : un car meet n\'a qu\'un seul lieu.</string>
+
+    <!-- Étape 2 : détails -->
+    <string name="create_event_title_hint">Titre</string>
+    <string name="create_event_title_helper">Par exemple : Balade du dimanche à Sidi Bou Saïd</string>
+    <string name="create_event_description_hint">Description (facultative)</string>
+    <string name="create_event_description_helper">Programme, tenue, conditions pour participer…</string>
+
+    <!-- Étape 3 : date et heure -->
+    <string name="create_event_date_label">Date</string>
+    <string name="create_event_time_label">Heure de départ</string>
+    <string name="create_event_date_pick">Choisir une date</string>
+    <string name="create_event_time_pick">Choisir l\'heure</string>
+    <string name="create_event_date_picker_title">Date de l\'événement</string>
+    <string name="create_event_time_picker_title">Heure de départ</string>
+    <string name="create_event_date_summary">Départ le %1$s</string>
+    <string name="create_event_date_note">Les participants verront un compte à rebours jusqu\'au départ.</string>
+
+    <!-- Étape 4 : lieux -->
+    <string name="create_event_map_description">Carte : appui long pour placer un point</string>
+    <string name="create_event_mode_meeting">Départ</string>
+    <string name="create_event_mode_stop">Arrêt</string>
+    <string name="create_event_mode_destination">Arrivée</string>
+    <string name="create_event_places_hint_meeting">Appui long sur la carte pour placer le point de rendez-vous.</string>
+    <string name="create_event_places_hint_stop">Appui long sur la carte pour ajouter un arrêt en route.</string>
+    <string name="create_event_places_hint_destination">Appui long sur la carte pour placer la destination.</string>
+    <string name="create_event_places_hint_meet">Appui long sur la carte pour placer le lieu du car meet.</string>
+    <string name="create_event_row_meeting">Rendez-vous</string>
+    <string name="create_event_row_meet">Lieu du car meet</string>
+    <string name="create_event_row_destination">Arrivée</string>
+    <string name="create_event_row_not_set">Pas encore placé</string>
+    <string name="create_event_stops_header">Arrêts en route</string>
+    <string name="create_event_stops_empty">Aucun arrêt. Ajoute une pause ou un spot photo si tu veux.</string>
+    <string name="create_event_stops_reorder_hint">Maintiens un arrêt pour changer l\'ordre.</string>
+    <string name="create_event_stop_remove">Retirer</string>
+    <string name="create_event_stop_remove_description">Retirer l\'arrêt %1$s</string>
+    <string name="create_event_stop_position">%1$d</string>
+    <string name="create_event_route_computing">Calcul de l\'itinéraire…</string>
+    <string name="create_event_route_summary">%1$s km, environ %2$s</string>
+    <string name="create_event_route_fallback">Itinéraire approximatif (hors ligne)</string>
+    <string name="create_event_duration_hours">%1$d h %2$02d</string>
+    <string name="create_event_duration_minutes">%1$d min</string>
+
+    <!-- Dialogue « nommer le point » -->
+    <string name="create_event_dialog_meeting_title">Point de rendez-vous</string>
+    <string name="create_event_dialog_meet_title">Lieu du car meet</string>
+    <string name="create_event_dialog_stop_title">Nouvel arrêt</string>
+    <string name="create_event_dialog_destination_title">Destination</string>
+    <string name="create_event_dialog_label_hint">Nom du lieu</string>
+    <string name="create_event_dialog_kind_label">Type d\'arrêt</string>
+    <string name="create_event_dialog_confirm">Placer</string>
+    <string name="create_event_default_meeting">Point de rendez-vous</string>
+    <string name="create_event_default_stop">Arrêt %1$d</string>
+    <string name="create_event_default_destination">Destination</string>
+    <string name="create_event_kind_repos">Pause</string>
+    <string name="create_event_kind_photo">Spot photo</string>
+    <string name="create_event_kind_meet">Regroupement</string>
+
+    <!-- Étape 5 : visibilité -->
+    <string name="create_event_visibility_public">Publique</string>
+    <string name="create_event_visibility_public_hint">Visible par toute la communauté Cruise Tunisie.</string>
+    <string name="create_event_visibility_groups">Mes groupes</string>
+    <string name="create_event_visibility_groups_hint">Visible seulement par les membres des groupes choisis.</string>
+    <string name="create_event_groups_header">Groupes concernés</string>
+    <string name="create_event_groups_empty">Tu n\'es membre d\'aucun groupe pour le moment.</string>
+
+    <!-- Étape 6 : capacité et récapitulatif -->
+    <string name="create_event_capacity_caption">voitures au maximum, organisateur compris</string>
+    <string name="create_event_capacity_description">Nombre de places</string>
+    <string name="create_event_capacity_hint">Entre 2 et 200 voitures.</string>
+    <string name="create_event_summary_title">Récapitulatif</string>
+    <string name="create_event_summary_meeting">Rendez-vous : %1$s</string>
+    <string name="create_event_summary_destination">Arrivée : %1$s</string>
+    <string name="create_event_summary_public">Ouvert à toute la communauté</string>
+    <plurals name="create_event_summary_stops">
+        <item quantity="one">%d arrêt en route</item>
+        <item quantity="many">%d arrêts en route</item>
+        <item quantity="other">%d arrêts en route</item>
+    </plurals>
+    <plurals name="create_event_summary_groups">
+        <item quantity="one">Réservé à %d groupe</item>
+        <item quantity="many">Réservé à %d groupes</item>
+        <item quantity="other">Réservé à %d groupes</item>
+    </plurals>
+    <plurals name="create_event_summary_capacity">
+        <item quantity="one">%d place</item>
+        <item quantity="many">%d places</item>
+        <item quantity="other">%d places</item>
+    </plurals>
+
+    <!-- Erreurs de validation -->
+    <string name="create_event_error_type">Choisis un type d\'événement.</string>
+    <string name="create_event_error_title_required">Le titre est obligatoire.</string>
+    <string name="create_event_error_title_long">%1$d caractères maximum.</string>
+    <string name="create_event_error_description_long">%1$d caractères maximum.</string>
+    <string name="create_event_error_date_required">Choisis une date et une heure.</string>
+    <string name="create_event_error_date_past">Le départ doit être dans le futur.</string>
+    <string name="create_event_error_meeting_required">Place le point de rendez-vous sur la carte.</string>
+    <string name="create_event_error_destination_required">Une sortie a besoin d\'une destination.</string>
+    <string name="create_event_error_car_meet_route">Un car meet se tient à un seul endroit : retire les arrêts et la destination.</string>
+    <string name="create_event_error_groups_required">Choisis au moins un groupe.</string>
+    <string name="create_event_error_capacity">La capacité doit être comprise entre %1$d et %2$d.</string>
+    <string name="create_event_error_wait_route">Patiente, l\'itinéraire est en cours de calcul.</string>
+    <string name="create_event_error_session">Session expirée. Reconnecte-toi.</string>
+</resources>

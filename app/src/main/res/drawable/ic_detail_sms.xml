@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?attr/colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- SMS: speech bubble with two lines. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.5,5.6C4.5,4.7 5.2,4 6.1,4L17.9,4C18.8,4 19.5,4.7 19.5,5.6L19.5,14.4C19.5,15.3 18.8,16 17.9,16L10.4,16L6.5,19.6L6.5,16L6.1,16C5.2,16 4.5,15.3 4.5,14.4Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8.5,8.6L15.5,8.6M8.5,11.6L13,11.6" />
+</vector>

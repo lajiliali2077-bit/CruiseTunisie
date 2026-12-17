@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape 4 : carte osmdroid (appui long = placer un point) puis panneau : mode, rendez-vous, arrêts réordonnables,
+     destination et résumé de l'itinéraire OSRM. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.1">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/placesMap"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/create_event_map_description" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/routeProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:contentDescription="@string/create_event_route_computing"
+            android:indeterminate="true"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/placesPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="?attr/colorSurface"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/space_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_gutter"
+            android:paddingTop="@dimen/space_12">
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/placeModeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button
+                    android:id="@+id/modeMeeting"
+                    style="@style/Widget.Cruise.Button.Ghost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/create_event_mode_meeting" />
+
+                <Button
+                    android:id="@+id/modeStop"
+                    style="@style/Widget.Cruise.Button.Ghost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/create_event_mode_stop" />
+
+                <Button
+                    android:id="@+id/modeDestination"
+                    style="@style/Widget.Cruise.Button.Ghost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/create_event_mode_destination" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                android:id="@+id/placesHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                android:textColor="?attr/colorTextSecondary"
+                tools:text="@string/create_event_places_hint_meeting" />
+
+            <TextView
+                android:id="@+id/placesError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:textAppearance="@style/TextAppearance.Cruise.Body"
+                android:textColor="?attr/colorError"
+                android:visibility="gone" />
+
+            <!-- Rendez-vous -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="@dimen/route_rail_width"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/meetingIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/meetingRowLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/create_event_row_meeting"
+                        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                        android:textColor="?attr/colorTextSecondary" />
+
+                    <TextView
+                        android:id="@+id/meetingValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="Station Total, Les Berges du Lac" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Arrêts (SORTIE seulement) -->
+            <LinearLayout
+                android:id="@+id/stopsSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:accessibilityHeading="true"
+                    android:text="@string/create_event_stops_header"
+                    android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/stopsHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="@string/create_event_stops_empty" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/stopsList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_waypoint" />
+            </LinearLayout>
+
+            <!-- Destination (SORTIE seulement) -->
+            <LinearLayout
+                android:id="@+id/destinationRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="@dimen/route_rail_width"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="@dimen/route_end_size"
+                        android:layout_height="@dimen/route_end_size"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/route_end_ring" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/create_event_row_destination"
+                        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                        android:textColor="?attr/colorTextSecondary" />
+
+                    <TextView
+                        android:id="@+id/destinationValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="Port El Kantaoui" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Itinéraire calculé -->
+            <LinearLayout
+                android:id="@+id/routeSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/routeSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cruise.Number.Small"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="142 km, environ 1 h 55" />
+
+                <TextView
+                    android:id="@+id/routeNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="@string/create_event_route_fallback" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

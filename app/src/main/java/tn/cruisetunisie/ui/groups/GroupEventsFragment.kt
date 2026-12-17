@@ -5,6 +5,7 @@ import android.view.View
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import tn.cruisetunisie.R
 import tn.cruisetunisie.core.BaseFragment
 import tn.cruisetunisie.core.DateFormats
@@ -29,6 +30,7 @@ class GroupEventsFragment : BaseFragment<FragmentGroupEventsBinding>(FragmentGro
         inflate = ItemGroupEventBinding::inflate,
         sameItem = { a, b -> a.id == b.id },
         bind = { b, event, _ -> bindEvent(b, event) },
+        onClick = { openEvent(it.id) },
     )
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -53,6 +55,14 @@ class GroupEventsFragment : BaseFragment<FragmentGroupEventsBinding>(FragmentGro
         b.date.text = DateFormats.formatDateTime(event.startAt)
         b.meeting.isVisible = event.meetingLabel.isNotBlank()
         b.meeting.text = ctx.getString(R.string.group_events_meeting, event.meetingLabel)
+    }
+
+    /** The nav destination is the parent GroupDetailFragment, so the group detail action is used. */
+    private fun openEvent(eventId: String) {
+        val nav = findNavController()
+        if (nav.currentDestination?.id == R.id.groupDetailFragment) {
+            nav.navigate(GroupDetailFragmentDirections.actionGroupDetailFragmentToEventDetailFragment(eventId))
+        }
     }
 
     companion object {

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un arrêt de sortie dans l'assistant : rail rouge + point ambre, numéro, nom, type, bouton Retirer.
+     Appui long sur la ligne pour la déplacer (ItemTouchHelper). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorSurface"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:layout_width="@dimen/route_rail_width"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no">
+
+        <View
+            android:layout_width="@dimen/route_line_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/route_line_segment" />
+
+        <ImageView
+            android:layout_width="@dimen/route_stop_size"
+            android:layout_height="@dimen/route_stop_size"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/route_stop_dot" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/waypointPosition"
+        android:layout_width="@dimen/space_24"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_12"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Cruise.Number.Small"
+        android:textColor="?attr/colorAccentAmber"
+        tools:text="1" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_8"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="@dimen/space_8">
+
+        <TextView
+            android:id="@+id/waypointLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Café du port" />
+
+        <TextView
+            android:id="@+id/waypointKind"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+            android:textColor="?attr/colorTextSecondary"
+            tools:text="Pause" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/waypointRemove"
+        style="@style/Widget.Cruise.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/create_event_stop_remove" />
+</LinearLayout>

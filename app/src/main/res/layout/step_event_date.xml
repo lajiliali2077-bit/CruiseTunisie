@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape 3 : date (MaterialDatePicker) et heure (MaterialTimePicker, 24 h), résumé en français. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/space_8">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/create_event_date_label"
+        android:textAppearance="@style/TextAppearance.Cruise.Label"
+        android:textColor="?attr/colorTextSecondary" />
+
+    <Button
+        android:id="@+id/pickDateButton"
+        style="@style/Widget.Cruise.Button.Ghost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:gravity="start|center_vertical"
+        android:text="@string/create_event_date_pick"
+        tools:text="17 déc. 2026" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/create_event_time_label"
+        android:textAppearance="@style/TextAppearance.Cruise.Label"
+        android:textColor="?attr/colorTextSecondary" />
+
+    <Button
+        android:id="@+id/pickTimeButton"
+        style="@style/Widget.Cruise.Button.Ghost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:gravity="start|center_vertical"
+        android:text="@string/create_event_time_pick"
+        tools:text="19:30" />
+
+    <TextView
+        android:id="@+id/dateSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_24"
+        android:textAppearance="@style/TextAppearance.Cruise.Title"
+        android:textColor="?attr/colorOnSurface"
+        android:visibility="gone"
+        tools:text="Départ le 17 déc. 2026 à 19:30"
+        tools:visibility="visible" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:text="@string/create_event_date_note"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary" />
+
+    <TextView
+        android:id="@+id/dateError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorError"
+        android:visibility="gone" />
+</LinearLayout>

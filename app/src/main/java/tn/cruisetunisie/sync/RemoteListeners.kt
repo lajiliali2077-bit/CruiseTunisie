@@ -12,9 +12,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import tn.cruisetunisie.AppContainer
+import tn.cruisetunisie.data.local.entities.EventEntity
 import tn.cruisetunisie.data.local.entities.GroupEntity
 import tn.cruisetunisie.data.local.entities.MessageEntity
+import tn.cruisetunisie.data.local.entities.Role
 import tn.cruisetunisie.data.local.entities.UserEntity
+import tn.cruisetunisie.data.remote.mappers.groupIds
+import tn.cruisetunisie.data.remote.mappers.toEventEntity
 import tn.cruisetunisie.data.remote.mappers.toFriendshipEntity
 import tn.cruisetunisie.data.remote.mappers.toGroupEntity
 import tn.cruisetunisie.data.remote.mappers.toGroupMemberEntity
@@ -29,6 +33,9 @@ import tn.cruisetunisie.data.remote.mappers.toUserEntity
  * Listens to: my profile, my friendships and the profiles of my friends and requesters (phase 3);
  * my groups (memberIds array-contains me) and, for each of them, its members and its last 100 messages
  * (phase 4). Per-group listeners are attached when I join and detached when I leave.
+ * Events (phase 5): the query shapes accepted by firestore.rules (PUBLIC, my groups by chunks of 10,
+ * organizer, participant), or the whole collection for the admin; the "my groups" listeners follow
+ * users/{uid}.groupIds (the list the rules check) and are re-attached when it changes.
  * Later phases add their listeners in [start] through [register] (events, posts, locations).
  */
 class RemoteListeners(private val container: AppContainer) {
@@ -54,6 +61,16 @@ class RemoteListeners(private val container: AppContainer) {
 
     private var currentUid: String? = null
 
+    /** Event listeners that do not depend on my groups (or the single admin listener). */
+    private val eventListeners = mutableListOf<ListenerRegistration>()
+
+    /** "Events of my groups" listeners, one per chunk of 10 group ids. */
+    private val eventGroupListeners = mutableListOf<ListenerRegistration>()
+
+    /** Role and group ids the event listeners were built for (null = not attached yet). */
+    private var eventsAsAdmin: Boolean? = null
+    private var eventGroupIds: List<String>? = null
+
     /** Bumped on stop(): late callbacks from a previous session must not write into Room after logout. */
     @Volatile
     private var generation = 0
@@ -70,6 +87,7 @@ class RemoteListeners(private val container: AppContainer) {
     private val friendshipDao get() = container.db.friendshipDao()
     private val groupDao get() = container.db.groupDao()
     private val messageDao get() = container.db.messageDao()
+    private val eventDao get() = container.db.eventDao()
 
     @Synchronized
     fun start(uid: String) {
@@ -79,7 +97,12 @@ class RemoteListeners(private val container: AppContainer) {
         currentUid = uid
 
         register(db.collection(USERS).document(uid).addSnapshotListener { snap, error ->
-            if (error == null && snap != null) onUserDoc(snap)
+            if (error == null && snap != null) {
+                onUserDoc(snap)
+                // My role and users/{uid}.groupIds decide which event queries the rules accept.
+                val role = snap.toUserEntity()?.role
+                if (role != null) syncEventListeners(uid, role == Role.ADMIN, snap.groupIds())
+            }
         })
 
         register(
@@ -106,6 +129,12 @@ class RemoteListeners(private val container: AppContainer) {
         peopleListeners.clear()
         groupListeners.values.forEach { it.remove() }
         groupListeners.clear()
+        eventListeners.forEach { it.remove() }
+        eventListeners.clear()
+        eventGroupListeners.forEach { it.remove() }
+        eventGroupListeners.clear()
+        eventsAsAdmin = null
+        eventGroupIds = null
         currentUid = null
         generation++
     }
@@ -280,6 +309,59 @@ class RemoteListeners(private val container: AppContainer) {
             .forEach { callback(it) }
     }
 
+    // ---------------------------------------------------------------- events
+
+    /**
+     * (Re)attaches the event listeners for my role and my group ids. Nothing changes when both are the same
+     * as last time, so a profile edit does not restart them.
+     */
+    @Synchronized
+    private fun syncEventListeners(myUid: String, admin: Boolean, groupIds: List<String>) {
+        if (currentUid != myUid) return
+        val events = db.collection(EVENTS)
+        if (eventsAsAdmin != admin) {
+            eventListeners.forEach { it.remove() }
+            eventListeners.clear()
+            eventGroupListeners.forEach { it.remove() }
+            eventGroupListeners.clear()
+            eventGroupIds = null
+            eventsAsAdmin = admin
+            val queries = if (admin) {
+                listOf<Query>(events)
+            } else {
+                listOf(
+                    events.whereEqualTo("visibility", "PUBLIC"),
+                    events.whereEqualTo("organizerId", myUid),
+                    events.whereArrayContains("participantIds", myUid),
+                )
+            }
+            queries.forEach { q ->
+                eventListeners += q.addSnapshotListener { snap, e -> if (e == null && snap != null) onEvents(snap) }
+            }
+        }
+        if (admin) return // the admin listener already covers every event
+
+        val ids = groupIds.distinct().sorted()
+        if (ids == eventGroupIds) return
+        eventGroupListeners.forEach { it.remove() }
+        eventGroupListeners.clear()
+        eventGroupIds = ids
+        ids.chunked(ARRAY_ANY_CHUNK).forEach { chunk ->
+            eventGroupListeners += events.whereArrayContainsAny("groupIds", chunk)
+                .addSnapshotListener { snap, e -> if (e == null && snap != null) onEvents(snap) }
+        }
+    }
+
+    /**
+     * Events are only upserted (last-write-wins): a REMOVED change usually means the event left this query
+     * (I left it, it became private...), not that it was deleted.
+     */
+    private fun onEvents(snap: QuerySnapshot) {
+        val remote = snap.documents.mapNotNull { it.toEventEntity() }
+        if (remote.isEmpty()) return
+        writeRoom { remote.forEach { upsertEventIfNewer(it) } }
+    }
+
     // ---------------------------------------------------------------- Room helpers
 
     private fun writeRoom(block: suspend () -> Unit) {
@@ -298,6 +380,11 @@ class RemoteListeners(private val container: AppContainer) {
     private suspend fun upsertUserIfNewer(remote: UserEntity) {
         val local = userDao.getById(remote.uid)
         if (local == null || remote.updatedAt >= local.updatedAt) userDao.upsert(remote)
+    }
+
+    private suspend fun upsertEventIfNewer(remote: EventEntity) {
+        val local = eventDao.getById(remote.id)
+        if (local == null || remote.updatedAt >= local.updatedAt) eventDao.upsert(remote)
     }
 
     private suspend fun upsertGroupIfNewer(remote: GroupEntity) {
@@ -334,5 +421,7 @@ class RemoteListeners(private val container: AppContainer) {
         const val MEMBERS = "members"
         const val MESSAGES = "messages"
         const val MESSAGES_LIMIT = 100L
+        const val EVENTS = "events"
+        const val ARRAY_ANY_CHUNK = 10
     }
 }
