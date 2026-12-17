@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran Réglages (préférences DataStore, SPEC §5.5). -->
+<resources>
+    <string name="settings_title">Réglages</string>
+    <string name="settings_back">Retour</string>
+
+    <string name="settings_section_display">Affichage</string>
+    <string name="settings_dark_theme">Thème sombre</string>
+    <string name="settings_dark_theme_summary">Plus reposant pour les sorties de nuit.</string>
+
+    <string name="settings_section_position">Position</string>
+    <string name="settings_ghost_mode">Mode fantôme</string>
+    <string name="settings_ghost_mode_summary">Tu n\'envoies plus ta position : tes amis et tes groupes ne te voient plus sur la carte. Tu vois toujours la leur.</string>
+    <string name="settings_radius">Rayon par défaut</string>
+    <string name="settings_radius_summary">Distance utilisée pour afficher les événements autour de toi.</string>
+
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_notifications">Recevoir les notifications</string>
+    <string name="settings_notifications_denied">Notifications refusées. Tu peux les autoriser dans les réglages du téléphone.</string>
+    <string name="settings_notifications_summary">Rappels de sorties, messages de groupe et demandes d\'amis.</string>
+
+    <string name="settings_section_units">Unités</string>
+    <string name="settings_units_km">Kilomètres</string>
+    <string name="settings_units_miles">Miles</string>
+    <string name="settings_units_summary">Pour les distances et le rayon.</string>
+
+    <string name="settings_distance_km">%1$s km</string>
+    <string name="settings_distance_miles">%1$s mi</string>
+</resources>

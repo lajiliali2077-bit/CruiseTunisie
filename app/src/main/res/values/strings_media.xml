@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Envoi de photos, vidéos et messages vocaux (MediaStorage). -->
+    <string name="error_upload_failed">L\'envoi du fichier a échoué. Réessaie.</string>
+    <string name="error_media_unreadable">Impossible de lire ce fichier.</string>
+    <string name="error_media_image_too_large">Photo trop lourde : 10 Mo maximum.</string>
+    <string name="error_media_video_too_large">Fichier trop lourd : 100 Mo maximum.</string>
+    <string name="error_capture_failed">Impossible de préparer l\'appareil photo.</string>
+</resources>

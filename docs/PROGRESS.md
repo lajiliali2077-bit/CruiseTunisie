@@ -1,14 +1,17 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 3.0 IN PROGRESS (Phase 3 profile/friends/settings)
-- Last done: Phase 2 done: design system (docs/DESIGN.md), auth+demo login OK on device, seed (Room sync + Firestore background), rules deployed
+- Phase/task: 4.1 IN PROGRESS (Phase 4 groups & chat)
+- Last done: Phase 3 done (profile, friends, settings, media, listeners; Saira font via Saira width=87.5)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-17 | Display font requested as Saira width 87.5 (semi-condensed) via provider | "Saira Semi Condensed" family did not resolve through the GMS font provider
+- 2026-12-17 | Friend writes: Room + direct Firestore (5 s), fallback PendingOp; possible duplicate push is idempotent or dropped after 5 tries | realtime for the other user + offline support
+- 2026-12-17 | Toolbar text actions forced to sentence case (actionMenuTextAppearance) | owner: no generic all-caps look
 - 2026-12-17 | Demo seed: Room awaited, Firestore part in background (appScope), parallel per section; group joins sequential | login was ~40 s with sequential round trips
 - 2026-12-17 | OWNER: brand identity navy blue + red (dark bg #0A1428, red #E10600); sleek, original design system in docs/DESIGN.md | owner request, overrides SPEC black/charcoal
 - 2026-12-17 | users.groupIds mirrors group membership (appended last + existsAfter member doc in rules) | lets rules authorize GROUPS events queries without per-group loops
@@ -53,12 +56,12 @@
 - [x] 2.8 Phase end: lint, smoke run, push
 
 ## Phase 3 — Profile, friends, preferences (§5.5)
-- [ ] 3.0 Design fix: Saira Semi Condensed display font not rendering (provider fetch) — verify/fix
-- [ ] 3.1 Profile screen (avatar camera/gallery, bio, car, stats) + edit
-- [ ] 3.2 MediaStorage (Cloudinary unsigned + Local fallback) with progress
-- [ ] 3.3 Friends: search by username, requests send/accept/decline, list sorted (active/alpha) + tests
-- [ ] 3.4 Settings (DataStore): theme, ghost mode, radius, notifications, units
-- [ ] 3.5 Phase end: lint, smoke run, push
+- [x] 3.0 Design fix: Saira Semi Condensed display font not rendering (provider fetch) — verify/fix
+- [x] 3.1 Profile screen (avatar camera/gallery, bio, car, stats) + edit
+- [x] 3.2 MediaStorage (Cloudinary unsigned + Local fallback) with progress
+- [x] 3.3 Friends: search by username, requests send/accept/decline, list sorted (active/alpha) + tests
+- [x] 3.4 Settings (DataStore): theme, ghost mode, radius, notifications, units
+- [x] 3.5 Phase end: lint, smoke run, push
 
 ## Phase 4 — Groups and chat (§5.2)
 - [ ] 4.1 GroupRepo: create, public list + search, join by code, leave, members (promote/remove), share code intent

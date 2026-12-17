@@ -77,6 +77,59 @@
         android:name="tn.cruisetunisie.ui.profile.ProfileFragment"
         android:label="@string/tab_profile">
         <deepLink app:uri="cruisetunisie://profile" />
+        <action
+            android:id="@+id/action_profile_to_editProfile"
+            app:destination="@id/editProfileFragment" />
+        <action
+            android:id="@+id/action_profile_to_friends"
+            app:destination="@id/friendsFragment" />
+        <action
+            android:id="@+id/action_profile_to_settings"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_profile_to_admin"
+            app:destination="@id/adminFragment" />
+        <action
+            android:id="@+id/action_profile_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
     </fragment>
+
+    <!-- Profile area (SPEC §5.5). -->
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="tn.cruisetunisie.ui.profile.EditProfileFragment"
+        android:label="@string/profile_edit_title" />
+
+    <fragment
+        android:id="@+id/friendsFragment"
+        android:name="tn.cruisetunisie.ui.friends.FriendsFragment"
+        android:label="@string/profile_action_friends">
+        <deepLink app:uri="cruisetunisie://friends" />
+        <action
+            android:id="@+id/action_friends_to_userProfile"
+            app:destination="@id/userProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/userProfileFragment"
+        android:name="tn.cruisetunisie.ui.profile.UserProfileFragment"
+        android:label="@string/tab_profile">
+        <argument
+            android:name="uid"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="tn.cruisetunisie.ui.settings.SettingsFragment"
+        android:label="@string/profile_action_settings" />
+
+    <!-- Admin dashboard: placeholder until Phase 8 (SPEC §5.7). -->
+    <fragment
+        android:id="@+id/adminFragment"
+        android:name="tn.cruisetunisie.ui.admin.AdminFragment"
+        android:label="@string/profile_action_admin" />
 
 </navigation>

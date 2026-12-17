@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The member's car as a registration plate (inspired by the Tunisian black plate): deep background,
+    light border, model large on the left, year in tabular figures behind a vertical rule on the right.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/carSectionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/profile_car_section_mine"
+        android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+        android:textColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/plateCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        app:cardBackgroundColor="?android:attr/colorBackground"
+        app:strokeColor="?attr/colorOnSurface"
+        app:strokeWidth="@dimen/stroke_hairline">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/carPhotoFrame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/carPhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="?attr/colorSurfaceRaised"
+                    android:contentDescription="@string/profile_car_photo_desc"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintDimensionRatio="16:9"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_16">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/carBrandText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Cruise.Label"
+                        android:textColor="?attr/colorTextSecondary"
+                        tools:text="Volkswagen" />
+
+                    <TextView
+                        android:id="@+id/carModelText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Cruise.Headline"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="Golf 7 GTI" />
+
+                    <TextView
+                        android:id="@+id/carColorText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                        android:textColor="?attr/colorTextSecondary"
+                        tools:text="Couleur blanc pur" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="@dimen/stroke_hairline"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/space_16"
+                    android:background="?attr/colorOutline" />
+
+                <TextView
+                    android:id="@+id/carYearText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cruise.Number"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="2016" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/carEmptyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:text="@string/profile_car_empty"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorTextSecondary"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/carAddButton"
+        style="@style/Widget.Cruise.Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:text="@string/profile_car_add"
+        android:visibility="gone" />
+</LinearLayout>

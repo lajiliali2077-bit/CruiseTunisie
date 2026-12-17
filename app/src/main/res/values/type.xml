@@ -96,4 +96,8 @@
         <item name="android:textSize">12sp</item>
         <item name="lineHeight">16sp</item>
     </style>
+    <style name="TextAppearance.Cruise.MenuAction" parent="TextAppearance.Cruise.Label">
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+    </style>
 </resources>

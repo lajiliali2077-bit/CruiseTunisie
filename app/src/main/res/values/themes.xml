@@ -45,6 +45,8 @@
 
     <!-- Shared typography, shapes and component defaults (identical in light and dark). -->
     <style name="Theme.Cruise.Components" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Toolbar text actions in sentence case (no all-caps). -->
+        <item name="actionMenuTextAppearance">@style/TextAppearance.Cruise.MenuAction</item>
         <item name="fontFamily">@font/albert_sans</item>
         <item name="android:fontFamily">@font/albert_sans</item>
 

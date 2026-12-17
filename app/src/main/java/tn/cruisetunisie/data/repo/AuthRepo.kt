@@ -183,6 +183,7 @@ class AuthRepo(private val container: AppContainer) {
     }
 
     suspend fun logout(): Unit = withContext(Dispatchers.IO) {
+        container.remoteListeners.stop() // detach before signing out (no PERMISSION_DENIED callbacks)
         auth.signOut()
         container.prefs.setSession(null, null)
         container.db.clearUserData()
@@ -190,8 +191,10 @@ class AuthRepo(private val container: AppContainer) {
 
     // ---------------------------------------------------------------- helpers
 
+    /** Every successful login / signup / demo login / restore goes through here: also starts the listeners. */
     private suspend fun saveSession(user: UserEntity) {
         container.prefs.setSession(user.uid, user.role.name)
+        container.remoteListeners.start(user.uid)
     }
 
     private suspend fun findLocalByEmail(email: String): UserEntity? =

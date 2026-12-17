@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil, modification du profil, profil d'un autre membre, écran Administration provisoire (SPEC §5.5). -->
+<resources>
+    <!-- Mon profil -->
+    <string name="profile_username_format">\@%1$s</string>
+    <string name="profile_bio_empty">Pas encore de bio.</string>
+    <string name="profile_avatar_desc">Photo de profil</string>
+    <string name="profile_banned_banner">Ton compte est suspendu : tu peux consulter l\'application mais plus rien publier.</string>
+    <string name="profile_role_admin">Administrateur</string>
+    <string name="profile_menu_edit">Modifier</string>
+    <string name="profile_load_error">Impossible de charger le profil.</string>
+
+    <!-- Statistiques -->
+    <string name="profile_stats_sorties">Sorties rejointes</string>
+    <string name="profile_stats_posts">Publications</string>
+    <string name="profile_stats_friends">Amis</string>
+
+    <!-- Plaque (voiture) -->
+    <string name="profile_car_section">Sa voiture</string>
+    <string name="profile_car_section_mine">Ma voiture</string>
+    <string name="profile_car_photo_desc">Photo de la voiture</string>
+    <string name="profile_car_empty">Aucune voiture renseignée pour l\'instant.</string>
+    <string name="profile_car_empty_other">Ce membre n\'a pas encore présenté sa voiture.</string>
+    <string name="profile_car_add">Ajouter ma voiture</string>
+    <string name="profile_car_color_format">Couleur %1$s</string>
+    <string name="profile_car_year_unknown">Année inconnue</string>
+
+    <!-- Actions -->
+    <string name="profile_action_edit">Modifier le profil</string>
+    <string name="profile_action_friends">Amis</string>
+    <string name="profile_action_friends_hint">Trouver des membres et gérer tes demandes</string>
+    <string name="profile_action_settings">Paramètres</string>
+    <string name="profile_action_settings_hint">Thème, mode fantôme, rayon, notifications</string>
+    <string name="profile_action_admin">Administration</string>
+    <string name="profile_action_admin_hint">Membres, signalements et modération</string>
+    <string name="profile_action_logout">Se déconnecter</string>
+    <plurals name="profile_pending_requests">
+        <item quantity="one">%d demande</item>
+        <item quantity="many">%d demandes</item>
+        <item quantity="other">%d demandes</item>
+    </plurals>
+
+    <!-- Déconnexion -->
+    <string name="profile_logout_title">Se déconnecter ?</string>
+    <string name="profile_logout_message">Les données de ce compte seront effacées de ce téléphone. Les modifications pas encore synchronisées seront perdues.</string>
+    <string name="profile_logout_confirm">Me déconnecter</string>
+
+    <!-- Modifier le profil -->
+    <string name="profile_edit_title">Modifier le profil</string>
+    <string name="profile_edit_back">Retour</string>
+    <string name="profile_edit_change_avatar">Changer la photo</string>
+    <string name="profile_edit_section_identity">Toi</string>
+    <string name="profile_edit_display_name">Nom affiché</string>
+    <string name="profile_edit_bio">Bio</string>
+    <string name="profile_edit_bio_helper">Quelques mots sur toi et tes sorties</string>
+    <string name="profile_edit_section_car">Ta voiture</string>
+    <string name="profile_edit_section_car_hint">Facultatif. Si tu remplis un champ, la marque et le modèle deviennent obligatoires.</string>
+    <string name="profile_edit_car_brand">Marque</string>
+    <string name="profile_edit_car_model">Modèle</string>
+    <string name="profile_edit_car_year">Année</string>
+    <string name="profile_edit_car_color">Couleur</string>
+    <string name="profile_edit_car_photo">Photo de la voiture</string>
+    <string name="profile_edit_car_photo_add">Ajouter une photo</string>
+    <string name="profile_edit_car_photo_change">Changer la photo</string>
+    <string name="profile_edit_save">Enregistrer</string>
+    <string name="profile_edit_saved">Profil enregistré.</string>
+    <string name="profile_edit_fix_errors">Corrige les champs en rouge.</string>
+    <string name="profile_edit_upload_avatar">Envoi de la photo de profil : %1$d %%</string>
+    <string name="profile_edit_upload_car">Envoi de la photo de la voiture : %1$d %%</string>
+    <string name="profile_edit_saving">Enregistrement…</string>
+
+    <!-- Choix de la source de la photo -->
+    <string name="profile_photo_sheet_title">Nouvelle photo</string>
+    <string name="profile_photo_camera">Prendre une photo</string>
+    <string name="profile_photo_gallery">Choisir dans la galerie</string>
+    <string name="profile_camera_rationale_title">Accès à l\'appareil photo</string>
+    <string name="profile_camera_rationale_message">Cruise Tunisie utilise l\'appareil photo uniquement pour prendre ta photo de profil ou celle de ta voiture.</string>
+    <string name="profile_camera_rationale_continue">Continuer</string>
+    <string name="profile_camera_denied">Appareil photo refusé : tu peux toujours choisir une photo dans la galerie.</string>
+    <string name="profile_camera_unavailable">Impossible d\'ouvrir l\'appareil photo.</string>
+
+    <!-- Profil d'un autre membre -->
+    <string name="profile_friend_add">Ajouter en ami</string>
+    <string name="profile_friend_sent">Demande envoyée</string>
+    <string name="profile_friend_cancel">Annuler la demande</string>
+    <string name="profile_friend_accept">Accepter la demande</string>
+    <string name="profile_friend_decline">Refuser</string>
+    <string name="profile_friend_remove">Retirer des amis</string>
+    <string name="profile_friend_is_friend">Vous êtes amis</string>
+    <string name="profile_friend_received">Te demande en ami</string>
+    <string name="profile_friend_remove_title">Retirer cet ami ?</string>
+    <string name="profile_friend_remove_message">Vous ne verrez plus vos positions respectives sur la carte.</string>
+    <string name="profile_friend_request_sent_msg">Demande d\'ami envoyée.</string>
+    <string name="profile_friend_accepted_msg">Vous êtes maintenant amis.</string>
+    <string name="profile_friend_removed_msg">Ami retiré.</string>
+    <string name="profile_friend_declined_msg">Demande retirée.</string>
+    <string name="profile_user_not_found">Ce profil est introuvable.</string>
+
+    <!-- Administration (écran provisoire, phase 8) -->
+    <string name="admin_placeholder">Le tableau de bord d\'administration arrive bientôt.</string>
+</resources>

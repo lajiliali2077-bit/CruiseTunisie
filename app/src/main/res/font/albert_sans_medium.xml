@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Police téléchargeable (fournisseur Google Fonts de Play services). Texte courant, graisse moyenne.
+     Attributs android: (chemin plateforme, minSdk 26) et app: (AppCompat/Material, chargement asynchrone qui
+     remplace la police de repli dès son arrivée). besteffort=true : le fournisseur renvoie la variante la plus
+     proche au lieu d'échouer si la combinaison exacte n'existe pas. -->
 <font-family xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fontProviderAuthority="com.google.android.gms.fonts"
     android:fontProviderPackage="com.google.android.gms"
-    android:fontProviderQuery="name=Albert Sans&amp;weight=500"
+    android:fontProviderQuery="name=Albert Sans&amp;weight=500&amp;besteffort=true"
     android:fontProviderCerts="@array/com_google_android_gms_fonts_certs"
     app:fontProviderAuthority="com.google.android.gms.fonts"
     app:fontProviderPackage="com.google.android.gms"
-    app:fontProviderQuery="name=Albert Sans&amp;weight=500"
-    app:fontProviderCerts="@array/com_google_android_gms_fonts_certs" />
+    app:fontProviderQuery="name=Albert Sans&amp;weight=500&amp;besteffort=true"
+    app:fontProviderCerts="@array/com_google_android_gms_fonts_certs"
+    app:fontProviderFetchStrategy="async" />

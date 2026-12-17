@@ -9,10 +9,15 @@ import tn.cruisetunisie.data.local.AppPreferences
 import tn.cruisetunisie.data.remote.AuthDataSource
 import tn.cruisetunisie.data.remote.FirebaseAvailability
 import tn.cruisetunisie.data.remote.FirestoreDataSource
+import tn.cruisetunisie.data.remote.media.CloudinaryMediaStorage
+import tn.cruisetunisie.data.remote.media.LocalMediaStorage
+import tn.cruisetunisie.data.remote.media.MediaStorage
 import tn.cruisetunisie.data.repo.AuthRepo
+import tn.cruisetunisie.data.repo.FriendRepo
 import tn.cruisetunisie.data.repo.UserRepo
 import tn.cruisetunisie.data.seed.DemoSeeder
 import tn.cruisetunisie.notif.NotificationHelper
+import tn.cruisetunisie.sync.RemoteListeners
 import tn.cruisetunisie.sync.SyncManager
 
 /**
@@ -36,8 +41,20 @@ class AppContainer(context: Context) {
     val firestore: FirestoreDataSource by lazy { FirestoreDataSource(firebase) }
     val authDataSource: AuthDataSource by lazy { AuthDataSource(firebase) }
 
+    /** Snapshot listeners Firestore -> Room, started at login and stopped at logout. */
+    val remoteListeners: RemoteListeners by lazy { RemoteListeners(this) }
+
+    /** Cloudinary when both keys are set in local.properties, else a private local copy (offline demo). */
+    val mediaStorage: MediaStorage by lazy {
+        val cloud = BuildConfig.CLOUDINARY_CLOUD_NAME
+        val preset = BuildConfig.CLOUDINARY_UPLOAD_PRESET
+        if (cloud.isNotBlank() && preset.isNotBlank()) CloudinaryMediaStorage(appContext, cloud, preset)
+        else LocalMediaStorage(appContext)
+    }
+
     // Repositories (lazy: created on first use)
     val authRepo: AuthRepo by lazy { AuthRepo(this) }
     val userRepo: UserRepo by lazy { UserRepo(this) }
+    val friendRepo: FriendRepo by lazy { FriendRepo(this) }
     val demoSeeder: DemoSeeder by lazy { DemoSeeder(this) }
 }
