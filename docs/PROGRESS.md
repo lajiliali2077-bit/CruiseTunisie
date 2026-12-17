@@ -1,14 +1,16 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 1.1 IN PROGRESS (Phase 1 foundations)
-- Last done: Phase 0 done, first green build committed
+- Phase/task: 2.1 IN PROGRESS (Phase 2 auth & roles)
+- Last done: Phase 1 committed + pushed (build/tests/lint green, smoke run OK)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-17 | Room table for groups named cruise_groups | GROUPS is an SQLite keyword
+- 2026-12-17 | Theme: android:windowLightNavigationBar removed | API 27+ only (minSdk 26), edge-to-edge handles it
 - 2026-12-17 | Kotlin Gradle plugin pinned to 2.4.10 (root `kotlin-android` apply false) | AGP 9.5 built-in Kotlin is 2.2.0, Firebase BoM 35 / stdlib need 2.4 metadata
 - 2026-12-17 | Libraries at newest-but-one stable line (Room 2.8.4, Nav 2.10.1, Firebase BoM 35.2.0, Coil 3.6.3, osmdroid 6.1.20…) | "mature and stable" rule (SPEC §2)
 - 2026-12-17 | JSON payloads via Android `org.json` (no kotlinx-serialization plugin) | one plugin less to keep compatible
@@ -23,15 +25,15 @@
 - [x] 0.6 First green build + commit
 
 ## Phase 1 — Foundations
-- [ ] 1.1 Theme (dark default, red #E10600, light mode), strings.xml FR, colors
-- [ ] 1.2 CruiseApp + AppContainer (manual DI) + FirebaseAvailability
-- [ ] 1.3 core/: UiState, Result, extensions, BaseFragment, GenericListAdapter, DateFormats, Validators, PolylineCodec, GeoUtils
-- [ ] 1.4 Room: AppDatabase, all entities + PendingOpEntity, DAOs, Converters
-- [ ] 1.5 DataStore preferences (theme, ghost, radius, notifications, units, session)
-- [ ] 1.6 MainActivity + nav_graph + bottom nav (5 tabs) + edge-to-edge insets + placeholder fragments
-- [ ] 1.7 SyncManager/SyncWorker skeleton + NotificationHelper (channels)
-- [ ] 1.8 Lint HardcodedText = error; tests Validators/PolylineCodec/GeoUtils/DateFormats
-- [ ] 1.9 Phase end: lint, smoke run, push
+- [x] 1.1 Theme (dark default, red #E10600, light mode), strings.xml FR, colors
+- [x] 1.2 CruiseApp + AppContainer (manual DI) + FirebaseAvailability
+- [x] 1.3 core/: UiState, Result, extensions, BaseFragment, GenericListAdapter, DateFormats, Validators, PolylineCodec, GeoUtils
+- [x] 1.4 Room: AppDatabase, all entities + PendingOpEntity, DAOs, Converters
+- [x] 1.5 DataStore preferences (theme, ghost, radius, notifications, units, session)
+- [x] 1.6 MainActivity + nav_graph + bottom nav (5 tabs) + edge-to-edge insets + placeholder fragments
+- [x] 1.7 SyncManager/SyncWorker skeleton + NotificationHelper (channels)
+- [x] 1.8 Lint HardcodedText = error; tests Validators/PolylineCodec/GeoUtils/DateFormats
+- [x] 1.9 Phase end: lint, smoke run, push
 
 ## Phase 2 — Auth and roles (§5.1, §5.10)
 - [ ] 2.1 AuthDataSource + FirestoreDataSource (users, usernames) + AuthRepo/UserRepo

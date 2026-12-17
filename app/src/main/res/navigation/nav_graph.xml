@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+    <!-- Phase 2 ajoutera splash/login et changera la destination de départ. -->
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="tn.cruisetunisie.ui.home.HomeFragment"
+        android:label="@string/tab_home">
+        <deepLink app:uri="cruisetunisie://home" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="tn.cruisetunisie.ui.map.MapFragment"
+        android:label="@string/tab_map">
+        <deepLink app:uri="cruisetunisie://map" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/groupsFragment"
+        android:name="tn.cruisetunisie.ui.groups.GroupsFragment"
+        android:label="@string/tab_groups">
+        <deepLink app:uri="cruisetunisie://groups" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forumFragment"
+        android:name="tn.cruisetunisie.ui.forum.ForumFragment"
+        android:label="@string/tab_forum">
+        <deepLink app:uri="cruisetunisie://forum" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="tn.cruisetunisie.ui.profile.ProfileFragment"
+        android:label="@string/tab_profile">
+        <deepLink app:uri="cruisetunisie://profile" />
+    </fragment>
+
+</navigation>

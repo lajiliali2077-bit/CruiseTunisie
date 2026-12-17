@@ -1,7 +1,31 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Thème sombre (par défaut) : ambiance conduite de nuit, noir/anthracite et accent rouge. -->
     <style name="Base.Theme.CruiseTunisie" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/cruise_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/cruise_red_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/cruise_on_red_container_dark</item>
+        <item name="colorSecondary">@color/steel_secondary_dark</item>
+        <item name="colorOnSecondary">@color/night_background</item>
+        <item name="colorSecondaryContainer">@color/steel_secondary_container_dark</item>
+        <item name="colorOnSecondaryContainer">@color/night_on_surface</item>
+        <item name="colorTertiary">@color/amber_tertiary</item>
+        <item name="colorOnTertiary">@color/amber_tertiary_dark_text</item>
+        <item name="android:colorBackground">@color/night_background</item>
+        <item name="colorOnBackground">@color/night_on_surface</item>
+        <item name="colorSurface">@color/night_surface</item>
+        <item name="colorOnSurface">@color/night_on_surface</item>
+        <item name="colorSurfaceVariant">@color/night_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/night_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/night_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/night_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/night_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/night_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/night_surface_container_highest</item>
+        <item name="colorOutline">@color/night_outline</item>
+        <item name="colorOutlineVariant">@color/night_outline_variant</item>
+        <item name="colorError">@color/error_dark</item>
+        <item name="colorOnError">@color/on_error_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

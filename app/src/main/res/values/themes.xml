@@ -1,8 +1,32 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Thème clair (activé depuis les préférences). Le thème sombre est le thème par défaut (values-night). -->
     <style name="Base.Theme.CruiseTunisie" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/cruise_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/cruise_red_light</item>
+        <item name="colorOnPrimaryContainer">@color/cruise_on_red_container_light</item>
+        <item name="colorSecondary">@color/steel_secondary_light</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/steel_secondary_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/day_on_surface</item>
+        <item name="colorTertiary">@color/amber_tertiary</item>
+        <item name="colorOnTertiary">@color/amber_tertiary_dark_text</item>
+        <item name="android:colorBackground">@color/day_background</item>
+        <item name="colorOnBackground">@color/day_on_surface</item>
+        <item name="colorSurface">@color/day_surface</item>
+        <item name="colorOnSurface">@color/day_on_surface</item>
+        <item name="colorSurfaceVariant">@color/day_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/day_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/day_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/day_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/day_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/day_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/day_surface_container_highest</item>
+        <item name="colorOutline">@color/day_outline</item>
+        <item name="colorOutlineVariant">@color/day_outline_variant</item>
+        <item name="colorError">@color/error_light</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.CruiseTunisie" parent="Base.Theme.CruiseTunisie" />

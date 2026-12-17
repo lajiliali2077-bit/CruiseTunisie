@@ -2,4 +2,53 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette Cruise Tunisie (ambiance conduite de nuit) -->
+    <color name="cruise_red">#FFE10600</color>
+    <color name="cruise_red_dark">#FF9E0400</color>
+    <color name="cruise_red_light">#FFFFDAD4</color>
+    <color name="cruise_on_red_container_dark">#FFFFDAD4</color>
+    <color name="cruise_on_red_container_light">#FF410000</color>
+    <color name="cruise_red_container_dark">#FF5C0A05</color>
+
+    <color name="night_background">#FF0B0B0D</color>
+    <color name="night_surface">#FF16161A</color>
+    <color name="night_surface_variant">#FF222228</color>
+    <color name="night_surface_container_lowest">#FF08080A</color>
+    <color name="night_surface_container_low">#FF121215</color>
+    <color name="night_surface_container">#FF16161A</color>
+    <color name="night_surface_container_high">#FF1C1C21</color>
+    <color name="night_surface_container_highest">#FF222228</color>
+    <color name="night_on_surface">#FFF2F2F4</color>
+    <color name="night_on_surface_variant">#FFB4B4BC</color>
+    <color name="night_outline">#FF4A4A52</color>
+    <color name="night_outline_variant">#FF303036</color>
+
+    <color name="day_background">#FFF5F5F7</color>
+    <color name="day_surface">#FFFFFFFF</color>
+    <color name="day_surface_variant">#FFE8E8EC</color>
+    <color name="day_surface_container_lowest">#FFFFFFFF</color>
+    <color name="day_surface_container_low">#FFF9F9FB</color>
+    <color name="day_surface_container">#FFF1F1F4</color>
+    <color name="day_surface_container_high">#FFEBEBEF</color>
+    <color name="day_surface_container_highest">#FFE5E5EA</color>
+    <color name="day_on_surface">#FF121214</color>
+    <color name="day_on_surface_variant">#FF46464E</color>
+    <color name="day_outline">#FF76767E</color>
+    <color name="day_outline_variant">#FFC6C6CE</color>
+
+    <color name="steel_secondary_dark">#FFB0B7C3</color>
+    <color name="steel_secondary_light">#FF4A5260</color>
+    <color name="steel_secondary_container_dark">#FF2E333B</color>
+    <color name="steel_secondary_container_light">#FFDCE2EC</color>
+    <color name="amber_tertiary">#FFFFB300</color>
+    <color name="amber_tertiary_dark_text">#FF3E2A00</color>
+
+    <color name="error_dark">#FFFFB4AB</color>
+    <color name="on_error_dark">#FF690005</color>
+    <color name="error_light">#FFBA1A1A</color>
+
+    <!-- Étiquettes de type d'événement -->
+    <color name="tag_sortie">#FFE10600</color>
+    <color name="tag_carmeet">#FF1E88E5</color>
 </resources>
