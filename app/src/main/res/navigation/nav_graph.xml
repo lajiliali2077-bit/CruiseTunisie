@@ -63,6 +63,46 @@
         android:name="tn.cruisetunisie.ui.groups.GroupsFragment"
         android:label="@string/tab_groups">
         <deepLink app:uri="cruisetunisie://groups" />
+        <action
+            android:id="@+id/action_groups_to_groupDetail"
+            app:destination="@id/groupDetailFragment" />
+        <action
+            android:id="@+id/action_groups_to_createGroup"
+            app:destination="@id/createGroupFragment" />
+    </fragment>
+
+    <!-- Groups area (SPEC §5.2). -->
+    <fragment
+        android:id="@+id/createGroupFragment"
+        android:name="tn.cruisetunisie.ui.groups.CreateGroupFragment"
+        android:label="@string/group_create_title">
+        <action
+            android:id="@+id/action_createGroup_to_groupDetail"
+            app:destination="@id/groupDetailFragment"
+            app:popUpTo="@id/createGroupFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/groupDetailFragment"
+        android:name="tn.cruisetunisie.ui.groups.GroupDetailFragment"
+        android:label="@string/tab_groups">
+        <argument
+            android:name="groupId"
+            app:argType="string" />
+        <deepLink app:uri="cruisetunisie://group/{groupId}" />
+        <action
+            android:id="@+id/action_groupDetail_to_voiceRoom"
+            app:destination="@id/voiceRoomFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/voiceRoomFragment"
+        android:name="tn.cruisetunisie.ui.groups.VoiceRoomFragment"
+        android:label="@string/voice_room_title">
+        <argument
+            android:name="groupId"
+            app:argType="string" />
     </fragment>
 
     <fragment

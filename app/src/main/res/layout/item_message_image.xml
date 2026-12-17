@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Photo message: chamfered thumbnail (panel shape). Alignment (start for others, end for mine) is set in code. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/chat_new_run_gap">
+
+    <TextView
+        android:id="@+id/senderName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_4"
+        android:textAppearance="@style/TextAppearance.Cruise.Label"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="Yassine" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/messageImage"
+        android:layout_width="@dimen/chat_image_width"
+        android:layout_height="@dimen/chat_image_height"
+        android:background="?attr/colorSurfaceRaised"
+        android:padding="@dimen/stroke_hairline"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Cruise.Panel"
+        app:strokeColor="?attr/colorOutlineVariant"
+        app:strokeWidth="@dimen/stroke_hairline" />
+
+    <TextView
+        android:id="@+id/messageTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="19:34" />
+</LinearLayout>

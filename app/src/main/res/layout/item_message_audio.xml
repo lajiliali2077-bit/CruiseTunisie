@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice message: play/pause, thin progress line and clock. Alignment and surface (mine/others) are set in code. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/chat_new_run_gap">
+
+    <TextView
+        android:id="@+id/senderName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_4"
+        android:textAppearance="@style/TextAppearance.Cruise.Label"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="Yassine" />
+
+    <LinearLayout
+        android:id="@+id/audioBubble"
+        android:layout_width="@dimen/chat_audio_width"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chat_other"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_4"
+        android:paddingEnd="@dimen/chat_bubble_padding_edge">
+
+        <ImageButton
+            android:id="@+id/playButton"
+            android:layout_width="@dimen/chat_icon_button"
+            android:layout_height="@dimen/chat_icon_button"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/chat_audio_play"
+            android:src="@drawable/ic_chat_play"
+            app:tint="?attr/colorOnSurface" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_4"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/audioProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="1000"
+                app:trackThickness="@dimen/chat_audio_track" />
+
+            <TextView
+                android:id="@+id/audioClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:fontFeatureSettings="tnum"
+                android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                android:textColor="?attr/colorTextSecondary"
+                tools:text="0:42" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/messageTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="19:36" />
+</LinearLayout>

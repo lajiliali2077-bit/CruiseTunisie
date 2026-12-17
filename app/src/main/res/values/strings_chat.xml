@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chat de groupe (SPEC §5.2) : texte, photos et messages vocaux. -->
+<resources>
+    <!-- Liste -->
+    <string name="chat_today">Aujourd\'hui</string>
+    <string name="chat_yesterday">Hier</string>
+    <string name="chat_empty_title">Pas encore de message</string>
+    <string name="chat_empty_body">Lance la conversation : un point de rendez-vous, une photo ou un vocal.</string>
+    <string name="chat_image_description">Photo envoyée par %1$s</string>
+    <string name="chat_image_description_mine">Photo que tu as envoyée</string>
+
+    <!-- Composer -->
+    <string name="chat_input_hint">Écris un message</string>
+    <string name="chat_send">Envoyer le message</string>
+    <string name="chat_attach_photo">Joindre une photo</string>
+    <string name="chat_record_voice">Enregistrer un message vocal</string>
+    <string name="chat_text_too_long">Message trop long : 2000 caractères au maximum.</string>
+    <string name="chat_send_failed">Message non envoyé. Vérifie ta connexion et réessaie.</string>
+    <string name="chat_upload_busy">Attends la fin de l\'envoi en cours.</string>
+    <string name="chat_upload_image">Envoi de la photo : %1$d %%</string>
+    <string name="chat_upload_audio">Envoi du vocal : %1$d %%</string>
+
+    <!-- Composer désactivé -->
+    <string name="chat_locked_banned">Ton compte est suspendu : tu peux lire la conversation mais plus y écrire.</string>
+    <string name="chat_locked_not_member">Rejoins le groupe pour participer à la conversation.</string>
+
+    <!-- Enregistrement vocal -->
+    <string name="chat_recording_label">Enregistrement en cours</string>
+    <string name="chat_recording_cancel">Annuler</string>
+    <string name="chat_recording_send">Envoyer</string>
+    <string name="chat_recording_failed">Impossible de démarrer l\'enregistrement. Le micro est peut-être utilisé par une autre application.</string>
+    <string name="chat_recording_too_short">Vocal trop court : parle au moins une seconde.</string>
+    <string name="chat_recording_max">Deux minutes atteintes : le vocal part tout seul.</string>
+    <string name="chat_mic_rationale_title">Accès au micro</string>
+    <string name="chat_mic_rationale_message">Cruise Tunisie utilise le micro uniquement pendant que tu enregistres un vocal pour ton groupe.</string>
+    <string name="chat_mic_rationale_continue">Continuer</string>
+    <string name="chat_mic_denied">Micro refusé : tu peux toujours écrire ou envoyer une photo.</string>
+    <string name="chat_mic_blocked_title">Micro bloqué</string>
+    <string name="chat_mic_blocked_message">Pour envoyer des vocaux, autorise le micro dans les réglages de l\'application.</string>
+    <string name="chat_mic_open_settings">Ouvrir les réglages</string>
+
+    <!-- Photo -->
+    <string name="chat_camera_rationale_title">Accès à l\'appareil photo</string>
+    <string name="chat_camera_rationale_message">Cruise Tunisie utilise l\'appareil photo uniquement pour partager une photo dans la conversation du groupe.</string>
+    <string name="chat_camera_rationale_continue">Continuer</string>
+    <string name="chat_camera_denied">Appareil photo refusé : tu peux toujours choisir une photo dans la galerie.</string>
+    <string name="chat_camera_unavailable">Impossible d\'ouvrir l\'appareil photo.</string>
+
+    <!-- Lecture des vocaux -->
+    <string name="chat_audio_label">Message vocal</string>
+    <string name="chat_audio_play">Écouter le message vocal</string>
+    <string name="chat_audio_pause">Mettre le message vocal en pause</string>
+    <string name="chat_audio_error">Lecture impossible pour ce message vocal.</string>
+</resources>

@@ -13,7 +13,9 @@ import tn.cruisetunisie.data.remote.media.CloudinaryMediaStorage
 import tn.cruisetunisie.data.remote.media.LocalMediaStorage
 import tn.cruisetunisie.data.remote.media.MediaStorage
 import tn.cruisetunisie.data.repo.AuthRepo
+import tn.cruisetunisie.data.repo.ChatRepo
 import tn.cruisetunisie.data.repo.FriendRepo
+import tn.cruisetunisie.data.repo.GroupRepo
 import tn.cruisetunisie.data.repo.UserRepo
 import tn.cruisetunisie.data.seed.DemoSeeder
 import tn.cruisetunisie.notif.NotificationHelper
@@ -56,5 +58,7 @@ class AppContainer(context: Context) {
     val authRepo: AuthRepo by lazy { AuthRepo(this) }
     val userRepo: UserRepo by lazy { UserRepo(this) }
     val friendRepo: FriendRepo by lazy { FriendRepo(this) }
+    val groupRepo: GroupRepo by lazy { GroupRepo(this) }
+    val chatRepo: ChatRepo by lazy { ChatRepo(this) }
     val demoSeeder: DemoSeeder by lazy { DemoSeeder(this) }
 }

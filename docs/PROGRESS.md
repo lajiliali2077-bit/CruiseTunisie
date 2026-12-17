@@ -1,14 +1,18 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 4.1 IN PROGRESS (Phase 4 groups & chat)
-- Last done: Phase 3 done (profile, friends, settings, media, listeners; Saira font via Saira width=87.5)
+- Phase/task: 5.1 IN PROGRESS (Phase 5 events)
+- Last done: Phase 4 done (groups, detail tabs, realtime chat text/photo/voice, voice room placeholder)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-17 | Group join/leave/create use one Firestore WriteBatch (SDK offline queue) instead of PendingOps | rules need atomic group+member+users.groupIds changes
+- 2026-12-17 | Removed member keeps a stale users.groupIds entry (others cannot edit it) | may still see GROUPS-visibility events until they leave
+- 2026-12-17 | Voice note duration not stored (no field in data model); player reads it | stays on SPEC data model
+- 2026-12-17 | ksp.incremental=false in gradle.properties | KSP snapshot error "Number of loaded files in snapshots differs" broke builds intermittently
 - 2026-12-17 | Display font requested as Saira width 87.5 (semi-condensed) via provider | "Saira Semi Condensed" family did not resolve through the GMS font provider
 - 2026-12-17 | Friend writes: Room + direct Firestore (5 s), fallback PendingOp; possible duplicate push is idempotent or dropped after 5 tries | realtime for the other user + offline support
 - 2026-12-17 | Toolbar text actions forced to sentence case (actionMenuTextAppearance) | owner: no generic all-caps look
@@ -64,11 +68,11 @@
 - [x] 3.5 Phase end: lint, smoke run, push
 
 ## Phase 4 — Groups and chat (§5.2)
-- [ ] 4.1 GroupRepo: create, public list + search, join by code, leave, members (promote/remove), share code intent
-- [ ] 4.2 Group detail with tabs Chat · Membres · Événements
-- [ ] 4.3 Chat: realtime text, photos, voice messages (MediaRecorder + playback)
-- [ ] 4.4 « Salon vocal & musique » placeholder
-- [ ] 4.5 Phase end: lint, smoke run, push
+- [x] 4.1 GroupRepo: create, public list + search, join by code, leave, members (promote/remove), share code intent
+- [x] 4.2 Group detail with tabs Chat · Membres · Événements
+- [x] 4.3 Chat: realtime text, photos, voice messages (MediaRecorder + playback)
+- [x] 4.4 « Salon vocal & musique » placeholder
+- [x] 4.5 Phase end: lint, smoke run, push
 
 ## Phase 5 — Events (§5.3)
 - [ ] 5.1 EventRepo + rules-shaped queries (PUBLIC + GROUPS array-contains-any)

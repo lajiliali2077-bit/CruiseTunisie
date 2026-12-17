@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne de groupe : couverture (ou monogramme), nom, description, visibilité, nombre de membres, bouton Rejoindre. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingVertical="@dimen/space_12">
+
+    <FrameLayout
+        android:id="@+id/coverFrame"
+        android:layout_width="@dimen/space_48"
+        android:layout_height="@dimen/space_48"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/coverImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/colorSurfaceRaised"
+            android:scaleType="centerCrop"
+            app:shapeAppearance="@style/ShapeAppearance.Cruise.Panel" />
+
+        <!-- Monogramme affiché tant qu'il n'y a pas de couverture. -->
+        <TextView
+            android:id="@+id/coverMonogram"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAppearance="@style/TextAppearance.Cruise.Title"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="SN" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_marginEnd="@dimen/space_12"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintEnd_toStartOf="@id/actionBarrier"
+        app:layout_constraintStart_toEndOf="@id/coverFrame"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Sahel Night Cruisers" />
+
+    <TextView
+        android:id="@+id/description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        app:layout_constraintEnd_toEndOf="@id/name"
+        app:layout_constraintStart_toStartOf="@id/name"
+        app:layout_constraintTop_toBottomOf="@id/name"
+        tools:text="Balades de nuit entre Sousse et Monastir" />
+
+    <ImageView
+        android:id="@+id/visibilityIcon"
+        android:layout_width="@dimen/space_16"
+        android:layout_height="@dimen/space_16"
+        android:layout_marginTop="@dimen/space_8"
+        app:layout_constraintStart_toStartOf="@id/name"
+        app:layout_constraintTop_toBottomOf="@id/description"
+        app:tint="?attr/colorTextSecondary"
+        tools:src="@drawable/ic_group_public" />
+
+    <TextView
+        android:id="@+id/memberCount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_8"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        app:layout_constraintBottom_toBottomOf="@id/visibilityIcon"
+        app:layout_constraintEnd_toEndOf="@id/name"
+        app:layout_constraintStart_toEndOf="@id/visibilityIcon"
+        app:layout_constraintTop_toTopOf="@id/visibilityIcon"
+        tools:text="24 membres" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/actionBarrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="start"
+        app:constraint_referenced_ids="joinButton,memberLabel" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/joinButton"
+        style="@style/Widget.Cruise.Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="@dimen/space_48"
+        android:text="@string/groups_action_join"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/memberLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/groups_already_member"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

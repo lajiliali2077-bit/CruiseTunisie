@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Salon vocal & musique : écran d'attente tant que la fonctionnalité (SPEC §7) n'est pas choisie. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical"
+    tools:context=".ui.groups.VoiceRoomFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/voiceToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/voice_room_back"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/voice_room_title" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_gutter"
+        android:layout_marginTop="@dimen/space_24">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_24">
+
+            <ImageView
+                android:layout_width="@dimen/space_48"
+                android:layout_height="@dimen/space_48"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_group_voice"
+                app:tint="?attr/colorOnSurface" />
+
+            <TextView
+                android:id="@+id/voiceGroupName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:textAppearance="@style/TextAppearance.Cruise.Label"
+                android:textColor="?attr/colorTextSecondary"
+                android:visibility="gone"
+                tools:text="Sahel Night Cruisers"
+                tools:visibility="visible" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/voice_room_soon"
+                android:textAppearance="@style/TextAppearance.Cruise.Headline"
+                android:textColor="?attr/colorOnSurface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:text="@string/voice_room_body"
+                android:textAppearance="@style/TextAppearance.Cruise.Body"
+                android:textColor="?attr/colorOnSurface" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stroke_hairline"
+                android:layout_marginTop="@dimen/space_24"
+                android:background="@drawable/bg_divider" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:text="@string/voice_room_hint"
+                android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                android:textColor="?attr/colorTextSecondary" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Group chat sizes (ui/chat). -->
+<resources>
+    <dimen name="chat_bubble_max_width">272dp</dimen>
+    <dimen name="chat_bubble_padding_h">12dp</dimen>
+    <dimen name="chat_bubble_padding_v">8dp</dimen>
+    <!-- Mine: the red edge on the trailing side, and the extra end padding that clears it. -->
+    <dimen name="chat_edge_width">2dp</dimen>
+    <dimen name="chat_bubble_padding_edge">14dp</dimen>
+    <dimen name="chat_bubble_corner">4dp</dimen>
+    <!-- Vertical gap: inside a run / before a new run. -->
+    <dimen name="chat_run_gap">3dp</dimen>
+    <dimen name="chat_new_run_gap">14dp</dimen>
+    <dimen name="chat_image_width">224dp</dimen>
+    <dimen name="chat_image_height">168dp</dimen>
+    <dimen name="chat_audio_width">236dp</dimen>
+    <dimen name="chat_audio_track">2dp</dimen>
+    <dimen name="chat_icon_button">48dp</dimen>
+    <dimen name="chat_rec_dot">8dp</dimen>
+    <dimen name="chat_input_max_height">132dp</dimen>
+</resources>

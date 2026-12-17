@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Erreurs des dépôts groupes et chat (GroupRepo, ChatRepo). -->
+    <string name="group_error_not_found">Ce groupe n\'existe plus.</string>
+    <string name="group_error_code_invalid">Le code d\'invitation fait 6 caractères (lettres et chiffres).</string>
+    <string name="group_error_code_not_found">Aucun groupe ne correspond à ce code.</string>
+    <string name="group_error_owner_cannot_leave">Tu es le créateur du groupe : tu ne peux pas le quitter.</string>
+    <string name="group_error_not_member">Tu ne fais pas partie de ce groupe.</string>
+    <string name="group_error_name_required">Donne un nom au groupe.</string>
+    <string name="group_error_cannot_remove">Tu ne peux pas retirer ce membre.</string>
+    <string name="group_error_cannot_change_role">Seul le créateur du groupe peut changer les rôles.</string>
+    <string name="chat_error_empty_message">Le message est vide.</string>
+    <string name="chat_error_audio_too_short">Message vocal trop court : maintiens le bouton pour enregistrer.</string>
+</resources>

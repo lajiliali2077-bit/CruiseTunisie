@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text message from another member: left aligned, sender name on the first message of a run. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/chat_new_run_gap">
+
+    <TextView
+        android:id="@+id/senderName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_4"
+        android:textAppearance="@style/TextAppearance.Cruise.Label"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="Yassine" />
+
+    <TextView
+        android:id="@+id/messageText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:autoLink="web"
+        android:background="@drawable/bg_chat_other"
+        android:maxWidth="@dimen/chat_bubble_max_width"
+        android:paddingHorizontal="@dimen/chat_bubble_padding_h"
+        android:paddingVertical="@dimen/chat_bubble_padding_v"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorLink="?attr/colorSecondary"
+        tools:text="On se retrouve à la station de Gammarth ?" />
+
+    <TextView
+        android:id="@+id/messageTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="19:30" />
+</LinearLayout>

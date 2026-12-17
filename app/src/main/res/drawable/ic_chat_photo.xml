@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?attr/colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Photo: camera body with the chamfered top-end corner of the design system. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M3.5,8.5C3.5,7.7 4.2,7 5,7H7.6L9.1,5H13.8L15.2,7H18L20.5,9.5V17.5C20.5,18.3 19.8,19 19,19H5C4.2,19 3.5,18.3 3.5,17.5Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,9.8A3.2,3.2 0,1 1,12 16.2A3.2,3.2 0,1 1,12 9.8Z" />
+</vector>

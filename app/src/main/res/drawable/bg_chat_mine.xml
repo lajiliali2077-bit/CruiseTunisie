@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My chat message: red container with a thin red edge on the trailing side (a taillight, not a bubble tail). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorPrimaryContainer" />
+            <corners
+                android:bottomLeftRadius="@dimen/chat_bubble_corner"
+                android:bottomRightRadius="0dp"
+                android:topLeftRadius="@dimen/chat_bubble_corner"
+                android:topRightRadius="0dp" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/chat_edge_width"
+        android:gravity="end|fill_vertical">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorPrimary" />
+        </shape>
+    </item>
+</layer-list>

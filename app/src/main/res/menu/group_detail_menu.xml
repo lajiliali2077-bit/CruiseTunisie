@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barre du détail d'un groupe : salon vocal (icône) et « Quitter le groupe » dans le menu de débordement. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_group_voice"
+        android:icon="@drawable/ic_group_voice"
+        android:title="@string/group_detail_voice"
+        app:contentDescription="@string/group_detail_voice"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_group_leave"
+        android:title="@string/group_detail_leave"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet Groupes (SPEC §5.2) : « Mes groupes » puis « Découvrir » (recherche + tirer pour actualiser). -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".ui.groups.GroupsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/groupsToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/groups_title" />
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/groupsRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/groupsScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="@dimen/space_48">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Mes groupes -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/screen_gutter"
+                        android:paddingEnd="@dimen/space_8">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:accessibilityHeading="true"
+                            android:text="@string/groups_section_mine"
+                            android:textAppearance="@style/TextAppearance.Cruise.Title"
+                            android:textColor="?attr/colorOnSurface" />
+
+                        <Button
+                            android:id="@+id/joinCodeButton"
+                            style="@style/Widget.Cruise.Button.Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/groups_action_join_code" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/myGroupsList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="2"
+                        tools:listitem="@layout/item_group" />
+
+                    <!-- État vide : invite à créer ou rejoindre. -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/myGroupsEmpty"
+                        style="@style/Widget.Cruise.Card.Raised"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/screen_gutter"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/space_16">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/groups_mine_empty_title"
+                                android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                                android:textColor="?attr/colorOnSurface" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_4"
+                                android:text="@string/groups_mine_empty_body"
+                                android:textAppearance="@style/TextAppearance.Cruise.Body"
+                                android:textColor="?attr/colorTextSecondary" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/myGroupsError"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:paddingTop="@dimen/space_8"
+                        android:textAppearance="@style/TextAppearance.Cruise.Body"
+                        android:textColor="?attr/colorError"
+                        android:visibility="gone" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stroke_hairline"
+                        android:layout_marginTop="@dimen/space_24"
+                        android:background="@drawable/bg_divider" />
+
+                    <!-- Découvrir -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_24"
+                        android:accessibilityHeading="true"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:text="@string/groups_section_discover"
+                        android:textAppearance="@style/TextAppearance.Cruise.Title"
+                        android:textColor="?attr/colorOnSurface" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:text="@string/groups_discover_subtitle"
+                        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                        android:textColor="?attr/colorTextSecondary" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/searchLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/screen_gutter"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:hint="@string/groups_search_hint"
+                        app:endIconMode="clear_text">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/searchInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionSearch"
+                            android:inputType="text"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/discoverList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:nestedScrollingEnabled="false"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_group" />
+
+                    <TextView
+                        android:id="@+id/discoverEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:paddingTop="@dimen/space_16"
+                        android:textAppearance="@style/TextAppearance.Cruise.Body"
+                        android:textColor="?attr/colorTextSecondary"
+                        android:visibility="gone" />
+
+                    <!-- Laisse la dernière ligne au-dessus du bouton « Créer un groupe ». -->
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/space_48" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/createGroupFab"
+        style="@style/Widget.Cruise.Fab.Extended"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/space_16"
+        android:text="@string/groups_action_create"
+        app:icon="@drawable/ic_group_add" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My text message: right aligned, red container with a red edge on the trailing side, no name. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    android:paddingTop="@dimen/chat_new_run_gap">
+
+    <TextView
+        android:id="@+id/messageText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:autoLink="web"
+        android:background="@drawable/bg_chat_mine"
+        android:maxWidth="@dimen/chat_bubble_max_width"
+        android:paddingStart="@dimen/chat_bubble_padding_h"
+        android:paddingTop="@dimen/chat_bubble_padding_v"
+        android:paddingEnd="@dimen/chat_bubble_padding_edge"
+        android:paddingBottom="@dimen/chat_bubble_padding_v"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorLink="?attr/colorOnPrimaryContainer"
+        tools:text="J'arrive dans dix minutes." />
+
+    <TextView
+        android:id="@+id/messageTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="19:32" />
+</LinearLayout>

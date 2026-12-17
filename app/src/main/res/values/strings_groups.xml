@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onglet Groupes : mes groupes et découverte (SPEC §5.2). -->
+    <string name="groups_title">Groupes</string>
+    <string name="groups_section_mine">Mes groupes</string>
+    <string name="groups_section_discover">Découvrir</string>
+    <string name="groups_discover_subtitle">Les groupes publics de la communauté, les plus actifs en premier.</string>
+    <string name="groups_search_hint">Chercher un groupe</string>
+    <string name="groups_action_join_code">Rejoindre avec un code</string>
+    <string name="groups_action_create">Créer un groupe</string>
+    <string name="groups_action_join">Rejoindre</string>
+    <string name="groups_action_joining">Patiente</string>
+    <string name="groups_action_join_description">Rejoindre le groupe %1$s</string>
+    <string name="groups_already_member">Déjà membre</string>
+    <plurals name="groups_member_count">
+        <item quantity="one">%d membre</item>
+        <item quantity="many">%d membres</item>
+        <item quantity="other">%d membres</item>
+    </plurals>
+    <string name="groups_visibility_public">Public</string>
+    <string name="groups_visibility_private">Privé</string>
+    <string name="groups_visibility_public_description">Groupe public, ouvert à tous</string>
+    <string name="groups_visibility_private_description">Groupe privé, accessible avec un code</string>
+    <string name="groups_cover_description">Couverture du groupe %1$s</string>
+    <string name="groups_mine_empty_title">Tu n\'as pas encore de groupe</string>
+    <string name="groups_mine_empty_body">Crée ton crew pour organiser vos sorties, ou rejoins un groupe public juste en dessous. Un ami t\'a donné un code ? Utilise-le ici.</string>
+    <string name="groups_discover_empty">Aucun groupe public pour le moment. Tire l\'écran vers le bas pour actualiser, ou lance le premier.</string>
+    <string name="groups_search_empty">Aucun groupe ne correspond à « %1$s ».</string>
+    <string name="groups_joined">Bienvenue dans le groupe</string>
+    <string name="groups_load_error">Impossible d\'afficher tes groupes pour le moment.</string>
+
+    <!-- Dialogue « Rejoindre avec un code ». -->
+    <string name="groups_code_dialog_title">Rejoindre avec un code</string>
+    <string name="groups_code_dialog_message">Saisis les 6 caractères que l\'organisateur t\'a envoyés.</string>
+    <string name="groups_code_hint">Code d\'invitation</string>
+    <string name="groups_code_confirm">Rejoindre</string>
+
+    <!-- Création d'un groupe. -->
+    <string name="group_create_title">Nouveau groupe</string>
+    <string name="group_create_back">Retour</string>
+    <string name="group_create_name_hint">Nom du groupe</string>
+    <string name="group_create_description_hint">Description</string>
+    <string name="group_create_description_helper">Votre style, votre région, le rythme des sorties.</string>
+    <string name="group_create_cover_label">Couverture</string>
+    <string name="group_create_cover_empty">Une photo de vos voitures donne envie de vous rejoindre.</string>
+    <string name="group_create_cover_add">Ajouter une photo</string>
+    <string name="group_create_cover_change">Changer la photo</string>
+    <string name="group_create_cover_preview">Aperçu de la couverture</string>
+    <string name="group_create_visibility_label">Qui peut entrer ?</string>
+    <string name="group_create_public_explain">Le groupe apparaît dans Découvrir et tout le monde peut le rejoindre.</string>
+    <string name="group_create_private_explain">Le groupe reste caché : on entre seulement avec le code d\'invitation.</string>
+    <string name="group_create_submit">Créer le groupe</string>
+    <string name="group_create_saving">Création en cours</string>
+    <string name="group_create_upload">Envoi de la couverture : %1$d %%</string>
+    <string name="group_create_done">Groupe créé</string>
+    <string name="group_create_camera_rationale">Cruise Tunisie utilise l\'appareil photo uniquement pour la couverture du groupe.</string>
+
+    <!-- Détail d'un groupe. -->
+    <string name="group_detail_back">Retour</string>
+    <string name="group_detail_invite_label">Code d\'invitation</string>
+    <string name="group_detail_invite_share">Partager le code</string>
+    <string name="group_detail_invite_copy">Copier le code</string>
+    <string name="group_detail_invite_copied">Code copié</string>
+    <string name="group_detail_clip_label">Code Cruise Tunisie</string>
+    <string name="group_detail_share_subject">Rejoins %1$s sur Cruise Tunisie</string>
+    <string name="group_detail_share_text">Rejoins mon groupe « %1$s » sur Cruise Tunisie. Dans l\'onglet Groupes, touche « Rejoindre avec un code » et saisis %2$s.</string>
+    <string name="group_detail_share_chooser">Partager le code avec</string>
+    <string name="group_detail_voice">Salon vocal &amp; musique</string>
+    <string name="group_detail_leave">Quitter le groupe</string>
+    <string name="group_detail_tab_chat">Chat</string>
+    <string name="group_detail_tab_members">Membres</string>
+    <string name="group_detail_tab_events">Événements</string>
+    <string name="group_detail_join_prompt">Rejoins le groupe pour lire le chat, voir les membres et les prochains événements.</string>
+    <string name="group_detail_join">Rejoindre le groupe</string>
+    <string name="group_detail_private_prompt">Ce groupe est privé. Demande le code d\'invitation à un membre.</string>
+    <string name="group_detail_not_found">Ce groupe n\'existe plus ou tu n\'y as plus accès.</string>
+    <string name="group_detail_leave_title">Quitter « %1$s » ?</string>
+    <string name="group_detail_leave_message">Tu ne verras plus le chat ni les événements du groupe. Tu pourras revenir avec le code d\'invitation.</string>
+    <string name="group_detail_leave_confirm">Quitter</string>
+    <string name="group_detail_owner_title">Tu as créé ce groupe</string>
+    <string name="group_detail_owner_message">Un groupe garde toujours son créateur : tu ne peux pas le quitter. Tu peux nommer des modérateurs pour t\'aider à l\'animer.</string>
+    <string name="group_detail_left">Tu as quitté le groupe</string>
+
+    <!-- Onglet Membres. -->
+    <string name="group_role_owner">Propriétaire</string>
+    <string name="group_role_moderator">Modérateur</string>
+    <string name="group_role_member">Membre</string>
+    <string name="group_member_you">%1$s (toi)</string>
+    <string name="group_member_since">Membre depuis le %1$s</string>
+    <string name="group_member_avatar_description">Avatar de %1$s</string>
+    <string name="group_member_actions">Actions pour %1$s</string>
+    <string name="group_member_actions_generic">Actions sur ce membre</string>
+    <string name="group_member_promote">Nommer modérateur</string>
+    <string name="group_member_demote">Retirer le rôle</string>
+    <string name="group_member_remove">Retirer du groupe</string>
+    <string name="group_member_promote_title">Nommer %1$s modérateur ?</string>
+    <string name="group_member_promote_message">Un modérateur peut retirer des membres du groupe.</string>
+    <string name="group_member_demote_title">Retirer le rôle de %1$s ?</string>
+    <string name="group_member_demote_message">%1$s redevient simple membre du groupe.</string>
+    <string name="group_member_remove_title">Retirer %1$s du groupe ?</string>
+    <string name="group_member_remove_message">Cette personne n\'aura plus accès au chat ni aux événements du groupe.</string>
+    <string name="group_member_confirm">Confirmer</string>
+    <string name="group_member_role_updated">Rôle mis à jour</string>
+    <string name="group_member_removed">Membre retiré du groupe</string>
+    <string name="group_members_empty">Les membres du groupe apparaîtront ici.</string>
+
+    <!-- Onglet Événements. -->
+    <string name="group_events_empty_title">Aucun événement pour ce groupe</string>
+    <string name="group_events_empty_body">Les sorties et les car meets partagés avec ce groupe apparaîtront ici.</string>
+    <string name="group_events_type_sortie">Sortie</string>
+    <string name="group_events_type_car_meet">Car meet</string>
+    <string name="group_events_cancelled">Annulé</string>
+    <string name="group_events_meeting">Rendez-vous : %1$s</string>
+
+    <!-- Salon vocal & musique (SPEC §7, en attente du choix du propriétaire). -->
+    <string name="voice_room_title">Salon vocal &amp; musique</string>
+    <string name="voice_room_back">Retour</string>
+    <string name="voice_room_soon">Bientôt disponible</string>
+    <string name="voice_room_body">Ici, ton groupe pourra parler en direct et écouter la même playlist pendant les sorties, sans quitter la route des yeux.</string>
+    <string name="voice_room_hint">En attendant, le chat du groupe accepte déjà les messages vocaux.</string>
+</resources>

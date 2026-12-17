@@ -3,6 +3,8 @@ package tn.cruisetunisie.sync
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
+import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.QuerySnapshot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -10,8 +12,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import tn.cruisetunisie.AppContainer
+import tn.cruisetunisie.data.local.entities.GroupEntity
+import tn.cruisetunisie.data.local.entities.MessageEntity
 import tn.cruisetunisie.data.local.entities.UserEntity
 import tn.cruisetunisie.data.remote.mappers.toFriendshipEntity
+import tn.cruisetunisie.data.remote.mappers.toGroupEntity
+import tn.cruisetunisie.data.remote.mappers.toGroupMemberEntity
+import tn.cruisetunisie.data.remote.mappers.toMessageEntity
 import tn.cruisetunisie.data.remote.mappers.toUserEntity
 
 /**
@@ -19,15 +26,28 @@ import tn.cruisetunisie.data.remote.mappers.toUserEntity
  * Room (the UI only reads Room). Started after login / session restore, stopped on logout.
  * Conflicts: last-write-wins on updatedAt (a remote document older than the local row is ignored).
  *
- * Phase 3 listens to: my profile, my friendships, and the profiles of my friends and requesters.
- * Later phases add their listeners in [start] through [register] (groups, events, posts, locations).
+ * Listens to: my profile, my friendships and the profiles of my friends and requesters (phase 3);
+ * my groups (memberIds array-contains me) and, for each of them, its members and its last 100 messages
+ * (phase 4). Per-group listeners are attached when I join and detached when I leave.
+ * Later phases add their listeners in [start] through [register] (events, posts, locations).
  */
 class RemoteListeners(private val container: AppContainer) {
+
+    /** Members + messages listeners of one group. */
+    private class GroupListeners(val members: ListenerRegistration, val messages: ListenerRegistration) {
+        fun remove() {
+            members.remove()
+            messages.remove()
+        }
+    }
 
     private val registrations = mutableListOf<ListenerRegistration>()
 
     /** One listener per other user linked to me by a friendship (friend or pending request). */
     private val peopleListeners = mutableMapOf<String, ListenerRegistration>()
+
+    /** Per-group listeners, keyed by group id. */
+    private val groupListeners = mutableMapOf<String, GroupListeners>()
 
     /** Serializes Room writes coming from listener callbacks (they arrive on the main thread). */
     private val roomMutex = Mutex()
@@ -38,9 +58,18 @@ class RemoteListeners(private val container: AppContainer) {
     @Volatile
     private var generation = 0
 
+    /**
+     * Called (main thread) for each chat message that arrives from the server, sent by someone else,
+     * after the first server snapshot of that group (old messages never trigger it). Phase 9: notifications.
+     */
+    @Volatile
+    var newMessageListener: ((MessageEntity) -> Unit)? = null
+
     private val db get() = container.firestore.db
     private val userDao get() = container.db.userDao()
     private val friendshipDao get() = container.db.friendshipDao()
+    private val groupDao get() = container.db.groupDao()
+    private val messageDao get() = container.db.messageDao()
 
     @Synchronized
     fun start(uid: String) {
@@ -58,6 +87,15 @@ class RemoteListeners(private val container: AppContainer) {
                 if (error == null && snap != null) onFriendships(uid, snap)
             },
         )
+
+        // Metadata changes included: we must know when a group created / joined offline reaches the server,
+        // because its messages can only be read once the server sees me in memberIds.
+        register(
+            db.collection(GROUPS).whereArrayContains("memberIds", uid)
+                .addSnapshotListener(MetadataChanges.INCLUDE) { snap, error ->
+                    if (error == null && snap != null) onGroups(uid, snap)
+                },
+        )
     }
 
     @Synchronized
@@ -66,6 +104,8 @@ class RemoteListeners(private val container: AppContainer) {
         registrations.clear()
         peopleListeners.values.forEach { it.remove() }
         peopleListeners.clear()
+        groupListeners.values.forEach { it.remove() }
+        groupListeners.clear()
         currentUid = null
         generation++
     }
@@ -74,7 +114,7 @@ class RemoteListeners(private val container: AppContainer) {
         registrations += reg
     }
 
-    // ---------------------------------------------------------------- handlers
+    // ---------------------------------------------------------------- users and friends
 
     private fun onUserDoc(snap: DocumentSnapshot) {
         val user = snap.toUserEntity() ?: return
@@ -118,6 +158,128 @@ class RemoteListeners(private val container: AppContainer) {
         }
     }
 
+    // ---------------------------------------------------------------- groups
+
+    private fun onGroups(myUid: String, snap: QuerySnapshot) {
+        val remote = snap.documents.mapNotNull { it.toGroupEntity() }
+        val removed = snap.documentChanges
+            .filter { it.type == DocumentChange.Type.REMOVED }
+            .mapNotNull { it.document.toGroupEntity() }
+        val fullSync = !snap.metadata.isFromCache
+
+        writeRoom {
+            removed.forEach { dropGroupLocally(myUid, it) }
+            remote.forEach { upsertGroupIfNewer(it) }
+            if (fullSync) {
+                // A server snapshot is complete: a group of mine missing from it means I left or was removed.
+                val remoteIds = remote.map { it.id }.toSet()
+                groupDao.getAll()
+                    .filter { myUid in it.memberIds && it.id !in remoteIds }
+                    .forEach { dropGroupLocally(myUid, it) }
+            }
+        }
+
+        // Only listen to a group once the server knows I am a member (no pending local write), otherwise the
+        // messages query is refused by the rules. Groups already followed stay followed.
+        val allIds = snap.documents.map { it.id }.toSet()
+        val confirmed = snap.documents.filter { !it.metadata.hasPendingWrites() }.map { it.id }.toSet()
+        syncGroupListeners(myUid, confirmed + (attachedGroupIds() intersect allIds))
+    }
+
+    @Synchronized
+    private fun attachedGroupIds(): Set<String> = groupListeners.keys.toSet()
+
+    @Synchronized
+    private fun isAttached(gid: String): Boolean = gid in groupListeners
+
+    @Synchronized
+    private fun syncGroupListeners(myUid: String, gids: Set<String>) {
+        if (currentUid != myUid) return
+        (groupListeners.keys - gids).forEach { groupListeners.remove(it)?.remove() }
+        (gids - groupListeners.keys).forEach { gid -> groupListeners[gid] = attachGroup(myUid, gid) }
+    }
+
+    /** A listener was refused (e.g. I was just removed): detach; the next groups snapshot decides again. */
+    @Synchronized
+    private fun detachGroup(gid: String) {
+        groupListeners.remove(gid)?.remove()
+    }
+
+    private fun attachGroup(myUid: String, gid: String): GroupListeners {
+        val groupRef = db.collection(GROUPS).document(gid)
+
+        val members = groupRef.collection(MEMBERS).addSnapshotListener { snap, error ->
+            when {
+                error != null -> detachGroup(gid)
+                snap != null -> onMembers(gid, snap)
+            }
+        }
+
+        var serverSnapshotSeen = false
+        val messages = groupRef.collection(MESSAGES)
+            .orderBy("createdAt", Query.Direction.DESCENDING)
+            .limit(MESSAGES_LIMIT)
+            .addSnapshotListener { snap, error ->
+                when {
+                    error != null -> detachGroup(gid)
+                    snap != null -> {
+                        onMessages(gid, snap)
+                        if (serverSnapshotSeen) notifyNewMessages(myUid, snap)
+                        if (!snap.metadata.isFromCache) serverSnapshotSeen = true
+                    }
+                }
+            }
+        return GroupListeners(members, messages)
+    }
+
+    private fun onMembers(gid: String, snap: QuerySnapshot) {
+        val remote = snap.documents.mapNotNull { it.toGroupMemberEntity() }
+        val removedUids = snap.documentChanges
+            .filter { it.type == DocumentChange.Type.REMOVED }
+            .map { it.document.id }
+        val fullSync = !snap.metadata.isFromCache
+
+        writeRoom {
+            if (!isAttached(gid)) return@writeRoom // I left meanwhile: do not bring the rows back
+            removedUids.forEach { groupDao.deleteMember(gid, it) }
+            for (m in remote) {
+                val local = groupDao.getMember(gid, m.uid)
+                if (local == null || m.updatedAt >= local.updatedAt) groupDao.upsertMember(m)
+            }
+            if (fullSync) {
+                val remoteUids = remote.map { it.uid }.toSet()
+                groupDao.getMembersByGroup(gid)
+                    .filter { it.uid !in remoteUids }
+                    .forEach { groupDao.deleteMember(gid, it.uid) }
+            }
+        }
+    }
+
+    /**
+     * Messages are only upserted: a REMOVED change on a "last 100" query usually means an old message left
+     * the window, not that it was deleted.
+     */
+    private fun onMessages(gid: String, snap: QuerySnapshot) {
+        val remote = snap.documents.mapNotNull { it.toMessageEntity() }
+        writeRoom {
+            if (!isAttached(gid)) return@writeRoom
+            for (m in remote) {
+                val local = messageDao.getById(m.id)
+                if (local == null || m.updatedAt >= local.updatedAt) messageDao.upsert(m)
+            }
+        }
+    }
+
+    private fun notifyNewMessages(myUid: String, snap: QuerySnapshot) {
+        val callback = newMessageListener ?: return
+        snap.documentChanges
+            .filter { it.type == DocumentChange.Type.ADDED && !it.document.metadata.hasPendingWrites() }
+            .mapNotNull { it.document.toMessageEntity() }
+            .filter { it.senderId != myUid }
+            .sortedBy { it.createdAt }
+            .forEach { callback(it) }
+    }
+
     // ---------------------------------------------------------------- Room helpers
 
     private fun writeRoom(block: suspend () -> Unit) {
@@ -138,8 +300,39 @@ class RemoteListeners(private val container: AppContainer) {
         if (local == null || remote.updatedAt >= local.updatedAt) userDao.upsert(remote)
     }
 
+    private suspend fun upsertGroupIfNewer(remote: GroupEntity) {
+        val local = groupDao.getById(remote.id)
+        if (local == null || remote.updatedAt >= local.updatedAt) groupDao.upsert(remote)
+    }
+
+    /**
+     * I am no longer in [group]: its members and chat are not readable any more, so they are cleared.
+     * A public group stays in Room (without me) for the discovery list; a private one is deleted.
+     */
+    private suspend fun dropGroupLocally(myUid: String, group: GroupEntity) {
+        groupDao.deleteMembersOfGroup(group.id)
+        messageDao.deleteByGroup(group.id)
+        val local = groupDao.getById(group.id) ?: group
+        if (local.isPublic) {
+            if (myUid in local.memberIds) {
+                groupDao.upsert(
+                    local.copy(
+                        memberIds = local.memberIds - myUid,
+                        memberCount = (local.memberCount - 1).coerceAtLeast(0),
+                    ),
+                )
+            }
+        } else {
+            groupDao.delete(group.id)
+        }
+    }
+
     private companion object {
         const val USERS = "users"
         const val FRIENDSHIPS = "friendships"
+        const val GROUPS = "groups"
+        const val MEMBERS = "members"
+        const val MESSAGES = "messages"
+        const val MESSAGES_LIMIT = 100L
     }
 }
