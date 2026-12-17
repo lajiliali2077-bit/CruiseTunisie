@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="validation_required">Ce champ est obligatoire.</string>
+    <string name="validation_invalid_email">Adresse e-mail invalide.</string>
+    <string name="validation_password_too_short">8 caractères minimum, avec au moins une lettre et un chiffre.</string>
+    <string name="validation_passwords_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="validation_invalid_username">3 à 20 caractères : lettres minuscules, chiffres, « _ » ou « . » uniquement.</string>
+    <string name="validation_too_long">Texte trop long.</string>
+    <string name="validation_out_of_range">Valeur hors de la plage autorisée.</string>
+</resources>

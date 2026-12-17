@@ -3,31 +3,42 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?android:attr/colorBackground"
+    android:paddingHorizontal="@dimen/screen_gutter">
+
+    <!-- Short red rail: the route line motif, left-aligned like the event cards. -->
+    <View
+        android:id="@+id/placeholderRail"
+        android:layout_width="@dimen/route_line_width"
+        android:layout_height="0dp"
+        android:background="@drawable/route_line_segment"
+        app:layout_constraintBottom_toBottomOf="@id/placeholderText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/placeholderText" />
 
     <TextView
         android:id="@+id/placeholderText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:gravity="center"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:layout_marginStart="@dimen/space_16"
+        android:textAppearance="@style/TextAppearance.Cruise.Headline"
         android:textColor="?attr/colorOnSurface"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toEndOf="@id/placeholderRail"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.4" />
 
     <ProgressBar
         android:id="@+id/progress"
-        style="?android:attr/progressBarStyle"
+        style="?android:attr/progressBarStyleSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_16"
         android:indeterminate="true"
+        android:indeterminateTint="?attr/colorPrimary"
         android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@id/placeholderText"
         app:layout_constraintTop_toBottomOf="@id/placeholderText" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

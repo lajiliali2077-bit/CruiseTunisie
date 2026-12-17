@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash -->
+    <string name="splash_tagline">Sorties et car meets en Tunisie</string>
+    <string name="splash_loading_description">Vérification de la session en cours</string>
+
+    <!-- Connexion -->
+    <string name="login_title">Bon retour</string>
+    <string name="login_subtitle">Connecte-toi pour retrouver tes sorties, tes groupes et ta carte.</string>
+    <string name="auth_email_hint">Adresse e-mail</string>
+    <string name="auth_password_hint">Mot de passe</string>
+    <string name="login_action">Se connecter</string>
+    <string name="login_in_progress">Connexion en cours</string>
+    <string name="login_no_account">Pas encore de compte ?</string>
+    <string name="login_go_signup">Créer un compte</string>
+    <string name="login_demo_section">Comptes de démonstration</string>
+    <string name="login_demo_member">Se connecter en tant que membre</string>
+    <string name="login_demo_admin">Se connecter en tant qu\'admin</string>
+    <string name="login_demo_note">Les données de démonstration sont créées automatiquement à la première connexion.</string>
+    <string name="auth_wordmark_rail_description">Ligne de route, emblème de Cruise Tunisie</string>
+
+    <!-- Inscription -->
+    <string name="signup_back">Retour</string>
+    <string name="signup_title">Créer un compte</string>
+    <string name="signup_subtitle">Rejoins la communauté des sorties et car meets en Tunisie.</string>
+    <string name="signup_section_identity">Ton profil</string>
+    <string name="signup_username_hint">Nom d\'utilisateur</string>
+    <string name="signup_username_prefix">\@</string>
+    <string name="signup_username_helper">3 à 20 caractères : lettres minuscules, chiffres, « _ » et « . »</string>
+    <string name="signup_display_name_hint">Nom affiché</string>
+    <string name="signup_display_name_helper">Visible par les autres membres, par exemple « Sami B. »</string>
+    <string name="signup_section_access">Connexion</string>
+    <string name="signup_password_helper">8 caractères minimum, avec au moins une lettre et un chiffre</string>
+    <string name="signup_password_confirm_hint">Confirmer le mot de passe</string>
+    <string name="signup_section_car">Ma voiture</string>
+    <string name="signup_car_caption">Facultatif. Tu pourras la modifier plus tard depuis ton profil.</string>
+    <string name="signup_car_add">Ajouter ma voiture</string>
+    <string name="signup_car_remove">Retirer ma voiture</string>
+    <string name="signup_car_brand_hint">Marque</string>
+    <string name="signup_car_model_hint">Modèle</string>
+    <string name="signup_car_year_hint">Année</string>
+    <string name="signup_car_year_helper">Entre %1$d et %2$d</string>
+    <string name="signup_car_color_hint">Couleur</string>
+    <string name="signup_action">Créer mon compte</string>
+    <string name="signup_in_progress">Création du compte en cours</string>
+    <string name="signup_have_account">Déjà un compte ?</string>
+    <string name="signup_go_login">Se connecter</string>
+</resources>

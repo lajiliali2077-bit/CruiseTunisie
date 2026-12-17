@@ -1,0 +1,378 @@
+rules_version = '2';
+
+// Cruise Tunisie - Firestore security rules (SPEC §4).
+// Rules are not filters: every query must be constrained exactly as the read rule requires
+// (locations: audience array-contains myUid; events: visibility == 'PUBLIC' or groupIds array-contains-any
+// my group ids; posts: hidden == false for non-admins; friendships: users array-contains myUid).
+// Demo seeding (SPEC §5.10): the two demo accounts may write documents whose id starts with "demo_".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------ helpers
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function userDoc() {
+      return /databases/$(database)/documents/users/$(uid());
+    }
+
+    // The only admin is the demo admin account, recognised by its e-mail (a user can never self-promote).
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'admin@cruisetunisie.tn';
+    }
+
+    function isDemo() {
+      return signedIn()
+        && request.auth.token.email in ['membre@cruisetunisie.tn', 'admin@cruisetunisie.tn'];
+    }
+
+    // A banned user is read-only.
+    function notBanned() {
+      return !exists(userDoc()) || get(userDoc()).data.get('banned', false) == false;
+    }
+
+    function isDemoId(id) {
+      return id.matches('demo_.*');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function groupPath(g) {
+      return /databases/$(database)/documents/groups/$(g);
+    }
+
+    function memberPath(g) {
+      return /databases/$(database)/documents/groups/$(g)/members/$(uid());
+    }
+
+    function isGroupOwner(g) {
+      return get(groupPath(g)).data.ownerId == uid();
+    }
+
+    // Owner check that also sees a group created in the same batch.
+    function isGroupOwnerAfter(g) {
+      return getAfter(groupPath(g)).data.ownerId == uid();
+    }
+
+    function isGroupManager(g) {
+      return exists(memberPath(g)) && get(memberPath(g)).data.role in ['OWNER', 'MODERATOR'];
+    }
+
+    function isMemberOf(g) {
+      return uid() in get(groupPath(g)).data.memberIds;
+    }
+
+    // users/{uid}.groupIds may stay the same, shrink (leave a group), or grow by exactly one gid appended LAST,
+    // and only if the membership document of that group exists after the batch.
+    function validGroupIdsChange() {
+      let before = resource.data.get('groupIds', []);
+      let after = request.resource.data.get('groupIds', []);
+      return after == before
+        || (after.size() < before.size() && before.toSet().hasAll(after))
+        || (after.size() == before.size() + 1
+            && after == before.concat([after[after.size() - 1]])
+            && existsAfter(/databases/$(database)/documents/groups/$(after[after.size() - 1])/members/$(uid())));
+    }
+
+    // ------------------------------------------------------------------ users
+
+    match /users/{u} {
+      allow read: if signedIn();
+
+      allow create: if signedIn() && (
+        (u == uid()
+          && incoming().get('banned', false) == false
+          && (incoming().get('role', 'MEMBER') == 'MEMBER'
+              || (incoming().get('role', 'MEMBER') == 'ADMIN' && isAdmin())))
+        || (isDemo() && isDemoId(u))
+      );
+
+      allow update: if signedIn() && (
+        (u == uid()
+          && notBanned()
+          && incoming().get('role', 'MEMBER') == existing().get('role', 'MEMBER')
+          && incoming().get('banned', false) == existing().get('banned', false)
+          && validGroupIdsChange())
+        || (isAdmin() && changedKeys().hasOnly(['banned', 'updatedAt']))
+        || (isDemo() && isDemoId(u))
+      );
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------ usernames (uniqueness)
+
+    match /usernames/{name} {
+      allow read: if signedIn();
+      allow create: if signedIn() && (
+        incoming().uid == uid()
+        || (isDemo() && incoming().uid.matches('demo_.*'))
+      );
+      allow update: if false;
+      allow delete: if signedIn() && existing().uid == uid();
+    }
+
+    // ------------------------------------------------------------------ friendships/{a_b}
+
+    match /friendships/{id} {
+      allow get: if signedIn() && (resource == null || uid() in resource.data.users);
+      allow list: if signedIn() && uid() in resource.data.users;
+
+      allow create: if signedIn()
+        && incoming().users.size() == 2
+        && uid() in incoming().users
+        && id == incoming().users[0] + '_' + incoming().users[1]
+        && (
+          (incoming().requesterId == uid() && incoming().status == 'PENDING' && notBanned())
+          || (isDemo()
+              && incoming().status == 'ACCEPTED'
+              && incoming().users.removeAll([uid()]).size() == 1
+              && incoming().users.removeAll([uid()])[0].matches('demo_.*'))
+        );
+
+      // Only the person who received the request can accept it.
+      allow update: if signedIn()
+        && uid() in existing().users
+        && notBanned()
+        && changedKeys().hasOnly(['status', 'updatedAt'])
+        && existing().status == 'PENDING'
+        && incoming().status == 'ACCEPTED'
+        && existing().requesterId != uid();
+
+      allow delete: if signedIn() && uid() in existing().users;
+    }
+
+    // ------------------------------------------------------------------ groups
+
+    match /groups/{g} {
+      // Self join / leave: only memberIds, memberCount, updatedAt change, by exactly my uid and +-1.
+      function selfJoinLeave() {
+        let added = incoming().memberIds.toSet().difference(existing().memberIds.toSet());
+        let removed = existing().memberIds.toSet().difference(incoming().memberIds.toSet());
+        return changedKeys().hasOnly(['memberIds', 'memberCount', 'updatedAt'])
+          && notBanned()
+          && (
+            (added == [uid()].toSet() && removed.size() == 0
+              && incoming().memberCount == existing().memberCount + 1)
+            || (removed == [uid()].toSet() && added.size() == 0
+              && incoming().memberCount == existing().memberCount - 1)
+          );
+      }
+
+      allow read: if signedIn();
+
+      allow create: if signedIn() && (
+        (incoming().ownerId == uid() && notBanned())
+        || (isDemo() && isDemoId(g))
+      );
+
+      allow update: if signedIn() && (
+        ((existing().ownerId == uid() || isGroupManager(g)) && notBanned())
+        || isAdmin()
+        || selfJoinLeave()
+        || (isDemo() && isDemoId(g))
+      );
+
+      allow delete: if signedIn() && (existing().ownerId == uid() || isAdmin());
+
+      // ---------------------------------------------------------------- members
+      match /members/{m} {
+        allow read: if signedIn();
+
+        allow create: if signedIn() && (
+          (m == uid() && incoming().role == 'MEMBER')
+          || (notBanned() && isGroupOwnerAfter(g))
+          || (notBanned() && isGroupManager(g) && incoming().role != 'OWNER')
+          || (isDemo() && (isDemoId(m) || m == uid()))
+        );
+
+        // The owner changes any role; a moderator only non-owner roles.
+        allow update: if signedIn()
+          && notBanned()
+          && changedKeys().hasOnly(['role', 'updatedAt'])
+          && (
+            isGroupOwner(g)
+            || (isGroupManager(g) && existing().role != 'OWNER' && incoming().role != 'OWNER')
+          );
+
+        allow delete: if signedIn() && (m == uid() || isGroupOwner(g) || isGroupManager(g));
+      }
+
+      // ---------------------------------------------------------------- chat messages
+      match /messages/{msg} {
+        allow read: if signedIn() && isMemberOf(g);
+
+        allow create: if signedIn() && isMemberOf(g) && (
+          (incoming().senderId == uid() && notBanned())
+          || (isDemo() && isDemoId(msg))
+        );
+
+        allow update: if false;
+        allow delete: if signedIn() && (existing().senderId == uid() || isAdmin());
+      }
+    }
+
+    // ------------------------------------------------------------------ events
+
+    match /events/{e} {
+      function canReadEvent() {
+        return resource.data.visibility == 'PUBLIC'
+          || resource.data.organizerId == uid()
+          || uid() in resource.data.participantIds
+          || resource.data.groupIds.hasAny(get(userDoc()).data.get('groupIds', []))
+          || isAdmin();
+      }
+
+      // SORTIE needs a destination; CAR_MEET has no waypoints, no destination and no route.
+      function validEventShape() {
+        let d = request.resource.data;
+        return (d.type == 'SORTIE' && d.get('destination', null) != null)
+          || (d.type == 'CAR_MEET'
+              && d.get('waypoints', []).size() == 0
+              && d.get('destination', null) == null
+              && d.get('routePolyline', null) == null);
+      }
+
+      // Join / leave: only participantIds (and updatedAt) change, by exactly my uid, within capacity.
+      function participantJoinLeave() {
+        let added = incoming().participantIds.toSet().difference(existing().participantIds.toSet());
+        let removed = existing().participantIds.toSet().difference(incoming().participantIds.toSet());
+        return changedKeys().hasOnly(['participantIds', 'updatedAt'])
+          && notBanned()
+          && (
+            (added == [uid()].toSet() && removed.size() == 0
+              && incoming().participantIds.size() <= existing().capacity)
+            || (removed == [uid()].toSet() && added.size() == 0)
+          );
+      }
+
+      allow get: if signedIn() && (resource == null || canReadEvent());
+      allow list: if signedIn() && canReadEvent();
+
+      allow create: if signedIn() && validEventShape() && (
+        (incoming().organizerId == uid() && notBanned())
+        || (isDemo() && isDemoId(e))
+      );
+
+      allow update: if signedIn() && (
+        (existing().organizerId == uid()
+          && incoming().organizerId == uid()
+          && notBanned()
+          && validEventShape())
+        || isAdmin()
+        || participantJoinLeave()
+        || (isDemo() && isDemoId(e))
+      );
+
+      allow delete: if signedIn() && (existing().organizerId == uid() || isAdmin());
+    }
+
+    // ------------------------------------------------------------------ live locations
+
+    match /locations/{u} {
+      // Demo positions: refresh coordinates and only ever ADD the current user to the audience.
+      function demoLocationUpdate() {
+        return changedKeys().hasOnly(['lat', 'lng', 'speedKmh', 'displayName', 'avatarUrl', 'updatedAt', 'audience'])
+          && incoming().audience.toSet().hasAll(existing().audience)
+          && incoming().audience.toSet().difference(existing().audience.toSet()).hasOnly([uid()]);
+      }
+
+      allow get: if signedIn() && (resource == null || u == uid() || uid() in resource.data.audience);
+      allow list: if signedIn() && uid() in resource.data.audience;
+
+      allow create: if signedIn() && (
+        (u == uid() && notBanned())
+        || (isDemo() && isDemoId(u))
+      );
+
+      allow update: if signedIn() && (
+        (u == uid() && notBanned())
+        || (isDemo() && isDemoId(u) && demoLocationUpdate())
+      );
+
+      allow delete: if signedIn() && u == uid();
+    }
+
+    // ------------------------------------------------------------------ forum
+
+    match /posts/{p} {
+      function canReadPost() {
+        return resource.data.hidden == false || isAdmin() || resource.data.authorId == uid();
+      }
+
+      // Like / comment counters move by at most one step and never go negative.
+      function counterStep() {
+        let dl = incoming().likeCount - existing().likeCount;
+        let dc = incoming().commentCount - existing().commentCount;
+        return dl >= -1 && dl <= 1 && dc >= -1 && dc <= 1
+          && incoming().likeCount >= 0 && incoming().commentCount >= 0;
+      }
+
+      allow get: if signedIn() && (resource == null || canReadPost());
+      allow list: if signedIn() && canReadPost();
+
+      allow create: if signedIn() && (
+        (incoming().authorId == uid()
+          && notBanned()
+          && incoming().likeCount == 0
+          && incoming().get('commentCount', 0) == 0
+          && incoming().pinned == false
+          && incoming().hidden == false)
+        || (isDemo() && isDemoId(p))
+      );
+
+      allow update: if signedIn() && (
+        (existing().authorId == uid()
+          && notBanned()
+          && changedKeys().hasOnly(['text', 'mediaUrl', 'mediaType', 'tags', 'updatedAt']))
+        || (isAdmin() && changedKeys().hasOnly(['pinned', 'hidden', 'updatedAt']))
+        || (notBanned()
+          && changedKeys().hasOnly(['likeCount', 'commentCount', 'updatedAt'])
+          && counterStep())
+      );
+
+      allow delete: if signedIn() && (existing().authorId == uid() || isAdmin());
+
+      match /comments/{c} {
+        allow read: if signedIn();
+        allow create: if signedIn() && (
+          (incoming().authorId == uid() && notBanned())
+          || (isDemo() && isDemoId(c))
+        );
+        allow update: if false;
+        allow delete: if signedIn() && (existing().authorId == uid() || isAdmin());
+      }
+
+      match /likes/{l} {
+        allow read: if signedIn();
+        allow create, delete: if signedIn() && l == uid() && notBanned();
+        allow update: if false;
+      }
+    }
+
+    // ------------------------------------------------------------------ moderation reports
+
+    match /reports/{r} {
+      allow create: if signedIn() && incoming().reporterId == uid() && notBanned();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Everything else is denied (no rule = no access).
+  }
+}

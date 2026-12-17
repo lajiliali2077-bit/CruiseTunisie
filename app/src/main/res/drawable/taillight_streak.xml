@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash accent only: a 2dp horizontal taillight streak (transparent, red, transparent). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerColor="@color/cruise_red"
+        android:endColor="@color/cruise_red_streak_clear"
+        android:startColor="@color/cruise_red_streak_clear"
+        android:type="linear" />
+    <size android:width="160dp" android:height="@dimen/streak_height" />
+</shape>

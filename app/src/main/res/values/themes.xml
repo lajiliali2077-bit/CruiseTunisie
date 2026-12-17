@@ -1,32 +1,92 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Thème clair (activé depuis les préférences). Le thème sombre est le thème par défaut (values-night). -->
-    <style name="Base.Theme.CruiseTunisie" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/cruise_red</item>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light theme (cool white + navy headers + red). The dark theme (values-night) is the default ambiance. -->
+<resources>
+    <style name="Base.Theme.CruiseTunisie" parent="Theme.Cruise.Components">
+        <item name="colorPrimary">@color/cruise_red_day</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/cruise_red_light</item>
-        <item name="colorOnPrimaryContainer">@color/cruise_on_red_container_light</item>
-        <item name="colorSecondary">@color/steel_secondary_light</item>
+        <item name="colorPrimaryContainer">@color/cruise_red_container_day</item>
+        <item name="colorOnPrimaryContainer">@color/cruise_on_red_container_day</item>
+        <item name="colorSecondary">@color/navy_brand</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/steel_secondary_container_light</item>
-        <item name="colorOnSecondaryContainer">@color/day_on_surface</item>
-        <item name="colorTertiary">@color/amber_tertiary</item>
-        <item name="colorOnTertiary">@color/amber_tertiary_dark_text</item>
+        <item name="colorSecondaryContainer">@color/day_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/navy_brand</item>
+        <item name="colorTertiary">@color/accent_amber_day</item>
+        <item name="colorOnTertiary">@color/white</item>
         <item name="android:colorBackground">@color/day_background</item>
-        <item name="colorOnBackground">@color/day_on_surface</item>
+        <item name="colorOnBackground">@color/day_ink</item>
         <item name="colorSurface">@color/day_surface</item>
-        <item name="colorOnSurface">@color/day_on_surface</item>
+        <item name="colorOnSurface">@color/day_ink</item>
         <item name="colorSurfaceVariant">@color/day_surface_variant</item>
-        <item name="colorOnSurfaceVariant">@color/day_on_surface_variant</item>
-        <item name="colorSurfaceContainerLowest">@color/day_surface_container_lowest</item>
-        <item name="colorSurfaceContainerLow">@color/day_surface_container_low</item>
+        <item name="colorOnSurfaceVariant">@color/day_ink_secondary</item>
+        <item name="colorSurfaceInverse">@color/navy_brand</item>
+        <item name="colorOnSurfaceInverse">@color/navy_ink</item>
+        <item name="colorSurfaceContainerLowest">@color/day_surface</item>
+        <item name="colorSurfaceContainerLow">@color/day_surface_low</item>
         <item name="colorSurfaceContainer">@color/day_surface_container</item>
-        <item name="colorSurfaceContainerHigh">@color/day_surface_container_high</item>
-        <item name="colorSurfaceContainerHighest">@color/day_surface_container_highest</item>
+        <item name="colorSurfaceContainerHigh">@color/day_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/day_surface_highest</item>
         <item name="colorOutline">@color/day_outline</item>
         <item name="colorOutlineVariant">@color/day_outline_variant</item>
-        <item name="colorError">@color/error_light</item>
+        <item name="colorError">@color/error_red_day</item>
         <item name="colorOnError">@color/white</item>
+        <item name="android:textColorPrimary">@color/day_ink</item>
+        <item name="android:textColorSecondary">@color/day_ink_secondary</item>
+        <item name="colorControlNormal">@color/day_ink_secondary</item>
+
+        <!-- Cruise attributes -->
+        <item name="colorAccentAmber">@color/accent_amber_day</item>
+        <item name="colorCarMeet">@color/carmeet_blue_day</item>
+        <item name="colorSuccess">@color/success_green_day</item>
+        <item name="colorSurfaceRaised">@color/day_surface_variant</item>
+        <item name="colorTextSecondary">@color/day_ink_secondary</item>
+
         <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Shared typography, shapes and component defaults (identical in light and dark). -->
+    <style name="Theme.Cruise.Components" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="fontFamily">@font/albert_sans</item>
+        <item name="android:fontFamily">@font/albert_sans</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Cruise.Display</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Cruise.Display</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Cruise.Display</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Cruise.Headline</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Cruise.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Cruise.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Cruise.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Cruise.Subtitle</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Cruise.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Cruise.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Cruise.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Cruise.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Cruise.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Cruise.Label</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Cruise.Caption</item>
+
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Cruise.Chip</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Cruise.Field</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Cruise.Field</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Cruise.Panel</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Cruise.Panel</item>
+
+        <item name="materialButtonStyle">@style/Widget.Cruise.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Cruise.Button.Ghost</item>
+        <item name="borderlessButtonStyle">@style/Widget.Cruise.Button.Text</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Cruise.Fab</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.Cruise.Fab.Extended</item>
+        <item name="materialCardViewStyle">@style/Widget.Cruise.Card</item>
+        <item name="textInputStyle">@style/Widget.Cruise.TextInputLayout</item>
+        <item name="chipStyle">@style/Widget.Cruise.Chip.Filter</item>
+        <item name="bottomNavigationStyle">@style/Widget.Cruise.BottomNav</item>
+        <item name="toolbarStyle">@style/Widget.Cruise.Toolbar</item>
+        <item name="snackbarStyle">@style/Widget.Cruise.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.Cruise.Snackbar.Text</item>
+        <item name="snackbarButtonStyle">@style/Widget.Cruise.Snackbar.Action</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.Cruise.LinearProgress</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.Cruise.CircularProgress</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Cruise.BottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Cruise.AlertDialog</item>
     </style>
 
     <style name="Theme.CruiseTunisie" parent="Base.Theme.CruiseTunisie" />

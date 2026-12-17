@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cruise component styles. The theme wires most of them as defaults; see docs/DESIGN.md. -->
+<resources>
+
+    <!-- Buttons ============================================================== -->
+    <!-- Primary action: filled red, octagonal (all corners cut). -->
+    <style name="Widget.Cruise.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_min_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_24</item>
+        <item name="android:paddingEnd">@dimen/space_24</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="backgroundTint">@color/button_filled_bg</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Badge</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Secondary action: outlined, same geometry. -->
+    <style name="Widget.Cruise.Button.Ghost" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_min_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_24</item>
+        <item name="android:paddingEnd">@dimen/space_24</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/button_ghost_text</item>
+        <item name="iconTint">@color/button_ghost_text</item>
+        <item name="strokeColor">@color/button_ghost_stroke</item>
+        <item name="strokeWidth">@dimen/stroke_hairline</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Badge</item>
+    </style>
+
+    <!-- Tertiary action: text only, red. -->
+    <style name="Widget.Cruise.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="iconTint">?attr/colorPrimary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Chip</item>
+    </style>
+
+    <!-- Floating action buttons: octagonal badge. -->
+    <style name="Widget.Cruise.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="tint">?attr/colorOnPrimary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Badge</item>
+        <item name="elevation">2dp</item>
+    </style>
+
+    <style name="Widget.Cruise.Fab.Extended" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Badge</item>
+        <item name="elevation">2dp</item>
+    </style>
+
+    <!-- Cards ================================================================ -->
+    <!-- Instrument panel: flat surface, hairline stroke, top-end chamfer, no shadow. -->
+    <style name="Widget.Cruise.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="strokeWidth">@dimen/stroke_hairline</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Panel</item>
+        <item name="cardForegroundColor">@color/transparent</item>
+    </style>
+
+    <!-- Same panel one step up (nested or highlighted content). -->
+    <style name="Widget.Cruise.Card.Raised" parent="Widget.Cruise.Card">
+        <item name="cardBackgroundColor">?attr/colorSurfaceRaised</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+    </style>
+
+    <!-- Text fields ========================================================== -->
+    <style name="Widget.Cruise.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Field</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
+        <item name="boxStrokeWidth">@dimen/stroke_hairline</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">@color/field_hint</item>
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+        <item name="hintTextAppearance">@style/TextAppearance.Cruise.Caption</item>
+        <item name="helperTextTextAppearance">@style/TextAppearance.Cruise.Caption</item>
+        <item name="errorTextAppearance">@style/TextAppearance.Cruise.Caption</item>
+        <item name="startIconTint">?attr/colorTextSecondary</item>
+        <item name="endIconTint">?attr/colorTextSecondary</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Cruise.TextInputEditText</item>
+    </style>
+
+    <style name="ThemeOverlay.Cruise.TextInputEditText" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+        <item name="editTextStyle">@style/Widget.Cruise.TextInputEditText</item>
+    </style>
+
+    <style name="Widget.Cruise.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Body</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Exposed dropdown menus (filters, pickers). -->
+    <style name="Widget.Cruise.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Field</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">@color/field_hint</item>
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+        <item name="endIconTint">?attr/colorTextSecondary</item>
+    </style>
+
+    <!-- Chips ================================================================ -->
+    <style name="Widget.Cruise.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Chip</item>
+        <item name="chipBackgroundColor">@color/chip_filter_bg</item>
+        <item name="chipStrokeColor">@color/chip_filter_stroke</item>
+        <item name="chipStrokeWidth">@dimen/stroke_hairline</item>
+        <item name="android:textColor">@color/chip_filter_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Label</item>
+        <item name="checkedIconTint">?attr/colorOnPrimaryContainer</item>
+        <item name="chipIconTint">@color/chip_filter_text</item>
+    </style>
+
+    <!-- Read-only event type tags: small, tinted background, colored text, no stroke. -->
+    <style name="Widget.Cruise.Chip.Tag" parent="Widget.Material3.Chip.Assist">
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Chip</item>
+        <item name="chipMinHeight">24dp</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipStartPadding">@dimen/space_4</item>
+        <item name="chipEndPadding">@dimen/space_4</item>
+        <item name="textStartPadding">@dimen/space_4</item>
+        <item name="textEndPadding">@dimen/space_4</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Caption</item>
+        <item name="android:checkable">false</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="rippleColor">@color/transparent</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Cruise.Chip.Tag.Sortie" parent="Widget.Cruise.Chip.Tag">
+        <item name="chipBackgroundColor">@color/tag_sortie_container</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.Cruise.Chip.Tag.CarMeet" parent="Widget.Cruise.Chip.Tag">
+        <item name="chipBackgroundColor">@color/tag_carmeet_container</item>
+        <item name="android:textColor">?attr/colorCarMeet</item>
+    </style>
+
+    <!-- Toolbar ============================================================== -->
+    <style name="Widget.Cruise.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/transparent</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Cruise.Title</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.Cruise.Caption</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorTextSecondary</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Progress ============================================================= -->
+    <style name="Widget.Cruise.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">?attr/colorOutlineVariant</item>
+        <item name="trackThickness">@dimen/progress_track</item>
+        <item name="trackCornerRadius">2dp</item>
+        <item name="indicatorTrackGapSize">0dp</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+    </style>
+
+    <!-- Splash only: 2dp indeterminate red streak on a clear track. -->
+    <style name="Widget.Cruise.LinearProgress.Streak" parent="Widget.Cruise.LinearProgress">
+        <item name="android:indeterminate">true</item>
+        <item name="trackThickness">@dimen/streak_height</item>
+        <item name="trackCornerRadius">1dp</item>
+        <item name="trackColor">@color/transparent</item>
+    </style>
+
+    <style name="Widget.Cruise.CircularProgress" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">@color/transparent</item>
+        <item name="indicatorSize">36dp</item>
+        <item name="trackThickness">3dp</item>
+        <item name="trackCornerRadius">1.5dp</item>
+    </style>
+
+    <!-- Bottom navigation ==================================================== -->
+    <!-- No M3 pill: the indicator is hidden; the active tab shows a 3dp red taillight bar (bg_nav_item). -->
+    <style name="Widget.Cruise.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@drawable/bg_bottom_nav</item>
+        <item name="backgroundTint">@null</item>
+        <item name="elevation">0dp</item>
+        <item name="itemBackground">@drawable/bg_nav_item</item>
+        <item name="itemIconTint">@color/nav_item_tint</item>
+        <item name="itemTextColor">@color/nav_item_tint</item>
+        <item name="itemRippleColor">@color/transparent</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Cruise.BottomNav.Indicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Cruise.NavLabel</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Cruise.NavLabel</item>
+        <item name="itemTextAppearanceActiveBoldEnabled">false</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.Cruise.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/transparent</item>
+    </style>
+
+    <!-- Snackbar ============================================================= -->
+    <style name="Widget.Cruise.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">?attr/colorSurfaceRaised</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Chip</item>
+    </style>
+
+    <style name="Widget.Cruise.Snackbar.Text" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Body</item>
+    </style>
+
+    <style name="Widget.Cruise.Snackbar.Action" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Button</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Sheets and dialogs =================================================== -->
+    <style name="Widget.Cruise.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Sheet</item>
+    </style>
+
+    <style name="ThemeOverlay.Cruise.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Cruise.BottomSheet</item>
+    </style>
+
+    <style name="ThemeOverlay.Cruise.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cruise.Panel</item>
+        <item name="colorSurface">?attr/colorSurfaceRaised</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Cruise.AlertDialog.Title</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Cruise.AlertDialog.Body</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Cruise.Button.Text</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Cruise.Button.Text</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Cruise.Button.Text</item>
+    </style>
+
+    <style name="Cruise.AlertDialog.Title" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Title</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Cruise.AlertDialog.Body" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/TextAppearance.Cruise.Body</item>
+        <item name="android:textColor">?attr/colorTextSecondary</item>
+    </style>
+
+    <!-- Avatars (ShapeableImageView). -->
+    <style name="Widget.Cruise.Avatar" parent="">
+        <item name="shapeAppearance">@style/ShapeAppearance.Cruise.Avatar</item>
+        <item name="android:scaleType">centerCrop</item>
+        <item name="android:background">?attr/colorSurfaceRaised</item>
+    </style>
+</resources>

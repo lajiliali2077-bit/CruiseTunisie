@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Type scale. Display/titles/numbers: Saira Semi Condensed. Body/UI: Albert Sans. Sentence case everywhere. -->
+<resources>
+    <style name="TextAppearance.Cruise.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/saira_semi_condensed_bold</item>
+        <item name="android:fontFamily">@font/saira_semi_condensed_bold</item>
+        <item name="android:textSize">34sp</item>
+        <item name="lineHeight">40sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/saira_semi_condensed_semibold</item>
+        <item name="android:fontFamily">@font/saira_semi_condensed_semibold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="lineHeight">32sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/saira_semi_condensed_semibold</item>
+        <item name="android:fontFamily">@font/saira_semi_condensed_semibold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="lineHeight">26sp</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Subtitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/albert_sans_medium</item>
+        <item name="android:fontFamily">@font/albert_sans_medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/albert_sans</item>
+        <item name="android:fontFamily">@font/albert_sans</item>
+        <item name="android:textSize">15sp</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/albert_sans_medium</item>
+        <item name="android:fontFamily">@font/albert_sans_medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="lineHeight">18sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/albert_sans</item>
+        <item name="android:fontFamily">@font/albert_sans</item>
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Countdown, stopwatch, distances, counters: tabular figures so digits do not jitter. -->
+    <style name="TextAppearance.Cruise.Number" parent="TextAppearance.Cruise.Headline">
+        <item name="fontFamily">@font/saira_semi_condensed_bold</item>
+        <item name="android:fontFamily">@font/saira_semi_condensed_bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Number.Large" parent="TextAppearance.Cruise.Number">
+        <item name="android:textSize">34sp</item>
+        <item name="lineHeight">40sp</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Number.Small" parent="TextAppearance.Cruise.Number">
+        <item name="fontFamily">@font/saira_semi_condensed_semibold</item>
+        <item name="android:fontFamily">@font/saira_semi_condensed_semibold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/albert_sans_medium</item>
+        <item name="android:fontFamily">@font/albert_sans_medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.Cruise.NavLabel" parent="TextAppearance.Cruise.Label">
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+    </style>
+</resources>

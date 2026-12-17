@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SORTIE route line: red 3dp vertical rail at the left edge of an event card. Stretch with the view height. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tag_sortie" />
+    <corners android:radius="1.5dp" />
+    <size android:width="@dimen/route_line_width" android:height="24dp" />
+</shape>

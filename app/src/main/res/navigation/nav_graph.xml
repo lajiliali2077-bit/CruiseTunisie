@@ -2,9 +2,48 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment">
-    <!-- Phase 2 ajoutera splash/login et changera la destination de départ. -->
+    app:startDestination="@id/splashFragment">
 
+    <!-- Authentication (SPEC §5.1): splash decides between Home (existing session) and Login. -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="tn.cruisetunisie.ui.auth.SplashFragment">
+        <action
+            android:id="@+id/action_splash_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="tn.cruisetunisie.ui.auth.LoginFragment">
+        <action
+            android:id="@+id/action_login_to_signup"
+            app:destination="@id/signupFragment" />
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signupFragment"
+        android:name="tn.cruisetunisie.ui.auth.SignupFragment">
+        <action
+            android:id="@+id/action_signup_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- The 5 top-level destinations (bottom navigation). -->
     <fragment
         android:id="@+id/homeFragment"
         android:name="tn.cruisetunisie.ui.home.HomeFragment"

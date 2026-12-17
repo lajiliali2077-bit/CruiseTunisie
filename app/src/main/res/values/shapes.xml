@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shape hierarchy: the chamfer (cut corner) is the signature; not one radius everywhere. -->
+<resources>
+    <!-- Cards and panels: rounded 6dp, top-end corner cut 14dp (instrument panel). -->
+    <style name="ShapeAppearance.Cruise.Panel" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_panel</item>
+        <item name="cornerFamilyTopRight">cut</item>
+        <item name="cornerSizeTopRight">@dimen/chamfer_panel</item>
+    </style>
+
+    <!-- Primary buttons and FAB: all corners cut 8dp (octagonal badge). -->
+    <style name="ShapeAppearance.Cruise.Badge" parent="">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">@dimen/chamfer_button</item>
+    </style>
+
+    <!-- Text fields, dialogs, menus. -->
+    <style name="ShapeAppearance.Cruise.Field" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_panel</item>
+    </style>
+
+    <!-- Chips and tags. -->
+    <style name="ShapeAppearance.Cruise.Chip" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_chip</item>
+    </style>
+
+    <!-- Bottom sheets: top corners cut 18dp, bottom square. -->
+    <style name="ShapeAppearance.Cruise.Sheet" parent="">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSizeTopLeft">@dimen/chamfer_sheet</item>
+        <item name="cornerSizeTopRight">@dimen/chamfer_sheet</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Avatars. -->
+    <style name="ShapeAppearance.Cruise.Avatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

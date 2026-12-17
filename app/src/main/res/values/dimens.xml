@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing scale -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_48">48dp</dimen>
+    <dimen name="screen_gutter">20dp</dimen>
+
+    <!-- Shapes -->
+    <dimen name="corner_chip">4dp</dimen>
+    <dimen name="corner_panel">6dp</dimen>
+    <dimen name="chamfer_panel">14dp</dimen>
+    <dimen name="chamfer_button">8dp</dimen>
+    <dimen name="chamfer_sheet">18dp</dimen>
+    <dimen name="stroke_hairline">1dp</dimen>
+
+    <!-- Components -->
+    <dimen name="button_min_height">52dp</dimen>
+    <dimen name="avatar_small">32dp</dimen>
+    <dimen name="avatar_medium">44dp</dimen>
+    <dimen name="avatar_large">88dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="progress_track">4dp</dimen>
+    <dimen name="streak_height">2dp</dimen>
+
+    <!-- Route line (signature element of event cards) -->
+    <dimen name="route_rail_width">24dp</dimen>
+    <dimen name="route_line_width">3dp</dimen>
+    <dimen name="route_stop_size">8dp</dimen>
+    <dimen name="route_end_size">12dp</dimen>
+    <dimen name="meet_pin_width">16dp</dimen>
+    <dimen name="meet_pin_height">20dp</dimen>
+</resources>

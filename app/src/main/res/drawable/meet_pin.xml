@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CAR_MEET marker: a single blue pin, no route line. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/meet_pin_width"
+    android:height="@dimen/meet_pin_height"
+    android:viewportWidth="16"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="@color/tag_carmeet"
+        android:fillType="evenOdd"
+        android:pathData="M8,0C3.58,0 0,3.4 0,7.7C0,13.2 8,20 8,20S16,13.2 16,7.7C16,3.4 12.42,0 8,0ZM8,10.6A2.9,2.9 0 1,1 8,4.8A2.9,2.9 0 1,1 8,10.6Z" />
+</vector>

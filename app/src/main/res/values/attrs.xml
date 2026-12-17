@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cruise theme attributes that Material does not provide. Use them in layouts as ?attr/name. -->
+<resources>
+    <!-- Stops, waypoints, timers, relative times ("il y a X min"). -->
+    <attr name="colorAccentAmber" format="color|reference" />
+    <!-- Car meet events (pin, tag). -->
+    <attr name="colorCarMeet" format="color|reference" />
+    <!-- Positive confirmation (accepted, synced). -->
+    <attr name="colorSuccess" format="color|reference" />
+    <!-- One step above colorSurface: snackbars, pressed rows, sheet handles. -->
+    <attr name="colorSurfaceRaised" format="color|reference" />
+    <!-- Secondary text and inactive icons. -->
+    <attr name="colorTextSecondary" format="color|reference" />
+</resources>

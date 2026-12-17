@@ -1,14 +1,20 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 2.1 IN PROGRESS (Phase 2 auth & roles)
-- Last done: Phase 1 committed + pushed (build/tests/lint green, smoke run OK)
+- Phase/task: 3.0 IN PROGRESS (Phase 3 profile/friends/settings)
+- Last done: Phase 2 done: design system (docs/DESIGN.md), auth+demo login OK on device, seed (Room sync + Firestore background), rules deployed
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-17 | Demo seed: Room awaited, Firestore part in background (appScope), parallel per section; group joins sequential | login was ~40 s with sequential round trips
+- 2026-12-17 | OWNER: brand identity navy blue + red (dark bg #0A1428, red #E10600); sleek, original design system in docs/DESIGN.md | owner request, overrides SPEC black/charcoal
+- 2026-12-17 | users.groupIds mirrors group membership (appended last + existsAfter member doc in rules) | lets rules authorize GROUPS events queries without per-group loops
+- 2026-12-17 | Demo seed written by the app under ids prefixed demo_ (rules allow demo accounts to write demo_ docs) | SPEC 5.1: app creates demo data itself; rules otherwise forbid writing other users docs
+- 2026-12-17 | Remote layer generic: FirestoreDataSource(set/update/delete/listen by path) + per-entity mappers; PendingOp payload = JSON of the Firestore map | one SyncWorker for all collections
+- 2026-12-17 | Timestamps stored as Long epoch millis in Firestore (not Timestamp) | same type in Room/Firestore, simple LWW compare
 - 2026-12-17 | Room table for groups named cruise_groups | GROUPS is an SQLite keyword
 - 2026-12-17 | Theme: android:windowLightNavigationBar removed | API 27+ only (minSdk 26), edge-to-edge handles it
 - 2026-12-17 | Kotlin Gradle plugin pinned to 2.4.10 (root `kotlin-android` apply false) | AGP 9.5 built-in Kotlin is 2.2.0, Firebase BoM 35 / stdlib need 2.4 metadata
@@ -36,16 +42,18 @@
 - [x] 1.9 Phase end: lint, smoke run, push
 
 ## Phase 2 — Auth and roles (§5.1, §5.10)
-- [ ] 2.1 AuthDataSource + FirestoreDataSource (users, usernames) + AuthRepo/UserRepo
-- [ ] 2.2 Splash (ProgressBar) → session check → Home/Login
-- [ ] 2.3 Login (validation, French error mapping) + demo buttons (member/admin, auto-create)
-- [ ] 2.4 Sign-up (unique username, password ×2, optional car)
-- [ ] 2.5 Roles: ADMIN menu visibility, banned = read-only (RolePolicy + tests)
-- [ ] 2.6 Seed §5.10 (idempotent): 3 groups, 6 events, 8 posts, fictional friends' locations
-- [ ] 2.7 firestore.rules v1 + firebase.json + .firebaserc, deployed
-- [ ] 2.8 Phase end: lint, smoke run, push
+- [x] 2.0 Design system (docs/DESIGN.md, fonts, colors, shapes, component styles, bottom nav)
+- [x] 2.1 AuthDataSource + FirestoreDataSource (users, usernames) + AuthRepo/UserRepo
+- [x] 2.2 Splash (ProgressBar) → session check → Home/Login
+- [x] 2.3 Login (validation, French error mapping) + demo buttons (member/admin, auto-create)
+- [x] 2.4 Sign-up (unique username, password ×2, optional car)
+- [x] 2.5 Roles: ADMIN menu visibility, banned = read-only (RolePolicy + tests)
+- [x] 2.6 Seed §5.10 (idempotent): 3 groups, 6 events, 8 posts, fictional friends' locations
+- [x] 2.7 firestore.rules v1 + firebase.json + .firebaserc, deployed
+- [x] 2.8 Phase end: lint, smoke run, push
 
 ## Phase 3 — Profile, friends, preferences (§5.5)
+- [ ] 3.0 Design fix: Saira Semi Condensed display font not rendering (provider fetch) — verify/fix
 - [ ] 3.1 Profile screen (avatar camera/gallery, bio, car, stats) + edit
 - [ ] 3.2 MediaStorage (Cloudinary unsigned + Local fallback) with progress
 - [ ] 3.3 Friends: search by username, requests send/accept/decline, list sorted (active/alpha) + tests

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:paddingHorizontal="@dimen/screen_gutter"
+    tools:context=".ui.auth.SplashFragment">
+
+    <!-- Left-aligned wordmark, slightly above the optical center. -->
+    <TextView
+        android:id="@+id/splashWordmark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_4"
+        android:text="@string/app_name"
+        android:textAppearance="@style/TextAppearance.Cruise.Display"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.42" />
+
+    <!-- The one orchestrated motion: a red taillight streak running under the wordmark (indeterminate progress). -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/splashStreak"
+        style="@style/Widget.Cruise.LinearProgress.Streak"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:contentDescription="@string/splash_loading_description"
+        android:indeterminate="true"
+        app:layout_constraintEnd_toEndOf="@id/splashWordmark"
+        app:layout_constraintStart_toStartOf="@id/splashWordmark"
+        app:layout_constraintTop_toBottomOf="@id/splashWordmark" />
+
+    <TextView
+        android:id="@+id/splashTagline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/splash_tagline"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorTextSecondary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/splashWordmark"
+        app:layout_constraintTop_toBottomOf="@id/splashStreak" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

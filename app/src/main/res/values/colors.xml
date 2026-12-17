@@ -1,54 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Raw palette tokens. Layouts never use these directly: they go through theme attributes (see docs/DESIGN.md). -->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
 
-    <!-- Palette Cruise Tunisie (ambiance conduite de nuit) -->
+    <!-- Brand red -->
     <color name="cruise_red">#FFE10600</color>
-    <color name="cruise_red_dark">#FF9E0400</color>
-    <color name="cruise_red_light">#FFFFDAD4</color>
-    <color name="cruise_on_red_container_dark">#FFFFDAD4</color>
-    <color name="cruise_on_red_container_light">#FF410000</color>
-    <color name="cruise_red_container_dark">#FF5C0A05</color>
+    <color name="cruise_red_pressed">#FFB30500</color>
+    <color name="cruise_red_day">#FFD10500</color>
+    <color name="cruise_red_container_night">#FF3A0F18</color>
+    <color name="cruise_on_red_container_night">#FFFFB4A8</color>
+    <color name="cruise_red_container_day">#FFFBE1DD</color>
+    <color name="cruise_on_red_container_day">#FF5A0A0A</color>
+    <color name="cruise_red_streak_clear">#00E10600</color>
 
-    <color name="night_background">#FF0B0B0D</color>
-    <color name="night_surface">#FF16161A</color>
-    <color name="night_surface_variant">#FF222228</color>
-    <color name="night_surface_container_lowest">#FF08080A</color>
-    <color name="night_surface_container_low">#FF121215</color>
-    <color name="night_surface_container">#FF16161A</color>
-    <color name="night_surface_container_high">#FF1C1C21</color>
-    <color name="night_surface_container_highest">#FF222228</color>
-    <color name="night_on_surface">#FFF2F2F4</color>
-    <color name="night_on_surface_variant">#FFB4B4BC</color>
-    <color name="night_outline">#FF4A4A52</color>
-    <color name="night_outline_variant">#FF303036</color>
+    <!-- Brand navy (night) -->
+    <color name="navy_950">#FF07101F</color>
+    <color name="navy_900">#FF0A1428</color>
+    <color name="navy_880">#FF0D182E</color>
+    <color name="navy_850">#FF101D36</color>
+    <color name="navy_800">#FF182A4A</color>
+    <color name="navy_780">#FF1F3256</color>
+    <color name="navy_750">#FF1B2C4D</color>
+    <color name="navy_700">#FF24375C</color>
+    <color name="navy_ink">#FFEEF2F8</color>
+    <color name="navy_ink_secondary">#FF9AA8C2</color>
+    <color name="navy_secondary_night">#FF8FB0E8</color>
+    <color name="navy_on_secondary_container_night">#FFDCE6F7</color>
 
-    <color name="day_background">#FFF5F5F7</color>
+    <!-- Brand navy (day) -->
+    <color name="navy_brand">#FF0F2347</color>
+    <color name="day_background">#FFF3F6FB</color>
     <color name="day_surface">#FFFFFFFF</color>
-    <color name="day_surface_variant">#FFE8E8EC</color>
-    <color name="day_surface_container_lowest">#FFFFFFFF</color>
-    <color name="day_surface_container_low">#FFF9F9FB</color>
-    <color name="day_surface_container">#FFF1F1F4</color>
-    <color name="day_surface_container_high">#FFEBEBEF</color>
-    <color name="day_surface_container_highest">#FFE5E5EA</color>
-    <color name="day_on_surface">#FF121214</color>
-    <color name="day_on_surface_variant">#FF46464E</color>
-    <color name="day_outline">#FF76767E</color>
-    <color name="day_outline_variant">#FFC6C6CE</color>
+    <color name="day_surface_low">#FFF8FAFD</color>
+    <color name="day_surface_container">#FFEEF2F8</color>
+    <color name="day_surface_variant">#FFE6ECF5</color>
+    <color name="day_surface_highest">#FFDDE4EF</color>
+    <color name="day_ink">#FF0F1B33</color>
+    <color name="day_ink_secondary">#FF4A5A78</color>
+    <color name="day_outline">#FFC9D3E3</color>
+    <color name="day_outline_variant">#FFDDE4EF</color>
+    <color name="day_secondary_container">#FFDCE4F2</color>
 
-    <color name="steel_secondary_dark">#FFB0B7C3</color>
-    <color name="steel_secondary_light">#FF4A5260</color>
-    <color name="steel_secondary_container_dark">#FF2E333B</color>
-    <color name="steel_secondary_container_light">#FFDCE2EC</color>
-    <color name="amber_tertiary">#FFFFB300</color>
-    <color name="amber_tertiary_dark_text">#FF3E2A00</color>
+    <!-- Functional accents (meaning only, never decoration) -->
+    <color name="accent_amber">#FFF2A33A</color>
+    <color name="accent_amber_day">#FFB86E00</color>
+    <color name="accent_amber_on">#FF2B1900</color>
+    <color name="carmeet_blue">#FF5AA9FF</color>
+    <color name="carmeet_blue_day">#FF1F6FD1</color>
+    <color name="success_green">#FF3CCB8C</color>
+    <color name="success_green_day">#FF15895A</color>
+    <color name="error_red">#FFFF5A5F</color>
+    <color name="error_red_day">#FFC8242B</color>
+    <color name="on_error_night">#FF3D0006</color>
 
-    <color name="error_dark">#FFFFB4AB</color>
-    <color name="on_error_dark">#FF690005</color>
-    <color name="error_light">#FFBA1A1A</color>
-
-    <!-- Étiquettes de type d'événement -->
+    <!-- Event type tags (names used by code and drawables; keep) -->
     <color name="tag_sortie">#FFE10600</color>
-    <color name="tag_carmeet">#FF1E88E5</color>
+    <color name="tag_carmeet">#FF5AA9FF</color>
 </resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages d'erreur Firebase traduits en français (FirebaseErrors.messageFor).
+     error_generic, error_network et error_offline sont définis dans strings.xml et réutilisés. -->
+<resources>
+    <string name="error_invalid_credentials">E-mail ou mot de passe incorrect.</string>
+    <string name="error_email_in_use">Cette adresse e-mail est déjà utilisée.</string>
+    <string name="error_weak_password">Mot de passe trop faible (8 caractères minimum).</string>
+    <string name="error_permission_denied">Action non autorisée.</string>
+    <string name="error_user_disabled">Ce compte a été désactivé.</string>
+    <string name="error_too_many_requests">Trop de tentatives. Réessaie dans quelques minutes.</string>
+    <string name="error_username_taken">Ce nom d\'utilisateur est déjà pris.</string>
+    <string name="error_banned">Votre compte est suspendu : lecture seule</string>
+    <string name="error_not_found">Élément introuvable.</string>
+</resources>

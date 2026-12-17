@@ -1,31 +1,45 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Thème sombre (par défaut) : ambiance conduite de nuit, noir/anthracite et accent rouge. -->
-    <style name="Base.Theme.CruiseTunisie" parent="Theme.Material3.DayNight.NoActionBar">
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme (default ambiance): deep night navy, flat surfaces, brand red for action only. -->
+<resources>
+    <style name="Base.Theme.CruiseTunisie" parent="Theme.Cruise.Components">
         <item name="colorPrimary">@color/cruise_red</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/cruise_red_container_dark</item>
-        <item name="colorOnPrimaryContainer">@color/cruise_on_red_container_dark</item>
-        <item name="colorSecondary">@color/steel_secondary_dark</item>
-        <item name="colorOnSecondary">@color/night_background</item>
-        <item name="colorSecondaryContainer">@color/steel_secondary_container_dark</item>
-        <item name="colorOnSecondaryContainer">@color/night_on_surface</item>
-        <item name="colorTertiary">@color/amber_tertiary</item>
-        <item name="colorOnTertiary">@color/amber_tertiary_dark_text</item>
-        <item name="android:colorBackground">@color/night_background</item>
-        <item name="colorOnBackground">@color/night_on_surface</item>
-        <item name="colorSurface">@color/night_surface</item>
-        <item name="colorOnSurface">@color/night_on_surface</item>
-        <item name="colorSurfaceVariant">@color/night_surface_variant</item>
-        <item name="colorOnSurfaceVariant">@color/night_on_surface_variant</item>
-        <item name="colorSurfaceContainerLowest">@color/night_surface_container_lowest</item>
-        <item name="colorSurfaceContainerLow">@color/night_surface_container_low</item>
-        <item name="colorSurfaceContainer">@color/night_surface_container</item>
-        <item name="colorSurfaceContainerHigh">@color/night_surface_container_high</item>
-        <item name="colorSurfaceContainerHighest">@color/night_surface_container_highest</item>
-        <item name="colorOutline">@color/night_outline</item>
-        <item name="colorOutlineVariant">@color/night_outline_variant</item>
-        <item name="colorError">@color/error_dark</item>
-        <item name="colorOnError">@color/on_error_dark</item>
+        <item name="colorPrimaryContainer">@color/cruise_red_container_night</item>
+        <item name="colorOnPrimaryContainer">@color/cruise_on_red_container_night</item>
+        <item name="colorSecondary">@color/navy_secondary_night</item>
+        <item name="colorOnSecondary">@color/navy_900</item>
+        <item name="colorSecondaryContainer">@color/navy_750</item>
+        <item name="colorOnSecondaryContainer">@color/navy_on_secondary_container_night</item>
+        <item name="colorTertiary">@color/accent_amber</item>
+        <item name="colorOnTertiary">@color/accent_amber_on</item>
+        <item name="android:colorBackground">@color/navy_900</item>
+        <item name="colorOnBackground">@color/navy_ink</item>
+        <item name="colorSurface">@color/navy_850</item>
+        <item name="colorOnSurface">@color/navy_ink</item>
+        <item name="colorSurfaceVariant">@color/navy_800</item>
+        <item name="colorOnSurfaceVariant">@color/navy_ink_secondary</item>
+        <item name="colorSurfaceInverse">@color/navy_ink</item>
+        <item name="colorOnSurfaceInverse">@color/navy_900</item>
+        <item name="colorSurfaceContainerLowest">@color/navy_950</item>
+        <item name="colorSurfaceContainerLow">@color/navy_880</item>
+        <item name="colorSurfaceContainer">@color/navy_850</item>
+        <item name="colorSurfaceContainerHigh">@color/navy_800</item>
+        <item name="colorSurfaceContainerHighest">@color/navy_780</item>
+        <item name="colorOutline">@color/navy_700</item>
+        <item name="colorOutlineVariant">@color/navy_750</item>
+        <item name="colorError">@color/error_red</item>
+        <item name="colorOnError">@color/on_error_night</item>
+        <item name="android:textColorPrimary">@color/navy_ink</item>
+        <item name="android:textColorSecondary">@color/navy_ink_secondary</item>
+        <item name="colorControlNormal">@color/navy_ink_secondary</item>
+
+        <!-- Cruise attributes -->
+        <item name="colorAccentAmber">@color/accent_amber</item>
+        <item name="colorCarMeet">@color/carmeet_blue</item>
+        <item name="colorSuccess">@color/success_green</item>
+        <item name="colorSurfaceRaised">@color/navy_800</item>
+        <item name="colorTextSecondary">@color/navy_ink_secondary</item>
+
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>
