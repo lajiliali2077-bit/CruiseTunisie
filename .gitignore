@@ -14,3 +14,13 @@
 .cxx
 local.properties
 app/google-services.json
+/.idea/*
+!/.idea/codeStyles/
+/release/
+build/shot*.png
+*.jks
+*.keystore
+firestore-tests/node_modules/
+firebase-debug.log
+firestore-debug.log
+.kotlin/

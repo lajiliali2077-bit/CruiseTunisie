@@ -1,0 +1,105 @@
+# PROGRESS — Cruise Tunisie
+
+## Resume
+- Phase/task: 1.1 IN PROGRESS (Phase 1 foundations)
+- Last done: Phase 0 done, first green build committed
+- Next: continue with the first open task below
+- Uncommitted: none
+- Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
+- Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
+
+## Decisions to review
+- 2026-12-17 | Kotlin Gradle plugin pinned to 2.4.10 (root `kotlin-android` apply false) | AGP 9.5 built-in Kotlin is 2.2.0, Firebase BoM 35 / stdlib need 2.4 metadata
+- 2026-12-17 | Libraries at newest-but-one stable line (Room 2.8.4, Nav 2.10.1, Firebase BoM 35.2.0, Coil 3.6.3, osmdroid 6.1.20…) | "mature and stable" rule (SPEC §2)
+- 2026-12-17 | JSON payloads via Android `org.json` (no kotlinx-serialization plugin) | one plugin less to keep compatible
+- 2026-12-17 | Java/JVM target 17 (template had 11) | required by recent AndroidX/Firebase
+
+## Phase 0 — Bootstrap
+- [x] 0.1 Check shell, JAVA_HOME, gradlew, template structure
+- [x] 0.2 Check google-services.json, Cloudinary keys, `firebase projects:list`, `adb devices`
+- [x] 0.3 Version catalog + §2 dependencies (Room/KSP, Nav+SafeArgs, Firebase, osmdroid, Coil, Media3, WorkManager, DataStore, Location)
+- [x] 0.4 `.gitignore` (release/, build/shot*.png, .idea/)
+- [x] 0.5 Docs: PROGRESS, student_notes skeleton, OWNER_TODO
+- [x] 0.6 First green build + commit
+
+## Phase 1 — Foundations
+- [ ] 1.1 Theme (dark default, red #E10600, light mode), strings.xml FR, colors
+- [ ] 1.2 CruiseApp + AppContainer (manual DI) + FirebaseAvailability
+- [ ] 1.3 core/: UiState, Result, extensions, BaseFragment, GenericListAdapter, DateFormats, Validators, PolylineCodec, GeoUtils
+- [ ] 1.4 Room: AppDatabase, all entities + PendingOpEntity, DAOs, Converters
+- [ ] 1.5 DataStore preferences (theme, ghost, radius, notifications, units, session)
+- [ ] 1.6 MainActivity + nav_graph + bottom nav (5 tabs) + edge-to-edge insets + placeholder fragments
+- [ ] 1.7 SyncManager/SyncWorker skeleton + NotificationHelper (channels)
+- [ ] 1.8 Lint HardcodedText = error; tests Validators/PolylineCodec/GeoUtils/DateFormats
+- [ ] 1.9 Phase end: lint, smoke run, push
+
+## Phase 2 — Auth and roles (§5.1, §5.10)
+- [ ] 2.1 AuthDataSource + FirestoreDataSource (users, usernames) + AuthRepo/UserRepo
+- [ ] 2.2 Splash (ProgressBar) → session check → Home/Login
+- [ ] 2.3 Login (validation, French error mapping) + demo buttons (member/admin, auto-create)
+- [ ] 2.4 Sign-up (unique username, password ×2, optional car)
+- [ ] 2.5 Roles: ADMIN menu visibility, banned = read-only (RolePolicy + tests)
+- [ ] 2.6 Seed §5.10 (idempotent): 3 groups, 6 events, 8 posts, fictional friends' locations
+- [ ] 2.7 firestore.rules v1 + firebase.json + .firebaserc, deployed
+- [ ] 2.8 Phase end: lint, smoke run, push
+
+## Phase 3 — Profile, friends, preferences (§5.5)
+- [ ] 3.1 Profile screen (avatar camera/gallery, bio, car, stats) + edit
+- [ ] 3.2 MediaStorage (Cloudinary unsigned + Local fallback) with progress
+- [ ] 3.3 Friends: search by username, requests send/accept/decline, list sorted (active/alpha) + tests
+- [ ] 3.4 Settings (DataStore): theme, ghost mode, radius, notifications, units
+- [ ] 3.5 Phase end: lint, smoke run, push
+
+## Phase 4 — Groups and chat (§5.2)
+- [ ] 4.1 GroupRepo: create, public list + search, join by code, leave, members (promote/remove), share code intent
+- [ ] 4.2 Group detail with tabs Chat · Membres · Événements
+- [ ] 4.3 Chat: realtime text, photos, voice messages (MediaRecorder + playback)
+- [ ] 4.4 « Salon vocal & musique » placeholder
+- [ ] 4.5 Phase end: lint, smoke run, push
+
+## Phase 5 — Events (§5.3)
+- [ ] 5.1 EventRepo + rules-shaped queries (PUBLIC + GROUPS array-contains-any)
+- [ ] 5.2 Home list: cards, tag colors, distance, capacity bar, sort/filter/search (EventFilter + tests)
+- [ ] 5.3 Creation wizard (type → details → date → map points → visibility → capacity) + EventValidator tests
+- [ ] 5.4 OsrmApi (HttpURLConnection) + ProgressBar + fallback straight lines
+- [ ] 5.5 Detail: map + path, CountDownTimer, participants, join/leave, implicit intents (maps, dial, sms, share, calendar)
+- [ ] 5.6 Admin cancel/hide event
+- [ ] 5.7 Phase end: lint, smoke run, push
+
+## Phase 6 — Map, location, ongoing sortie (§5.4)
+- [ ] 6.1 LocationTracker + LocationRepo (audience = friends ∪ group members, tests)
+- [ ] 6.2 Map screen: friends/members markers (« il y a X min »), nearby events radius, 60 s refresh, ghost mode
+- [ ] 6.3 Runtime permissions with rationale + refusal handling
+- [ ] 6.4 Ongoing sortie: CruiseForegroundService (location type), live map, stopwatch 1 s, progress bar, stop-reached notification (< 300 m), end
+- [ ] 6.5 Phase end: lint, smoke run, push
+
+## Phase 7 — Forum (§5.6)
+- [ ] 7.1 ForumRepo: feed, like, comments, report; sort recent/popular, tag filter, search (tests)
+- [ ] 7.2 Post creation: text + photo/video (camera/gallery), determinate upload ProgressBar
+- [ ] 7.3 Post detail: comments, video playback (Media3)
+- [ ] 7.4 Admin: pin, hide, delete
+- [ ] 7.5 Phase end: lint, smoke run, push
+
+## Phase 8 — Admin + final rules (§5.7)
+- [ ] 8.1 Admin dashboard counters, users (ban/unban), reports queue, moderation; sorted/filtered lists
+- [ ] 8.2 Final firestore.rules + firestore.indexes.json
+- [ ] 8.3 firestore-tests/ (rules-unit-testing) via emulators:exec, every role/collection
+- [ ] 8.4 Deploy rules + indexes
+- [ ] 8.5 Phase end: lint, smoke run, push
+
+## Phase 9 — Sync and notifications (§5.8, §5.9)
+- [ ] 9.1 Sync hardening: PendingOp queue, backoff, LWW merge, listeners limits + detach on logout (tests with fakes)
+- [ ] 9.2 Sync indicator in profile + « Synchroniser maintenant » with ProgressBar
+- [ ] 9.3 ReminderWorker (1 h / 15 min), message/friend-request notifications, deep links, POST_NOTIFICATIONS
+- [ ] 9.4 Phase end: lint, smoke run, push
+
+## Phase 10 — Finishing
+- [ ] 10.1 Empty/error/loading states, contentDescriptions, app icon
+- [ ] 10.2 README + complete student_notes (§9)
+- [ ] 10.3 Final review (rubric §6, required tests, no English UI) → fixes
+- [ ] 10.4 Final assembleDebug testDebugUnitTest lintDebug + APK to release/
+- [ ] 10.5 Push
+
+## Phase 11 — §7 voice room / music
+- [x] 11.1 OWNER_TODO item with options A/B/C (created in Phase 0)
+- [ ] 11.2 Implement the ticked option (only once the owner ticks it; else referenced in OWNER_TODO)
