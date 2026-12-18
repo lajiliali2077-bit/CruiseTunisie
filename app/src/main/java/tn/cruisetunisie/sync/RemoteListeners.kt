@@ -19,6 +19,7 @@ import tn.cruisetunisie.data.local.entities.Role
 import tn.cruisetunisie.data.local.entities.UserEntity
 import tn.cruisetunisie.data.remote.mappers.groupIds
 import tn.cruisetunisie.data.remote.mappers.toEventEntity
+import tn.cruisetunisie.data.remote.mappers.toFriendLocationEntity
 import tn.cruisetunisie.data.remote.mappers.toFriendshipEntity
 import tn.cruisetunisie.data.remote.mappers.toGroupEntity
 import tn.cruisetunisie.data.remote.mappers.toGroupMemberEntity
@@ -36,7 +37,8 @@ import tn.cruisetunisie.data.remote.mappers.toUserEntity
  * Events (phase 5): the query shapes accepted by firestore.rules (PUBLIC, my groups by chunks of 10,
  * organizer, participant), or the whole collection for the admin; the "my groups" listeners follow
  * users/{uid}.groupIds (the list the rules check) and are re-attached when it changes.
- * Later phases add their listeners in [start] through [register] (events, posts, locations).
+ * Locations (phase 6): locations where audience array-contains me, LWW upsert, REMOVED = delete.
+ * Later phases add their listeners in [start] through [register] (posts).
  */
 class RemoteListeners(private val container: AppContainer) {
 
@@ -88,6 +90,7 @@ class RemoteListeners(private val container: AppContainer) {
     private val groupDao get() = container.db.groupDao()
     private val messageDao get() = container.db.messageDao()
     private val eventDao get() = container.db.eventDao()
+    private val locationDao get() = container.db.friendLocationDao()
 
     @Synchronized
     fun start(uid: String) {
@@ -118,6 +121,13 @@ class RemoteListeners(private val container: AppContainer) {
                 .addSnapshotListener(MetadataChanges.INCLUDE) { snap, error ->
                     if (error == null && snap != null) onGroups(uid, snap)
                 },
+        )
+
+        // Live positions (phase 6): the only query shape the rules accept is audience array-contains me.
+        register(
+            db.collection(LOCATIONS).whereArrayContains("audience", uid).addSnapshotListener { snap, error ->
+                if (error == null && snap != null) onLocations(uid, snap)
+            },
         )
     }
 
@@ -362,6 +372,27 @@ class RemoteListeners(private val container: AppContainer) {
         writeRoom { remote.forEach { upsertEventIfNewer(it) } }
     }
 
+    // ---------------------------------------------------------------- locations
+
+    /**
+     * Positions shared with me -> Room (last-write-wins on updatedAt). REMOVED means the owner went ghost
+     * (document deleted) or took me out of the audience: the marker must disappear.
+     */
+    private fun onLocations(myUid: String, snap: QuerySnapshot) {
+        val removed = snap.documentChanges
+            .filter { it.type == DocumentChange.Type.REMOVED }
+            .map { it.document.id }
+        val remote = snap.documents.filter { it.id != myUid }.mapNotNull { it.toFriendLocationEntity() }
+        if (removed.isEmpty() && remote.isEmpty()) return
+        writeRoom {
+            removed.forEach { locationDao.delete(it) }
+            for (l in remote) {
+                val local = locationDao.getById(l.uid)
+                if (local == null || l.updatedAt >= local.updatedAt) locationDao.upsert(l)
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- Room helpers
 
     private fun writeRoom(block: suspend () -> Unit) {
@@ -423,5 +454,6 @@ class RemoteListeners(private val container: AppContainer) {
         const val MESSAGES_LIMIT = 100L
         const val EVENTS = "events"
         const val ARRAY_ANY_CHUNK = 10
+        const val LOCATIONS = "locations"
     }
 }

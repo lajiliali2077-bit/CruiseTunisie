@@ -1,14 +1,16 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 6.1 IN PROGRESS (Phase 6 map, location, ongoing sortie)
-- Last done: Phase 5 done (events list/filter, wizard + OSRM, detail countdown + intents, admin cancel/hide)
+- Phase/task: 7.1 IN PROGRESS (Phase 7 forum + media)
+- Last done: Phase 6 done (location audience, map, ongoing sortie + FGS); emulator GPS via cmd location test provider
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | Map tracking driven by a permission StateFlow + flatMapLatest (lint RepeatOnLifecycleWrongUsage) ; locate-me zoom 12 | friends in Grand Tunis visible at once
+- 2026-12-18 | Location publish not confirmed in 5 s returns a failure but stays in the Firestore cache | fixes are frequent, UI ignores it
 - 2026-12-17 | Event queries have no startAt/hidden filters; past and hidden events filtered client-side by EventFilter | avoids composite indexes (SPEC §4)
 - 2026-12-17 | Organizer added as first participant on create | organizer counts in capacity
 - 2026-12-17 | Phase 8 to verify with emulator: events list query with groupIds array-contains-any vs rule groupIds.hasAny(user.groupIds) (no PERMISSION_DENIED seen on device) | rules proof of list queries
@@ -87,11 +89,11 @@
 - [x] 5.7 Phase end: lint, smoke run, push
 
 ## Phase 6 — Map, location, ongoing sortie (§5.4)
-- [ ] 6.1 LocationTracker + LocationRepo (audience = friends ∪ group members, tests)
-- [ ] 6.2 Map screen: friends/members markers (« il y a X min »), nearby events radius, 60 s refresh, ghost mode
-- [ ] 6.3 Runtime permissions with rationale + refusal handling
-- [ ] 6.4 Ongoing sortie: CruiseForegroundService (location type), live map, stopwatch 1 s, progress bar, stop-reached notification (< 300 m), end
-- [ ] 6.5 Phase end: lint, smoke run, push
+- [x] 6.1 LocationTracker + LocationRepo (audience = friends ∪ group members, tests)
+- [x] 6.2 Map screen: friends/members markers (« il y a X min »), nearby events radius, 60 s refresh, ghost mode
+- [x] 6.3 Runtime permissions with rationale + refusal handling
+- [x] 6.4 Ongoing sortie: CruiseForegroundService (location type), live map, stopwatch 1 s, progress bar, stop-reached notification (< 300 m), end
+- [x] 6.5 Phase end: lint, smoke run, push
 
 ## Phase 7 — Forum (§5.6)
 - [ ] 7.1 ForumRepo: feed, like, comments, report; sort recent/popular, tag filter, search (tests)
@@ -114,6 +116,7 @@
 - [ ] 9.4 Phase end: lint, smoke run, push
 
 ## Phase 10 — Finishing
+- [ ] 10.0 FGS device check: organizer starts a sortie, « Démarrer le suivi », notification + stop reached, no crash
 - [ ] 10.1 Empty/error/loading states, contentDescriptions, app icon
 - [ ] 10.2 README + complete student_notes (§9)
 - [ ] 10.3 Final review (rubric §6, required tests, no English UI) → fixes

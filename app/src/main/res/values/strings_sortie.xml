@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sortie en cours (SPEC §5.3) : écran en direct, service de premier plan et notifications. -->
+<resources>
+    <!-- Bouton du détail de l'événement -->
+    <string name="sortie_follow_live">Suivre la sortie en direct</string>
+
+    <!-- Écran -->
+    <string name="sortie_title">Sortie en direct</string>
+    <string name="sortie_back">Retour</string>
+    <string name="sortie_not_found">Cette sortie est introuvable.</string>
+    <string name="sortie_stopwatch_label">Temps de route</string>
+    <string name="sortie_stopwatch_idle">Le chrono démarre avec le suivi.</string>
+    <string name="sortie_stopwatch_running">Suivi actif, position envoyée toutes les 10 secondes.</string>
+    <string name="sortie_ghost_note">Mode fantôme actif : ta position n\'est pas partagée, mais les étapes sont suivies.</string>
+    <string name="sortie_progress_label">Progression</string>
+    <plurals name="sortie_progress_steps">
+        <item quantity="one">%1$d étape sur %2$d</item>
+        <item quantity="other">%1$d étapes sur %2$d</item>
+    </plurals>
+    <string name="sortie_progress_none">Aucune étape sur ce parcours.</string>
+    <string name="sortie_next_label">Prochaine étape</string>
+    <string name="sortie_next_unknown">Distance connue dès la première position.</string>
+    <string name="sortie_all_reached">Toutes les étapes sont atteintes, bravo.</string>
+    <string name="sortie_distance_m">%1$d m</string>
+    <string name="sortie_distance_km">%1$s km</string>
+    <string name="sortie_distance_mi">%1$s mi</string>
+    <plurals name="sortie_participants_visible">
+        <item quantity="one">%1$d participant visible</item>
+        <item quantity="other">%1$d participants visibles</item>
+    </plurals>
+    <string name="sortie_participants_none">Personne n\'est encore visible sur la carte.</string>
+    <string name="sortie_recenter">Me recentrer</string>
+    <string name="sortie_me">Moi</string>
+    <string name="sortie_map_description">Carte en direct du parcours et des participants</string>
+    <string name="sortie_ended_banner">Cette sortie est terminée.</string>
+    <string name="sortie_cancelled_banner">Cette sortie a été annulée.</string>
+    <string name="sortie_not_started_banner">La sortie n\'a pas encore été démarrée par l\'organisateur.</string>
+
+    <!-- Actions -->
+    <string name="sortie_start_tracking">Démarrer le suivi</string>
+    <string name="sortie_finish">Terminer la sortie</string>
+    <string name="sortie_stop_tracking">Arrêter le suivi</string>
+    <string name="sortie_finish_title">Terminer la sortie ?</string>
+    <string name="sortie_finish_message_organizer">La sortie passera en « terminée » pour tous les participants et ton suivi s\'arrêtera.</string>
+    <string name="sortie_stop_message_participant">Ta position ne sera plus partagée et le chrono s\'arrêtera. La sortie continue pour les autres.</string>
+    <string name="sortie_finish_confirm">Terminer</string>
+    <string name="sortie_stop_confirm">Arrêter</string>
+    <string name="sortie_finish_keep">Continuer</string>
+    <string name="sortie_finished_done">Sortie terminée, merci d\'avoir roulé avec nous.</string>
+    <string name="sortie_tracking_stopped">Suivi arrêté.</string>
+    <string name="sortie_tracking_started">Suivi démarré.</string>
+    <string name="sortie_location_denied">Sans accès à la position, le suivi en direct est impossible.</string>
+
+    <!-- Notifications -->
+    <string name="sortie_notif_title">Sortie en cours</string>
+    <string name="sortie_notif_loading">Préparation du suivi</string>
+    <string name="sortie_notif_text">%1$s, %2$s</string>
+    <string name="sortie_notif_finish">Terminer</string>
+    <string name="sortie_notif_stop_title">Étape atteinte</string>
+    <string name="sortie_notif_stop_text">Étape atteinte : %1$s (%2$s)</string>
+</resources>

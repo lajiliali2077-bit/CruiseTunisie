@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Location permission helper (ui/common/LocationPermission.kt), shared with the ongoing sortie. -->
+    <string name="location_permission_title">Partager ta position</string>
+    <string name="location_permission_rationale">Cruise Tunisie utilise ta position pour te placer sur la carte, montrer les événements proches et la partager avec tes amis et les membres de tes groupes. Tu peux la masquer à tout moment avec le mode fantôme.</string>
+    <string name="location_permission_continue">Continuer</string>
+    <string name="location_permission_not_now">Plus tard</string>
+    <string name="location_permission_denied_title">Localisation désactivée</string>
+    <string name="location_permission_denied_message">Tu as refusé l\'accès à ta position. Pour l\'activer, ouvre les réglages de l\'application, puis Autorisations et Position.</string>
+    <string name="location_permission_open_settings">Ouvrir les réglages</string>
+
+    <!-- Map screen (SPEC §5.4). -->
+    <string name="map_ghost_chip">Mode fantôme</string>
+    <string name="map_ghost_title">Passer en mode fantôme ?</string>
+    <string name="map_ghost_message">Ta position ne sera plus partagée et ta dernière position sera effacée. Tu continues de voir tes amis sur la carte.</string>
+    <string name="map_ghost_confirm">Activer</string>
+    <string name="map_ghost_cancel">Annuler</string>
+    <string name="map_ghost_on">Mode fantôme activé, personne ne voit ta position</string>
+    <string name="map_ghost_off">Ta position est de nouveau partagée</string>
+    <string name="map_radius_chip">Rayon %1$d km</string>
+    <string name="map_radius_title">Événements à proximité</string>
+    <string name="map_radius_value">%1$d km autour de toi</string>
+    <string name="map_radius_apply">Appliquer</string>
+    <string name="map_radius_cancel">Annuler</string>
+    <string name="map_recenter">Recentrer sur ma position</string>
+    <string name="map_my_position">Ma position</string>
+    <string name="map_permission_banner_title">Ta position n\'est pas activée</string>
+    <string name="map_permission_banner_text">Active-la pour te voir sur la carte et apparaître chez tes amis. Tu vois quand même les autres.</string>
+    <string name="map_permission_allow">Autoriser la localisation</string>
+
+    <plurals name="map_visible_count">
+        <item quantity="one">%d ami visible</item>
+        <item quantity="other">%d amis visibles</item>
+    </plurals>
+    <plurals name="map_events_count">
+        <item quantity="one">%d événement dans le rayon</item>
+        <item quantity="other">%d événements dans le rayon</item>
+    </plurals>
+    <string name="map_empty_title">Personne n\'est visible pour l\'instant</string>
+    <string name="map_empty_text">Tes amis et les membres de tes groupes apparaissent ici dès qu\'ils partagent leur position.</string>
+    <string name="map_ghost_strip">Tu es invisible</string>
+
+    <!-- Selection cards -->
+    <string name="map_relation_friend">Ami</string>
+    <string name="map_relation_member">Membre d\'un de tes groupes</string>
+    <string name="map_speed">Roule à %1$d km/h</string>
+    <string name="map_stale">Position ancienne</string>
+    <string name="map_view_profile">Voir le profil</string>
+    <string name="map_view_event">Voir l\'événement</string>
+    <string name="map_close">Fermer</string>
+    <string name="map_event_distance">À %1$s km de toi</string>
+    <string name="map_tag_sortie">Sortie</string>
+    <string name="map_tag_carmeet">Car meet</string>
+    <string name="map_avatar_description">Photo de %1$s</string>
+</resources>

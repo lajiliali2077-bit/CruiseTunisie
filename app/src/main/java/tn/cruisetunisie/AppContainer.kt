@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import tn.cruisetunisie.data.local.AppDatabase
 import tn.cruisetunisie.data.local.AppPreferences
+import tn.cruisetunisie.data.location.LocationTracker
 import tn.cruisetunisie.data.remote.AuthDataSource
 import tn.cruisetunisie.data.remote.FirebaseAvailability
 import tn.cruisetunisie.data.remote.FirestoreDataSource
@@ -18,6 +19,7 @@ import tn.cruisetunisie.data.repo.ChatRepo
 import tn.cruisetunisie.data.repo.EventRepo
 import tn.cruisetunisie.data.repo.FriendRepo
 import tn.cruisetunisie.data.repo.GroupRepo
+import tn.cruisetunisie.data.repo.LocationRepo
 import tn.cruisetunisie.data.repo.UserRepo
 import tn.cruisetunisie.data.seed.DemoSeeder
 import tn.cruisetunisie.notif.NotificationHelper
@@ -48,6 +50,9 @@ class AppContainer(context: Context) {
     /** OSRM road routing (public demo server, no key). */
     val osrmApi: OsrmApi by lazy { OsrmApi() }
 
+    /** Live GPS fixes (fused provider), collected by the map and the ongoing sortie screens. */
+    val locationTracker: LocationTracker by lazy { LocationTracker(appContext) }
+
     /** Snapshot listeners Firestore -> Room, started at login and stopped at logout. */
     val remoteListeners: RemoteListeners by lazy { RemoteListeners(this) }
 
@@ -66,5 +71,6 @@ class AppContainer(context: Context) {
     val groupRepo: GroupRepo by lazy { GroupRepo(this) }
     val chatRepo: ChatRepo by lazy { ChatRepo(this) }
     val eventRepo: EventRepo by lazy { EventRepo(this) }
+    val locationRepo: LocationRepo by lazy { LocationRepo(this) }
     val demoSeeder: DemoSeeder by lazy { DemoSeeder(this) }
 }

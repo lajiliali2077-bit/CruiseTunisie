@@ -38,6 +38,7 @@ import tn.cruisetunisie.core.LatLng
 import tn.cruisetunisie.core.PolylineCodec
 import tn.cruisetunisie.data.local.Units
 import tn.cruisetunisie.data.local.entities.EventEntity
+import tn.cruisetunisie.data.local.entities.EventStatus
 import tn.cruisetunisie.data.local.entities.EventType
 import tn.cruisetunisie.data.local.entities.WaypointKind
 import tn.cruisetunisie.databinding.FragmentEventDetailBinding
@@ -66,6 +67,9 @@ class EventDetailFragment : BaseFragment<FragmentEventDetailBinding>(FragmentEve
     private var drawnMapKey: String? = null
     private var drawnStopsKey: String? = null
 
+    /** Set by « Démarrer la sortie »: open the live screen as soon as the event turns ONGOING. */
+    private var openLiveAfterStart = false
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         drawnMapKey = null
@@ -76,7 +80,7 @@ class EventDetailFragment : BaseFragment<FragmentEventDetailBinding>(FragmentEve
             participantsList.adapter = participantAdapter
             joinButton.setOnClickListener { viewModel.join() }
             leaveButton.setOnClickListener { viewModel.leave() }
-            startButton.setOnClickListener { viewModel.start() }
+            startButton.setOnClickListener { onStartButton() }
             actionRoute.setOnClickListener { openNavigation() }
             actionCall.setOnClickListener { currentEvent()?.organizerPhone?.let { launch(EventIntents.dial(it)) } }
             actionSms.setOnClickListener { sendSms() }
@@ -160,6 +164,51 @@ class EventDetailFragment : BaseFragment<FragmentEventDetailBinding>(FragmentEve
         renderParticipants(ui, event)
         renderJoin(ui, event, busy)
         startButton.isEnabled = !busy
+        renderFollow(ui, busy)
+    }
+
+    // --- Ongoing sortie (phase 6) ----------------------------------------------------------------
+
+    /** Once ONGOING, the organizer and the participants open the live screen from the same button. */
+    private fun renderFollow(ui: EventDetailViewModel.DetailUi, busy: Boolean) {
+        val event = ui.event ?: return
+        val follow = canFollow(ui)
+        val button = binding.startButton
+        button.setText(if (follow) R.string.sortie_follow_live else R.string.event_detail_start)
+        if (follow) {
+            button.isVisible = true
+            button.isEnabled = true
+            if (openLiveAfterStart) {
+                openLiveAfterStart = false
+                openLive(event.id)
+            }
+        } else if (!busy) {
+            // The start request ended without the ONGOING status (refused, offline error...).
+            openLiveAfterStart = false
+        }
+    }
+
+    private fun canFollow(ui: EventDetailViewModel.DetailUi): Boolean {
+        val event = ui.event ?: return false
+        val uid = ui.myUid ?: return false
+        return event.status == EventStatus.ONGOING && (event.organizerId == uid || uid in event.participantIds)
+    }
+
+    private fun onStartButton() {
+        val ui = viewModel.ui.value
+        val event = ui.event ?: return
+        if (canFollow(ui)) {
+            openLive(event.id)
+        } else {
+            openLiveAfterStart = true
+            viewModel.start()
+        }
+    }
+
+    private fun openLive(eventId: String) {
+        val nav = findNavController()
+        if (nav.currentDestination?.id != R.id.eventDetailFragment) return
+        nav.navigate(EventDetailFragmentDirections.actionEventDetailFragmentToOngoingSortieFragment(eventId))
     }
 
     private fun renderMenu(ui: EventDetailViewModel.DetailUi) {

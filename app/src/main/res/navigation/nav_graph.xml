@@ -77,6 +77,20 @@
             android:name="eventId"
             app:argType="string" />
         <deepLink app:uri="cruisetunisie://event/{eventId}" />
+        <action
+            android:id="@+id/action_eventDetailFragment_to_ongoingSortieFragment"
+            app:destination="@id/ongoingSortieFragment" />
+    </fragment>
+
+    <!-- Ongoing sortie (SPEC §5.3): live map, stopwatch, progress; also opened from the tracking notification. -->
+    <fragment
+        android:id="@+id/ongoingSortieFragment"
+        android:name="tn.cruisetunisie.ui.sortie.OngoingSortieFragment"
+        android:label="@string/sortie_title">
+        <argument
+            android:name="eventId"
+            app:argType="string" />
+        <deepLink app:uri="cruisetunisie://sortie/{eventId}" />
     </fragment>
 
     <fragment
@@ -84,6 +98,9 @@
         android:name="tn.cruisetunisie.ui.map.MapFragment"
         android:label="@string/tab_map">
         <deepLink app:uri="cruisetunisie://map" />
+        <action
+            android:id="@+id/action_mapFragment_to_eventDetailFragment"
+            app:destination="@id/eventDetailFragment" />
     </fragment>
 
     <fragment

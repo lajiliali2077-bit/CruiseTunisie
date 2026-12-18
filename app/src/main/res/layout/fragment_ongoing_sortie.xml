@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sortie en cours (SPEC §5.3) : carte en direct, chrono de session, progression des étapes,
+     prochaine étape, démarrage du suivi et fin de la sortie. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".ui.sortie.OngoingSortieFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/sortieToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?android:attr/colorBackground"
+            app:navigationContentDescription="@string/sortie_back"
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:title="@string/sortie_title" />
+
+        <!-- Carte en direct -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="?attr/colorSurfaceRaised">
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/sortieMap"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/sortie_map_description" />
+
+            <TextView
+                android:id="@+id/participantsCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="@dimen/space_12"
+                android:background="?attr/colorSurfaceRaised"
+                android:paddingHorizontal="@dimen/space_8"
+                android:paddingVertical="@dimen/space_4"
+                android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="3 participants visibles" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/recenterButton"
+                style="@style/Widget.Cruise.Button.Ghost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="@dimen/space_12"
+                android:backgroundTint="?attr/colorSurface"
+                android:text="@string/sortie_recenter"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/sortieLoading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true" />
+        </FrameLayout>
+
+        <!-- Tableau de bord -->
+        <LinearLayout
+            android:id="@+id/dashboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorSurface"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stroke_hairline"
+                android:background="@drawable/bg_divider" />
+
+            <TextView
+                android:id="@+id/statusBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/colorSurfaceRaised"
+                android:paddingHorizontal="@dimen/screen_gutter"
+                android:paddingVertical="@dimen/space_12"
+                android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                android:textColor="?attr/colorTextSecondary"
+                android:visibility="gone"
+                tools:text="Cette sortie est terminée."
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_gutter"
+                android:paddingTop="@dimen/space_16"
+                android:paddingBottom="@dimen/space_16">
+
+                <TextView
+                    android:id="@+id/eventTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Cruise.Title"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Cap Bon par la côte" />
+
+                <!-- Chrono (gauche) et prochaine étape (droite) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sortie_stopwatch_label"
+                            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                            android:textColor="?attr/colorTextSecondary" />
+
+                        <TextView
+                            android:id="@+id/stopwatchValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Cruise.Number.Large"
+                            android:textColor="?attr/colorAccentAmber"
+                            tools:text="01:12:45" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="@dimen/stroke_hairline"
+                        android:layout_height="match_parent"
+                        android:layout_marginHorizontal="@dimen/space_16"
+                        android:background="@drawable/bg_divider" />
+
+                    <LinearLayout
+                        android:id="@+id/nextStopBlock"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sortie_next_label"
+                            android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                            android:textColor="?attr/colorTextSecondary" />
+
+                        <TextView
+                            android:id="@+id/nextStopName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                            android:textColor="?attr/colorOnSurface"
+                            tools:text="Plage de Kélibia" />
+
+                        <TextView
+                            android:id="@+id/nextStopDistance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Cruise.Number.Small"
+                            android:textColor="?attr/colorOnSurface"
+                            tools:text="12,5 km" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/stopwatchHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="Suivi actif, position envoyée toutes les 10 secondes." />
+
+                <!-- Progression des étapes -->
+                <LinearLayout
+                    android:id="@+id/progressBlock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/sortie_progress_label"
+                            android:textAppearance="@style/TextAppearance.Cruise.Label"
+                            android:textColor="?attr/colorTextSecondary" />
+
+                        <TextView
+                            android:id="@+id/progressText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Cruise.Label"
+                            android:textColor="?attr/colorOnSurface"
+                            tools:text="2 étapes sur 4" />
+                    </LinearLayout>
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/progressBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:max="100"
+                        app:indicatorColor="?attr/colorSuccess"
+                        tools:progress="50" />
+                </LinearLayout>
+
+                <!-- Actions -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/startTrackingButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:text="@string/sortie_start_tracking"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/finishButton"
+                    style="@style/Widget.Cruise.Button.Ghost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:text="@string/sortie_finish"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/notFoundText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/sortie_not_found"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorTextSecondary"
+        android:visibility="gone" />
+</FrameLayout>

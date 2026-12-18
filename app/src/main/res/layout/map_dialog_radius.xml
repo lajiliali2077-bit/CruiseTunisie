@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radius picker for nearby events on the map (value stored in settings). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_24"
+    android:paddingTop="@dimen/space_8"
+    android:paddingEnd="@dimen/space_24">
+
+    <TextView
+        android:id="@+id/radiusValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Cruise.Number.Small"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="50 km autour de toi" />
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/radiusSlider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:contentDescription="@string/map_radius_title"
+        android:stepSize="5"
+        android:valueFrom="5"
+        android:valueTo="200"
+        app:labelBehavior="gone" />
+</LinearLayout>

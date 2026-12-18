@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?attr/colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Crosshair around a filled center: "back to my position". -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:pathData="M12,5.5A6.5,6.5 0 1,1 12,18.5A6.5,6.5 0 1,1 12,5.5Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeWidth="1.8"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:pathData="M12,2.5V5.5M12,18.5V21.5M2.5,12H5.5M18.5,12H21.5" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,9.6A2.4,2.4 0 1,1 12,14.4A2.4,2.4 0 1,1 12,9.6Z" />
+</vector>

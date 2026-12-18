@@ -58,6 +58,12 @@
             <nav-graph android:value="@navigation/nav_graph" />
         </activity>
 
+        <!-- Ongoing sortie (SPEC §5.3): location tracking every 10 s while the sortie runs. -->
+        <service
+            android:name=".service.CruiseForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
