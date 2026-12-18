@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Forum repository errors (ForumRepo) -->
+    <string name="forum_error_post_empty">Écris un message ou ajoute une photo ou une vidéo.</string>
+    <string name="forum_error_post_too_long">Ton message dépasse 1000 caractères.</string>
+    <string name="forum_error_comment_empty">Ton commentaire est vide.</string>
+    <string name="forum_error_comment_too_long">Ton commentaire dépasse 500 caractères.</string>
+    <string name="forum_error_post_not_found">Cette publication n\'existe plus.</string>
+    <string name="forum_error_comment_not_found">Ce commentaire n\'existe plus.</string>
+    <string name="forum_error_admin_only">Action réservée à l\'administrateur.</string>
+    <string name="forum_error_report_reason">Choisis un motif de signalement.</string>
+    <string name="forum_error_report_too_long">Le motif dépasse 500 caractères.</string>
+</resources>

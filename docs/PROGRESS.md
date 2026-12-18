@@ -1,14 +1,17 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 7.1 IN PROGRESS (Phase 7 forum + media)
-- Last done: Phase 6 done (location audience, map, ongoing sortie + FGS); emulator GPS via cmd location test provider
+- Phase/task: 8.1 IN PROGRESS (Phase 8 admin + final rules + emulator tests)
+- Last done: Phase 7 done (forum feed, composer with photo/video upload, detail with comments + Media3, report sheet, admin pin/hide/delete)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | Member post queries have no orderBy (sorted in Room/ForumLogic) | avoids composite index hidden+createdAt
+- 2026-12-18 | Deleting a post leaves others' comments in Firestore (rules: only comment author/admin delete) | Room cleaned; admin can purge
+- 2026-12-18 | Report targetType stored upper case (POST/COMMENT/USER/EVENT), status OPEN | matches ReportEntity
 - 2026-12-18 | Map tracking driven by a permission StateFlow + flatMapLatest (lint RepeatOnLifecycleWrongUsage) ; locate-me zoom 12 | friends in Grand Tunis visible at once
 - 2026-12-18 | Location publish not confirmed in 5 s returns a failure but stays in the Firestore cache | fixes are frequent, UI ignores it
 - 2026-12-17 | Event queries have no startAt/hidden filters; past and hidden events filtered client-side by EventFilter | avoids composite indexes (SPEC §4)
@@ -96,11 +99,11 @@
 - [x] 6.5 Phase end: lint, smoke run, push
 
 ## Phase 7 — Forum (§5.6)
-- [ ] 7.1 ForumRepo: feed, like, comments, report; sort recent/popular, tag filter, search (tests)
-- [ ] 7.2 Post creation: text + photo/video (camera/gallery), determinate upload ProgressBar
-- [ ] 7.3 Post detail: comments, video playback (Media3)
-- [ ] 7.4 Admin: pin, hide, delete
-- [ ] 7.5 Phase end: lint, smoke run, push
+- [x] 7.1 ForumRepo: feed, like, comments, report; sort recent/popular, tag filter, search (tests)
+- [x] 7.2 Post creation: text + photo/video (camera/gallery), determinate upload ProgressBar
+- [x] 7.3 Post detail: comments, video playback (Media3)
+- [x] 7.4 Admin: pin, hide, delete
+- [x] 7.5 Phase end: lint, smoke run, push
 
 ## Phase 8 — Admin + final rules (§5.7)
 - [ ] 8.1 Admin dashboard counters, users (ban/unban), reports queue, moderation; sorted/filtered lists

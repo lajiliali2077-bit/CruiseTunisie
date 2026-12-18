@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Détail d'une publication du forum et feuille « Signaler » (SPEC §5.6). -->
+<resources>
+    <!-- Écran -->
+    <string name="post_detail_title">Publication</string>
+    <string name="post_detail_back">Retour</string>
+    <string name="post_detail_not_found">Cette publication n\'existe plus ou n\'est pas visible.</string>
+    <string name="post_detail_hidden_banner">Publication masquée : seuls son auteur et les admins la voient.</string>
+    <string name="post_detail_pinned">Épinglée</string>
+    <string name="post_detail_published_on">Publié le %1$s</string>
+    <string name="post_detail_tag">#%1$s</string>
+    <string name="post_detail_image_description">Photo de la publication</string>
+
+    <!-- Vidéo -->
+    <string name="post_detail_video_description">Vidéo de la publication</string>
+    <string name="post_detail_video_play">Lire la vidéo</string>
+    <string name="post_detail_video_pause">Mettre la vidéo en pause</string>
+    <string name="post_detail_video_mute">Couper le son</string>
+    <string name="post_detail_video_unmute">Activer le son</string>
+    <string name="post_detail_video_error">Impossible de lire cette vidéo.</string>
+
+    <!-- J'aime et compteurs -->
+    <string name="post_detail_like">J\'aime</string>
+    <string name="post_detail_liked">Tu aimes</string>
+    <string name="post_detail_like_description">Aimer la publication</string>
+    <string name="post_detail_unlike_description">Ne plus aimer la publication</string>
+    <string name="post_detail_no_likes">Pas encore de j\'aime</string>
+    <plurals name="post_detail_like_count">
+        <item quantity="one">%1$d j\'aime</item>
+        <item quantity="other">%1$d j\'aime</item>
+    </plurals>
+    <plurals name="post_detail_comment_count">
+        <item quantity="one">%1$d commentaire</item>
+        <item quantity="other">%1$d commentaires</item>
+    </plurals>
+
+    <!-- Commentaires -->
+    <string name="post_detail_comments_title">Commentaires</string>
+    <string name="post_detail_comments_empty">Sois le premier à commenter.</string>
+    <string name="post_detail_comment_hint">Écrire un commentaire</string>
+    <string name="post_detail_comment_send">Envoyer le commentaire</string>
+    <string name="post_detail_comment_more">Options du commentaire</string>
+    <string name="post_detail_comment_too_long">Ton commentaire dépasse %1$d caractères.</string>
+    <string name="post_detail_comment_sent">Commentaire publié</string>
+    <string name="post_detail_comment_report">Signaler</string>
+    <string name="post_detail_comment_delete">Supprimer</string>
+    <string name="post_detail_comment_delete_title">Supprimer ce commentaire ?</string>
+    <string name="post_detail_comment_deleted">Commentaire supprimé</string>
+    <string name="post_detail_composer_banned">Ton compte est suspendu : tu peux lire mais plus commenter.</string>
+    <string name="post_detail_ago_just_now">à l\'instant</string>
+    <plurals name="post_detail_ago_minutes">
+        <item quantity="one">il y a %1$d min</item>
+        <item quantity="other">il y a %1$d min</item>
+    </plurals>
+    <plurals name="post_detail_ago_hours">
+        <item quantity="one">il y a %1$d h</item>
+        <item quantity="other">il y a %1$d h</item>
+    </plurals>
+    <plurals name="post_detail_ago_days">
+        <item quantity="one">il y a %1$d jour</item>
+        <item quantity="other">il y a %1$d jours</item>
+    </plurals>
+
+    <!-- Menu de la publication -->
+    <string name="post_detail_menu_report">Signaler la publication</string>
+    <string name="post_detail_menu_delete">Supprimer</string>
+    <string name="post_detail_menu_pin">Épingler</string>
+    <string name="post_detail_menu_unpin">Désépingler</string>
+    <string name="post_detail_menu_hide">Masquer</string>
+    <string name="post_detail_menu_show">Afficher</string>
+    <string name="post_detail_delete_title">Supprimer cette publication ?</string>
+    <string name="post_detail_delete_message">Elle disparaîtra du forum avec ses commentaires. Cette action est définitive.</string>
+    <string name="post_detail_delete_confirm">Supprimer</string>
+    <string name="post_detail_dialog_cancel">Annuler</string>
+    <string name="post_detail_deleted">Publication supprimée</string>
+    <string name="post_detail_pinned_done">Publication épinglée en haut du forum</string>
+    <string name="post_detail_unpinned_done">Publication désépinglée</string>
+    <string name="post_detail_hidden_done">Publication masquée aux membres</string>
+    <string name="post_detail_shown_done">Publication de nouveau visible</string>
+
+    <!-- Feuille « Signaler » (ui/common/ReportSheet) -->
+    <string name="report_title_post">Signaler la publication</string>
+    <string name="report_title_comment">Signaler le commentaire</string>
+    <string name="report_title_user">Signaler ce membre</string>
+    <string name="report_title_event">Signaler l\'événement</string>
+    <string name="report_subtitle">Ton signalement reste anonyme. Un admin le traitera rapidement.</string>
+    <string name="report_reason_inappropriate">Contenu inapproprié</string>
+    <string name="report_reason_spam">Spam ou arnaque</string>
+    <string name="report_reason_dangerous">Conduite dangereuse</string>
+    <string name="report_reason_harassment">Harcèlement</string>
+    <string name="report_reason_other">Autre</string>
+    <string name="report_reason_with_detail">%1$s : %2$s</string>
+    <string name="report_other_hint">Précise ce qui pose problème (facultatif)</string>
+    <string name="report_cancel">Annuler</string>
+    <string name="report_send">Envoyer</string>
+    <string name="report_sent">Merci, ton signalement a été transmis</string>
+</resources>

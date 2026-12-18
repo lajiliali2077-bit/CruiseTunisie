@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimensions of the post detail screen and the report sheet. -->
+<resources>
+    <dimen name="post_detail_touch_target">48dp</dimen>
+    <dimen name="post_detail_play_button">56dp</dimen>
+    <dimen name="post_detail_image_min_height">180dp</dimen>
+    <dimen name="post_detail_image_max_height">480dp</dimen>
+    <dimen name="post_detail_input_max_height">140dp</dimen>
+</resources>

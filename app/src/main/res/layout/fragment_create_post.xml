@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nouveau post (SPEC §5.6) : texte, tags, photo ou vidéo, progression de l'envoi, bouton « Publier ». -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical"
+    tools:context=".ui.forum.create.CreatePostFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/createToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/post_create_close"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/post_create_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/createScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_gutter"
+            android:paddingTop="@dimen/space_8"
+            android:paddingBottom="@dimen/space_24">
+
+            <TextView
+                android:id="@+id/bannedText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_16"
+                android:text="@string/post_create_banned"
+                android:textAppearance="@style/TextAppearance.Cruise.Body"
+                android:textColor="?attr/colorError"
+                android:visibility="gone" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/textLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/post_create_text_hint"
+                app:counterEnabled="true"
+                app:helperText="@string/post_create_text_helper"
+                app:helperTextEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/textInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="5" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:accessibilityHeading="true"
+                android:text="@string/post_create_tags_title"
+                android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                android:textColor="?attr/colorOnSurface" />
+
+            <!-- Un chip par tag du forum (créés dans CreatePostFragment) ; les #tags tapés dans le texte s'y ajoutent. -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/tagGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:accessibilityHeading="true"
+                android:text="@string/post_create_media_title"
+                android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                android:textColor="?attr/colorOnSurface" />
+
+            <TextView
+                android:id="@+id/mediaEmptyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/post_create_media_empty"
+                android:textAppearance="@style/TextAppearance.Cruise.Body"
+                android:textColor="?attr/colorTextSecondary" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mediaCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/mediaPreview"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:background="?attr/colorSurfaceRaised"
+                        android:contentDescription="@string/post_create_media_preview"
+                        android:scaleType="centerCrop"
+                        app:layout_constraintDimensionRatio="4:3"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/playBadge"
+                        style="@style/Widget.Cruise.Avatar"
+                        android:layout_width="@dimen/space_48"
+                        android:layout_height="@dimen/space_48"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/space_12"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_chat_play"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@id/mediaPreview"
+                        app:layout_constraintEnd_toEndOf="@id/mediaPreview"
+                        app:layout_constraintStart_toStartOf="@id/mediaPreview"
+                        app:layout_constraintTop_toTopOf="@id/mediaPreview"
+                        app:tint="?attr/colorOnSurface"
+                        tools:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/videoLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/space_12"
+                        android:background="?attr/colorSurfaceRaised"
+                        android:paddingHorizontal="@dimen/space_8"
+                        android:paddingVertical="@dimen/space_4"
+                        android:text="@string/post_create_video_label"
+                        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                        android:textColor="?attr/colorOnSurface"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@id/mediaPreview"
+                        app:layout_constraintStart_toStartOf="@id/mediaPreview"
+                        tools:visibility="visible" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mediaButton"
+                    style="@style/Widget.Cruise.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/post_create_media_add"
+                    app:icon="@drawable/ic_chat_photo"
+                    app:iconPadding="@dimen/space_8" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/removeMediaButton"
+                    style="@style/Widget.Cruise.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:text="@string/post_create_media_remove"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/uploadGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/uploadLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textAppearance="@style/TextAppearance.Cruise.Label"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Envoi du média : 42 %" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/uploadProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:indeterminate="false"
+                    android:max="100"
+                    tools:progress="42" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Action principale en bas, pleine largeur. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_gutter"
+        android:paddingTop="@dimen/space_8"
+        android:paddingBottom="@dimen/space_16">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/publishButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="@string/forum_publish" />
+    </FrameLayout>
+</LinearLayout>

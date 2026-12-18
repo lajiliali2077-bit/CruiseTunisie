@@ -15,6 +15,7 @@ import tn.cruisetunisie.AppContainer
 import tn.cruisetunisie.data.local.entities.EventEntity
 import tn.cruisetunisie.data.local.entities.GroupEntity
 import tn.cruisetunisie.data.local.entities.MessageEntity
+import tn.cruisetunisie.data.local.entities.PostEntity
 import tn.cruisetunisie.data.local.entities.Role
 import tn.cruisetunisie.data.local.entities.UserEntity
 import tn.cruisetunisie.data.remote.mappers.groupIds
@@ -24,6 +25,7 @@ import tn.cruisetunisie.data.remote.mappers.toFriendshipEntity
 import tn.cruisetunisie.data.remote.mappers.toGroupEntity
 import tn.cruisetunisie.data.remote.mappers.toGroupMemberEntity
 import tn.cruisetunisie.data.remote.mappers.toMessageEntity
+import tn.cruisetunisie.data.remote.mappers.toPostEntity
 import tn.cruisetunisie.data.remote.mappers.toUserEntity
 
 /**
@@ -38,7 +40,8 @@ import tn.cruisetunisie.data.remote.mappers.toUserEntity
  * organizer, participant), or the whole collection for the admin; the "my groups" listeners follow
  * users/{uid}.groupIds (the list the rules check) and are re-attached when it changes.
  * Locations (phase 6): locations where audience array-contains me, LWW upsert, REMOVED = delete.
- * Later phases add their listeners in [start] through [register] (posts).
+ * Posts (phase 7): the shapes of ForumRepo.readableQueries (admin: all; member: hidden == false + my own posts),
+ * LWW upsert keeping the local likedByMe; the comments of a post are listened to by ForumRepo while it is open.
  */
 class RemoteListeners(private val container: AppContainer) {
 
@@ -73,6 +76,10 @@ class RemoteListeners(private val container: AppContainer) {
     private var eventsAsAdmin: Boolean? = null
     private var eventGroupIds: List<String>? = null
 
+    /** Forum post listeners and the role they were built for (null = not attached yet). */
+    private val postListeners = mutableListOf<ListenerRegistration>()
+    private var postsAsAdmin: Boolean? = null
+
     /** Bumped on stop(): late callbacks from a previous session must not write into Room after logout. */
     @Volatile
     private var generation = 0
@@ -91,6 +98,8 @@ class RemoteListeners(private val container: AppContainer) {
     private val messageDao get() = container.db.messageDao()
     private val eventDao get() = container.db.eventDao()
     private val locationDao get() = container.db.friendLocationDao()
+    private val postDao get() = container.db.postDao()
+    private val commentDao get() = container.db.commentDao()
 
     @Synchronized
     fun start(uid: String) {
@@ -104,7 +113,10 @@ class RemoteListeners(private val container: AppContainer) {
                 onUserDoc(snap)
                 // My role and users/{uid}.groupIds decide which event queries the rules accept.
                 val role = snap.toUserEntity()?.role
-                if (role != null) syncEventListeners(uid, role == Role.ADMIN, snap.groupIds())
+                if (role != null) {
+                    syncEventListeners(uid, role == Role.ADMIN, snap.groupIds())
+                    syncPostListeners(uid, role == Role.ADMIN)
+                }
             }
         })
 
@@ -145,6 +157,9 @@ class RemoteListeners(private val container: AppContainer) {
         eventGroupListeners.clear()
         eventsAsAdmin = null
         eventGroupIds = null
+        postListeners.forEach { it.remove() }
+        postListeners.clear()
+        postsAsAdmin = null
         currentUid = null
         generation++
     }
@@ -389,6 +404,79 @@ class RemoteListeners(private val container: AppContainer) {
             for (l in remote) {
                 val local = locationDao.getById(l.uid)
                 if (local == null || l.updatedAt >= local.updatedAt) locationDao.upsert(l)
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- forum posts
+
+    /** (Re)attaches the post listeners when my role changes (admin sees hidden posts too). */
+    @Synchronized
+    private fun syncPostListeners(myUid: String, admin: Boolean) {
+        if (currentUid != myUid || postsAsAdmin == admin) return
+        postListeners.forEach { it.remove() }
+        postListeners.clear()
+        postsAsAdmin = admin
+        val queries = container.forumRepo.readableQueries(myUid, admin)
+        queries.forEachIndexed { index, q ->
+            // For a member, query 0 is "hidden == false": a REMOVED change there means hidden or deleted.
+            // Query 1 is "my posts": REMOVED there means deleted. For the admin (one query), REMOVED = deleted.
+            val visibleOnly = !admin && index == 0
+            postListeners += q.addSnapshotListener { snap, e ->
+                if (e == null && snap != null) onPosts(myUid, snap, visibleOnly)
+            }
+        }
+    }
+
+    /**
+     * Posts -> Room, last-write-wins on updatedAt, keeping likedByMe (local only). Posts that are new in Room
+     * and already liked by someone get their likedByMe read from posts/{pid}/likes/{myUid}.
+     */
+    private fun onPosts(myUid: String, snap: QuerySnapshot, visibleOnly: Boolean) {
+        val removed = snap.documentChanges
+            .filter { it.type == DocumentChange.Type.REMOVED }
+            .mapNotNull { it.document.toPostEntity() }
+            // My own posts are handled by the "my posts" listener (a hidden post of mine stays in Room).
+            .filter { !(visibleOnly && it.authorId == myUid) }
+            .map { it.id }
+        val remote = snap.documents.mapNotNull { it.toPostEntity() }
+        if (removed.isEmpty() && remote.isEmpty()) return
+        writeRoom {
+            removed.forEach {
+                postDao.delete(it)
+                commentDao.deleteByPost(it)
+            }
+            val newLiked = mutableListOf<String>()
+            for (p in remote) {
+                val local = postDao.getById(p.id)
+                if (local == null) {
+                    postDao.upsert(p)
+                    if (p.likeCount > 0) newLiked += p.id
+                } else if (p.updatedAt >= local.updatedAt) {
+                    postDao.upsert(p.copy(likedByMe = local.likedByMe))
+                }
+            }
+            if (newLiked.isNotEmpty()) refreshLikedFlags(myUid, newLiked)
+        }
+    }
+
+    /** Network reads outside the Room mutex, then one small Room write. */
+    private fun refreshLikedFlags(myUid: String, postIds: List<String>) {
+        container.appScope.launch(Dispatchers.IO) {
+            val liked = try {
+                container.forumRepo.likedPostIds(myUid, postIds)
+            } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return@launch
+            }
+            val likedIds = liked.filterValues { it == true }.keys
+            if (likedIds.isEmpty()) return@launch
+            writeRoom {
+                likedIds.forEach { id ->
+                    val local: PostEntity = postDao.getById(id) ?: return@forEach
+                    if (!local.likedByMe) postDao.setLiked(id, true, local.likeCount)
+                }
             }
         }
     }

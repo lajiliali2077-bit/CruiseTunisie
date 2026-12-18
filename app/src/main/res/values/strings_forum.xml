@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Forum : fil des posts (SPEC §5.6). -->
+    <string name="forum_title">Forum</string>
+    <string name="forum_subtitle">Sorties, photos et bons plans de la communauté</string>
+    <string name="forum_search_hint">Chercher un post, un membre, un tag</string>
+    <string name="forum_sort_recent">Récents</string>
+    <string name="forum_sort_popular">Populaires</string>
+    <string name="forum_tag_all">Tous</string>
+    <string name="forum_tag_format">#%1$s</string>
+    <string name="forum_publish">Publier</string>
+
+    <string name="forum_empty_title">Rien à lire pour l\'instant</string>
+    <string name="forum_empty_body">Lance la conversation : raconte ta dernière sortie ou montre ta voiture.</string>
+    <string name="forum_empty_filtered_title">Aucun post ne correspond</string>
+    <string name="forum_empty_filtered_body">Essaie un autre mot ou un autre tag.</string>
+    <string name="forum_empty_reset">Tout afficher</string>
+
+    <string name="forum_pinned">Épinglé</string>
+    <string name="forum_hidden">Masqué</string>
+    <string name="forum_ago_just_now">à l\'instant</string>
+    <plurals name="forum_ago_minutes">
+        <item quantity="one">il y a %d min</item>
+        <item quantity="other">il y a %d min</item>
+    </plurals>
+    <plurals name="forum_ago_hours">
+        <item quantity="one">il y a %d h</item>
+        <item quantity="other">il y a %d h</item>
+    </plurals>
+    <plurals name="forum_ago_days">
+        <item quantity="one">il y a %d jour</item>
+        <item quantity="other">il y a %d jours</item>
+    </plurals>
+
+    <string name="forum_avatar_description">Avatar de %1$s</string>
+    <string name="forum_image_description">Photo publiée par %1$s</string>
+    <string name="forum_video_description">Vidéo publiée par %1$s, touche pour la lire</string>
+    <string name="forum_like">J\'aime</string>
+    <string name="forum_unlike">Retirer mon j\'aime</string>
+    <plurals name="forum_likes_description">
+        <item quantity="one">%d j\'aime</item>
+        <item quantity="other">%d j\'aime</item>
+    </plurals>
+    <plurals name="forum_comments_description">
+        <item quantity="one">%d commentaire</item>
+        <item quantity="other">%d commentaires</item>
+    </plurals>
+    <string name="forum_more_actions">Plus d\'actions</string>
+
+    <string name="forum_menu_report">Signaler</string>
+    <string name="forum_menu_delete">Supprimer</string>
+    <string name="forum_menu_pin">Épingler</string>
+    <string name="forum_menu_unpin">Désépingler</string>
+    <string name="forum_menu_hide">Masquer</string>
+    <string name="forum_menu_show">Afficher</string>
+
+    <string name="forum_delete_title">Supprimer ce post ?</string>
+    <string name="forum_delete_message">Le post et ses commentaires disparaîtront pour tout le monde.</string>
+    <string name="forum_deleted">Post supprimé</string>
+    <string name="forum_pinned_done">Post épinglé en haut du forum</string>
+    <string name="forum_unpinned_done">Post désépinglé</string>
+    <string name="forum_hidden_done">Post masqué pour les membres</string>
+    <string name="forum_shown_done">Post de nouveau visible</string>
+
+    <!-- Nouveau post (composer). -->
+    <string name="post_create_title">Nouveau post</string>
+    <string name="post_create_close">Fermer</string>
+    <string name="post_create_text_hint">Qu\'as-tu à partager ?</string>
+    <string name="post_create_text_helper">Tu peux aussi écrire les tags dans le texte, par exemple #sortie.</string>
+    <string name="post_create_tags_title">Tags</string>
+    <string name="post_create_media_title">Photo ou vidéo</string>
+    <string name="post_create_media_empty">Aucun média pour l\'instant.</string>
+    <string name="post_create_media_add">Ajouter un média</string>
+    <string name="post_create_media_change">Changer de média</string>
+    <string name="post_create_media_remove">Retirer le média</string>
+    <string name="post_create_media_preview">Aperçu du média choisi</string>
+    <string name="post_create_video_label">Vidéo</string>
+
+    <string name="post_create_sheet_title">Ajouter un média</string>
+    <string name="post_create_take_photo">Prendre une photo</string>
+    <string name="post_create_record_video">Filmer une vidéo</string>
+    <string name="post_create_gallery">Choisir dans la galerie</string>
+    <string name="post_create_camera_rationale">Cruise Tunisie utilise l\'appareil photo uniquement pour la photo ou la vidéo de ton post.</string>
+    <string name="post_create_media_unsupported">Ce fichier n\'est ni une photo ni une vidéo.</string>
+
+    <string name="post_create_upload">Envoi du média : %1$d %%</string>
+    <string name="post_create_publishing">Publication…</string>
+    <string name="post_create_error_empty">Écris quelques mots ou ajoute un média.</string>
+    <string name="post_create_error_too_long">%1$d caractères maximum.</string>
+    <string name="post_create_done">Post publié</string>
+    <string name="post_create_banned">Ton compte est suspendu : tu peux lire le forum mais pas publier.</string>
+
+    <string name="post_create_discard_title">Abandonner ce post ?</string>
+    <string name="post_create_discard_message">Ton texte et ton média ne seront pas enregistrés.</string>
+    <string name="post_create_discard_keep">Continuer</string>
+    <string name="post_create_discard_confirm">Abandonner</string>
+</resources>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte d'un post du forum : auteur, date relative, épinglé / masqué, texte, média, tags, j'aime et commentaires. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/postCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/screen_gutter"
+    android:layout_marginBottom="@dimen/space_12">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- En-tête : monogramme, nom, date ; marqueurs et menu à droite. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_16"
+            android:paddingTop="@dimen/space_12"
+            android:paddingEnd="@dimen/space_4">
+
+            <FrameLayout
+                android:layout_width="@dimen/avatar_medium"
+                android:layout_height="@dimen/avatar_medium">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/avatar"
+                    style="@style/Widget.Cruise.Avatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/avatarInitial"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/TextAppearance.Cruise.Title"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Y" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/authorName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Yassine Ben Salah" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/postAgo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                        android:textColor="?attr/colorTextSecondary"
+                        tools:text="il y a 12 min" />
+
+                    <TextView
+                        android:id="@+id/pinnedLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_12"
+                        android:text="@string/forum_pinned"
+                        android:textAppearance="@style/TextAppearance.Cruise.Label"
+                        android:textColor="?attr/colorPrimary"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/hiddenLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_12"
+                        android:text="@string/forum_hidden"
+                        android:textAppearance="@style/TextAppearance.Cruise.Label"
+                        android:textColor="?attr/colorTextSecondary"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/moreButton"
+                android:layout_width="@dimen/space_48"
+                android:layout_height="@dimen/space_48"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/forum_more_actions"
+                android:src="@drawable/ic_group_more"
+                app:tint="?attr/colorTextSecondary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/postText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:ellipsize="end"
+            android:maxLines="6"
+            android:paddingHorizontal="@dimen/space_16"
+            android:textAppearance="@style/TextAppearance.Cruise.Body"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Sortie de dimanche vers Sidi Bou Saïd : départ à 8 h du Lac 2, pause café à Gammarth. Qui vient ?" />
+
+        <!-- Média : photo, ou image d'une vidéo avec le symbole lecture par-dessus. -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mediaFrame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:id="@+id/mediaImage"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="?attr/colorSurfaceRaised"
+                android:scaleType="centerCrop"
+                app:layout_constraintDimensionRatio="4:3"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:contentDescription="@string/post_create_media_preview"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/playBadge"
+                style="@style/Widget.Cruise.Avatar"
+                android:layout_width="@dimen/space_48"
+                android:layout_height="@dimen/space_48"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/space_12"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_chat_play"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/mediaImage"
+                app:layout_constraintEnd_toEndOf="@id/mediaImage"
+                app:layout_constraintStart_toStartOf="@id/mediaImage"
+                app:layout_constraintTop_toTopOf="@id/mediaImage"
+                app:tint="?attr/colorOnSurface"
+                tools:visibility="visible" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/tagsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:paddingHorizontal="@dimen/space_16"
+            android:textAppearance="@style/TextAppearance.Cruise.Label"
+            android:textColor="?attr/colorTextSecondary"
+            android:visibility="gone"
+            tools:text="#sortie   #photo"
+            tools:visibility="visible" />
+
+        <!-- Pied : j'aime et commentaires. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_8"
+            android:paddingBottom="@dimen/space_4">
+
+            <LinearLayout
+                android:id="@+id/likeButton"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/space_48"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/space_8">
+
+                <ImageView
+                    android:id="@+id/likeIcon"
+                    android:layout_width="@dimen/icon_size"
+                    android:layout_height="@dimen/icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_post_like" />
+
+                <TextView
+                    android:id="@+id/likeCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:fontFeatureSettings="tnum"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/TextAppearance.Cruise.Label"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="12" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/commentButton"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/space_48"
+                android:layout_marginStart="@dimen/space_8"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size"
+                    android:layout_height="@dimen/icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_post_comment"
+                    app:tint="?attr/colorTextSecondary" />
+
+                <TextView
+                    android:id="@+id/commentCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:fontFeatureSettings="tnum"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/TextAppearance.Cruise.Label"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="4" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

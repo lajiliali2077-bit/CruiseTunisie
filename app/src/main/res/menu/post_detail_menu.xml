@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu de débordement du détail d'une publication : signaler, supprimer (auteur ou admin),
+     épingler / masquer (admin). La visibilité est réglée dans PostDetailFragment. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_post_report"
+        android:title="@string/post_detail_menu_report"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_post_pin"
+        android:title="@string/post_detail_menu_pin"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_post_unpin"
+        android:title="@string/post_detail_menu_unpin"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_post_hide"
+        android:title="@string/post_detail_menu_hide"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_post_show"
+        android:title="@string/post_detail_menu_show"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_post_delete"
+        android:title="@string/post_detail_menu_delete"
+        android:visible="false"
+        app:showAsAction="never" />
+</menu>

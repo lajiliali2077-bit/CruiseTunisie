@@ -14,6 +14,10 @@ interface CommentDao {
     @Query("SELECT * FROM comments WHERE postId = :postId ORDER BY createdAt ASC")
     fun observeByPost(postId: String): Flow<List<CommentEntity>>
 
+    /** One-shot read of the comments of a post (used to drop rows deleted on the server). */
+    @Query("SELECT * FROM comments WHERE postId = :postId")
+    suspend fun getByPostOnce(postId: String): List<CommentEntity>
+
     @Query("SELECT * FROM comments WHERE id = :id")
     fun observeById(id: String): Flow<CommentEntity?>
 
