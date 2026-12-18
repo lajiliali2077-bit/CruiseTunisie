@@ -6,6 +6,7 @@ import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -30,11 +31,15 @@ class SyncManager(context: Context, private val db: AppDatabase) {
 
     /** Asks for a sync as soon as the network allows it (idempotent: KEEP). */
     fun requestSync() {
-        val request = OneTimeWorkRequestBuilder<SyncWorker>()
-            .setConstraints(networkConstraint)
-            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, BACKOFF_SECONDS, TimeUnit.SECONDS)
-            .build()
-        workManager.enqueueUniqueWork(WORK_SYNC_NOW, ExistingWorkPolicy.KEEP, request)
+        workManager.enqueueUniqueWork(WORK_SYNC_NOW, ExistingWorkPolicy.KEEP, oneTimeRequest())
+    }
+
+    /**
+     * « Synchroniser maintenant »: REPLACE, so a sync waiting in its backoff delay starts again right away
+     * (an interrupted push is harmless: ops are only removed after the server acknowledged them).
+     */
+    fun syncNow() {
+        workManager.enqueueUniqueWork(WORK_SYNC_NOW, ExistingWorkPolicy.REPLACE, oneTimeRequest())
     }
 
     /** Periodic safety net (every 15 minutes, the WorkManager minimum). */
@@ -46,10 +51,17 @@ class SyncManager(context: Context, private val db: AppDatabase) {
         workManager.enqueueUniquePeriodicWork(WORK_SYNC_PERIODIC, ExistingPeriodicWorkPolicy.KEEP, request)
     }
 
+    private fun oneTimeRequest(): OneTimeWorkRequest = OneTimeWorkRequestBuilder<SyncWorker>()
+        .setConstraints(networkConstraint)
+        .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, BACKOFF_SECONDS, TimeUnit.SECONDS)
+        .build()
+
     companion object {
         const val WORK_SYNC_NOW = "sync_now"
         const val WORK_SYNC_PERIODIC = "sync_periodic"
-        private const val BACKOFF_SECONDS = 30L
+
+        /** Initial backoff, same base as SyncLogic.backoffMs (30 s, then doubled at each retry). */
+        const val BACKOFF_SECONDS = 30L
         private const val PERIOD_MINUTES = 15L
     }
 }

@@ -1,14 +1,17 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 9.1 IN PROGRESS (Phase 9 sync hardening + notifications)
-- Last done: Phase 8 done (admin dashboard, rules fixes, 143 emulator rule tests pass, rules deployed)
+- Phase/task: 10.x IN PROGRESS (Phase 10 finishing)
+- Last done: Phase 9 done (sync engine + tests, indicator, reminders, notifications, bounded listeners + indexes deployed)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | Event listeners limited to startAt >= now-6h, orderBy startAt, limit 200; member post queries orderBy createdAt desc limit 100; 6 composite indexes deployed | SPEC 5.8 bounded listening
+- 2026-12-18 | Added testImplementation org.json:json 20260814 (mature stable release) so SyncLogic.mergeJson is tested on the JVM | android.jar stubs org.json
+- 2026-12-18 | Sync drain stops at the first RETRY to keep write order; op dropped after 5 attempts | ordering over throughput
 - 2026-12-18 | Rules tests: @firebase/rules-unit-testing 5.0.2 + firebase 12.19.0, node:test; run with JBR (Java 25) first on PATH: firebase emulators:exec --only firestore --project demo-cruise "npm --prefix firestore-tests test" | firebase-tools 16 needs Java 25
 - 2026-12-18 | Rules hardening: banned users cannot delete, new profiles start with empty groupIds, join needs read access, usernames re-set by owner allowed | found by emulator tests
 - 2026-12-18 | Known rule limits kept: joining a private group by id (code checked in app), counters ±1 without matching doc | simplicity, documented
@@ -117,10 +120,10 @@
 - [x] 8.5 Phase end: lint, smoke run, push
 
 ## Phase 9 — Sync and notifications (§5.8, §5.9)
-- [ ] 9.1 Sync hardening: PendingOp queue, backoff, LWW merge, listeners limits + detach on logout (tests with fakes)
-- [ ] 9.2 Sync indicator in profile + « Synchroniser maintenant » with ProgressBar
-- [ ] 9.3 ReminderWorker (1 h / 15 min), message/friend-request notifications, deep links, POST_NOTIFICATIONS
-- [ ] 9.4 Phase end: lint, smoke run, push
+- [x] 9.1 Sync hardening: PendingOp queue, backoff, LWW merge, listeners limits + detach on logout (tests with fakes)
+- [x] 9.2 Sync indicator in profile + « Synchroniser maintenant » with ProgressBar
+- [x] 9.3 ReminderWorker (1 h / 15 min), message/friend-request notifications, deep links, POST_NOTIFICATIONS
+- [x] 9.4 Phase end: lint, smoke run, push
 
 ## Phase 10 — Finishing
 - [ ] 10.0 FGS device check: organizer starts a sortie, « Démarrer le suivi », notification + stop reached, no crash

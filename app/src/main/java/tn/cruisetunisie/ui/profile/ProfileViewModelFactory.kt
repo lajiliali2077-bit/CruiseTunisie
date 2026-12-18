@@ -19,7 +19,13 @@ class ProfileViewModelFactory(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         val vm: ViewModel = when {
             modelClass.isAssignableFrom(ProfileViewModel::class.java) ->
-                ProfileViewModel(container.authRepo, container.userRepo, friendRepo)
+                ProfileViewModel(
+                    authRepo = container.authRepo,
+                    userRepo = container.userRepo,
+                    friendRepo = friendRepo,
+                    syncStatus = container.syncStatus,
+                    online = networkAvailableFlow(container.appContext),
+                )
             modelClass.isAssignableFrom(EditProfileViewModel::class.java) ->
                 EditProfileViewModel(container.authRepo, container.userRepo)
             modelClass.isAssignableFrom(UserProfileViewModel::class.java) ->

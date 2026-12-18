@@ -1,20 +1,24 @@
 package tn.cruisetunisie.ui.profile
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import tn.cruisetunisie.R
 import tn.cruisetunisie.core.BaseFragment
+import tn.cruisetunisie.core.DateFormats
 import tn.cruisetunisie.core.UiState
 import tn.cruisetunisie.databinding.FragmentProfileBinding
 
 /**
  * "Mon profil" tab (SPEC §5.5): header, stats, car plate and the entry points to friends,
  * settings, administration (admins only) and logout. The bottom [FragmentProfileBinding.syncSection]
- * is reserved for the sync indicator of Phase 9.
+ * is the sync indicator (SPEC §5.8): pending changes, last sync and "Synchroniser maintenant".
  */
 class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBinding::inflate) {
 
@@ -38,7 +42,11 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
         binding.errorLogoutButton.setOnClickListener { confirmLogout() }
         binding.retryButton.setOnClickListener { viewModel.refresh() }
 
+        binding.syncNowButton.setOnClickListener { viewModel.syncNow() }
+        binding.syncSection.isVisible = false
+
         viewModel.state.collectWithLifecycle { render(it) }
+        viewModel.sync.collectWithLifecycle { renderSync(it) }
         viewModel.loggingOut.collectWithLifecycle { busy ->
             binding.logoutButton.isEnabled = !busy
             binding.errorLogoutButton.isEnabled = !busy
@@ -75,6 +83,39 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             ui.pendingRequests,
             ui.pendingRequests,
         )
+    }
+
+    /** Sync indicator (SPEC §5.8): status dot + text, last sync, spinner while the worker runs. */
+    private fun renderSync(sync: SyncUi?) {
+        binding.syncSection.isVisible = sync != null
+        if (sync == null) return
+        val dotAttr = if (sync.upToDate) R.attr.colorSuccess else R.attr.colorAccentAmber
+        ViewCompat.setBackgroundTintList(
+            binding.syncDot,
+            ColorStateList.valueOf(MaterialColors.getColor(binding.syncDot, dotAttr)),
+        )
+        binding.syncStatusText.text = if (sync.upToDate) {
+            getString(R.string.sync_up_to_date)
+        } else {
+            resources.getQuantityString(R.plurals.sync_pending, sync.pendingCount, sync.pendingCount)
+        }
+        binding.syncLastText.text = if (sync.showOffline) {
+            getString(R.string.sync_offline)
+        } else {
+            lastSyncText(sync)
+        }
+        binding.syncProgress.visibility = if (sync.showProgress) View.VISIBLE else View.INVISIBLE
+        binding.syncNowButton.isEnabled = !sync.showProgress
+    }
+
+    private fun lastSyncText(sync: SyncUi): String {
+        val last = sync.lastSyncAt ?: return getString(R.string.sync_never)
+        return when (val ago = DateFormats.ago(sync.nowMs, last)) {
+            DateFormats.Ago.JustNow -> getString(R.string.sync_last_just_now)
+            is DateFormats.Ago.Minutes -> resources.getQuantityString(R.plurals.sync_last_minutes, ago.n, ago.n)
+            is DateFormats.Ago.Hours -> resources.getQuantityString(R.plurals.sync_last_hours, ago.n, ago.n)
+            is DateFormats.Ago.Days -> resources.getQuantityString(R.plurals.sync_last_days, ago.n, ago.n)
+        }
     }
 
     private fun openEdit() = navigate(R.id.action_profile_to_editProfile)

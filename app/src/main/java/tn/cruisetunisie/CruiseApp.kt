@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
+import tn.cruisetunisie.notif.NotificationRouter
 
 /**
  * Point d'entrée de l'application : crée le conteneur de dépendances (injection manuelle),
@@ -34,6 +35,8 @@ class CruiseApp : Application() {
         container.notifications.createChannels()
         observeThemePreference()
         container.syncManager.schedulePeriodic()
+        // Phase 9: message / friend request notifications and event reminders (SPEC §5.9).
+        NotificationRouter.install(container)
     }
 
     /** Follows the "dark theme" preference for the whole lifetime of the process (main thread). */

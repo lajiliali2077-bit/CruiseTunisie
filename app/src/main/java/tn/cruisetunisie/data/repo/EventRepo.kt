@@ -79,13 +79,13 @@ class EventRepo(private val container: AppContainer) {
      */
     suspend fun readableQueries(uid: String, isAdmin: Boolean): List<Query> {
         val events = fs.collection(EVENTS)
-        if (isAdmin) return listOf(events)
+        if (isAdmin) return listOf(upcoming(events))
         val myGroupIds = myGroupIds(uid)
         return buildList {
-            add(events.whereEqualTo("visibility", "PUBLIC"))
-            myGroupIds.chunked(ARRAY_ANY_CHUNK).forEach { add(events.whereArrayContainsAny("groupIds", it)) }
-            add(events.whereEqualTo("organizerId", uid))
-            add(events.whereArrayContains("participantIds", uid))
+            add(upcoming(events.whereEqualTo("visibility", "PUBLIC")))
+            myGroupIds.chunked(ARRAY_ANY_CHUNK).forEach { add(upcoming(events.whereArrayContainsAny("groupIds", it))) }
+            add(upcoming(events.whereEqualTo("organizerId", uid)))
+            add(upcoming(events.whereArrayContains("participantIds", uid)))
         }
     }
 
@@ -247,6 +247,16 @@ class EventRepo(private val container: AppContainer) {
     companion object {
         const val EVENTS = "events"
         const val ARRAY_ANY_CHUNK = 10
+
+        /** SPEC 5.8: only upcoming events are synced (started less than 6 h ago), at most 200 per query. */
+        const val UPCOMING_GRACE_MS = 6 * 60 * 60 * 1000L
+        const val UPCOMING_LIMIT = 200L
+
+        /** Restricts an event query to upcoming events, ordered by start (composite indexes in firestore.indexes.json). */
+        fun upcoming(q: Query, nowMs: Long = System.currentTimeMillis()): Query =
+            q.whereGreaterThanOrEqualTo("startAt", nowMs - UPCOMING_GRACE_MS)
+                .orderBy("startAt")
+                .limit(UPCOMING_LIMIT)
         private const val REMOTE_TIMEOUT_MS = 5_000L
     }
 }

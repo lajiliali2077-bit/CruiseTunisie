@@ -106,6 +106,8 @@ dependencies {
     implementation(libs.coil.video)
 
     testImplementation(libs.junit)
+    // Real org.json on the JVM so SyncLogic.mergeJson is tested (android.jar stubs it).
+    testImplementation(libs.org.json)
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

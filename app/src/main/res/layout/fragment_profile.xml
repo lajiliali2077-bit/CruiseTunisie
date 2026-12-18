@@ -192,12 +192,82 @@
                 android:layout_marginTop="@dimen/space_24"
                 android:text="@string/profile_action_logout" />
 
-            <!-- Phase 9: sync indicator (last sync, pending operations, "Synchroniser maintenant"). -->
-            <FrameLayout
+            <!-- Sync indicator (SPEC §5.8): status, last sync, manual sync. Quiet, at the bottom. -->
+            <LinearLayout
                 android:id="@+id/syncSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_24" />
+                android:layout_marginTop="@dimen/space_32"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_24">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/stroke_hairline"
+                    android:background="?attr/colorOutlineVariant" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/syncProgress"
+                    style="@style/Widget.Cruise.LinearProgress.Streak"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/sync_in_progress"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:accessibilityHeading="true"
+                    android:text="@string/sync_title"
+                    android:textAppearance="@style/TextAppearance.Cruise.Label"
+                    android:textColor="?attr/colorTextSecondary" />
+
+                <LinearLayout
+                    android:id="@+id/syncStatusRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/syncDot"
+                        android:layout_width="@dimen/space_8"
+                        android:layout_height="@dimen/space_8"
+                        android:background="@drawable/bg_chat_rec_dot"
+                        android:backgroundTint="?attr/colorSuccess"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/syncStatusText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.Cruise.Body"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="@string/sync_up_to_date" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/syncLastText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_16"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.Cruise.Caption"
+                    android:textColor="?attr/colorTextSecondary"
+                    tools:text="@string/sync_never" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/syncNowButton"
+                    style="@style/Widget.Cruise.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:text="@string/sync_now" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

@@ -29,6 +29,7 @@ import tn.cruisetunisie.core.MediaFiles
 import tn.cruisetunisie.data.remote.media.MediaKind
 import tn.cruisetunisie.databinding.FragmentGroupChatBinding
 import tn.cruisetunisie.databinding.SheetPhotoSourceBinding
+import tn.cruisetunisie.notif.NotificationRouter
 import java.io.IOException
 
 /**
@@ -119,6 +120,17 @@ class GroupChatFragment : BaseFragment<FragmentGroupChatBinding>(FragmentGroupCh
             insets
         }
         ViewCompat.requestApplyInsets(root)
+    }
+
+    // No « nouveau message » notification for the chat that is on screen.
+    override fun onResume() {
+        super.onResume()
+        NotificationRouter.visibleGroupId = groupId
+    }
+
+    override fun onPause() {
+        if (NotificationRouter.visibleGroupId == groupId) NotificationRouter.visibleGroupId = null
+        super.onPause()
     }
 
     override fun onStop() {

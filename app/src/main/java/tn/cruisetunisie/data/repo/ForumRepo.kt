@@ -162,8 +162,8 @@ class ForumRepo(private val container: AppContainer) {
             listOf(posts.orderBy("createdAt", Query.Direction.DESCENDING).limit(POSTS_LIMIT))
         } else {
             listOf(
-                posts.whereEqualTo("hidden", false).limit(POSTS_LIMIT),
-                posts.whereEqualTo("authorId", uid).limit(POSTS_LIMIT),
+                posts.whereEqualTo("hidden", false).orderBy("createdAt", Query.Direction.DESCENDING).limit(POSTS_LIMIT),
+                posts.whereEqualTo("authorId", uid).orderBy("createdAt", Query.Direction.DESCENDING).limit(POSTS_LIMIT),
             )
         }
     }
@@ -501,7 +501,7 @@ class ForumRepo(private val container: AppContainer) {
         const val LIKES = "likes"
         const val REPORTS = "reports"
         const val STATUS_OPEN = "OPEN"
-        const val POSTS_LIMIT = 200L
+        const val POSTS_LIMIT = 100L
         const val REPORT_REASON_MAX = 500
         private const val REMOTE_TIMEOUT_MS = 5_000L
     }

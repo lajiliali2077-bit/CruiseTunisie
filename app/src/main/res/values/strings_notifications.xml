@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rappels avant un événement rejoint (SPEC §5.9) -->
+    <string name="notif_reminder_60_title">Départ dans 1 h</string>
+    <string name="notif_reminder_15_title">Départ dans 15 min</string>
+    <string name="notif_reminder_text">%1$s, rendez-vous à %2$s</string>
+
+    <!-- Nouveau message de groupe -->
+    <string name="notif_message_title">Nouveau message dans %1$s</string>
+    <string name="notif_message_title_fallback">Nouveau message</string>
+    <string name="notif_message_text">%1$s : %2$s</string>
+    <string name="notif_message_photo">Photo</string>
+    <string name="notif_message_voice">Message vocal</string>
+
+    <!-- Nouvelle demande d'ami -->
+    <string name="notif_friend_request_title">Nouvelle demande d\'ami</string>
+    <string name="notif_friend_request_text">%1$s souhaite t\'ajouter en ami</string>
+    <string name="notif_friend_request_text_unknown">Un membre souhaite t\'ajouter en ami</string>
+
+    <!-- Demande d'autorisation (API 33+) -->
+    <string name="notif_permission_title">Activer les notifications</string>
+    <string name="notif_permission_message">Reçois un rappel avant tes sorties et sois prévenu des nouveaux messages et des demandes d\'ami.</string>
+    <string name="notif_permission_allow">Autoriser</string>
+    <string name="notif_permission_later">Plus tard</string>
+</resources>

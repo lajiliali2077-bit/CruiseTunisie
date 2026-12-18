@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import tn.cruisetunisie.data.repo.EventRepo
 import tn.cruisetunisie.AppContainer
 import tn.cruisetunisie.data.local.entities.EventEntity
 import tn.cruisetunisie.data.local.entities.GroupEntity
@@ -352,12 +353,12 @@ class RemoteListeners(private val container: AppContainer) {
             eventGroupIds = null
             eventsAsAdmin = admin
             val queries = if (admin) {
-                listOf<Query>(events)
+                listOf(EventRepo.upcoming(events))
             } else {
                 listOf(
-                    events.whereEqualTo("visibility", "PUBLIC"),
-                    events.whereEqualTo("organizerId", myUid),
-                    events.whereArrayContains("participantIds", myUid),
+                    EventRepo.upcoming(events.whereEqualTo("visibility", "PUBLIC")),
+                    EventRepo.upcoming(events.whereEqualTo("organizerId", myUid)),
+                    EventRepo.upcoming(events.whereArrayContains("participantIds", myUid)),
                 )
             }
             queries.forEach { q ->
@@ -372,7 +373,7 @@ class RemoteListeners(private val container: AppContainer) {
         eventGroupListeners.clear()
         eventGroupIds = ids
         ids.chunked(ARRAY_ANY_CHUNK).forEach { chunk ->
-            eventGroupListeners += events.whereArrayContainsAny("groupIds", chunk)
+            eventGroupListeners += EventRepo.upcoming(events.whereArrayContainsAny("groupIds", chunk))
                 .addSnapshotListener { snap, e -> if (e == null && snap != null) onEvents(snap) }
         }
     }

@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
@@ -50,6 +51,11 @@ class AppPreferences(context: Context) {
                 lastSyncAt = p[LAST_SYNC_AT] ?: 0L,
             )
         }
+
+    /** Time of the last successful sync (written by SyncWorker), null when the app never synced. */
+    val lastSyncAt: Flow<Long?> = settings
+        .map { s -> s.lastSyncAt.takeIf { it > 0L } }
+        .distinctUntilChanged()
 
     suspend fun setDarkTheme(value: Boolean) { store.edit { it[DARK_THEME] = value } }
 

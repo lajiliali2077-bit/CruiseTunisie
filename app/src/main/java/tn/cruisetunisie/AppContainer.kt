@@ -24,6 +24,7 @@ import tn.cruisetunisie.data.repo.GroupRepo
 import tn.cruisetunisie.data.repo.LocationRepo
 import tn.cruisetunisie.data.repo.UserRepo
 import tn.cruisetunisie.data.seed.DemoSeeder
+import tn.cruisetunisie.data.sync.SyncStatusRepo
 import tn.cruisetunisie.notif.NotificationHelper
 import tn.cruisetunisie.sync.RemoteListeners
 import tn.cruisetunisie.sync.SyncManager
@@ -77,4 +78,7 @@ class AppContainer(context: Context) {
     val forumRepo: ForumRepo by lazy { ForumRepo(this) }
     val adminRepo: AdminRepo by lazy { AdminRepo(this) }
     val demoSeeder: DemoSeeder by lazy { DemoSeeder(this) }
+
+    /** Sync indicator of the profile: pending ops, last sync, « Synchroniser maintenant ». */
+    val syncStatus: SyncStatusRepo by lazy { SyncStatusRepo(this) }
 }

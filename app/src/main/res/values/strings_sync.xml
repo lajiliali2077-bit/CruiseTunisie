@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sync indicator in "Mon profil" (SPEC §5.8). -->
+<resources>
+    <string name="sync_title">Synchronisation</string>
+    <string name="sync_up_to_date">À jour</string>
+    <plurals name="sync_pending">
+        <item quantity="one">%d modification en attente</item>
+        <item quantity="many">%d modifications en attente</item>
+        <item quantity="other">%d modifications en attente</item>
+    </plurals>
+    <string name="sync_never">Jamais synchronisé</string>
+    <string name="sync_last_just_now">Dernière synchro à l\'instant</string>
+    <plurals name="sync_last_minutes">
+        <item quantity="one">Dernière synchro il y a %d min</item>
+        <item quantity="many">Dernière synchro il y a %d min</item>
+        <item quantity="other">Dernière synchro il y a %d min</item>
+    </plurals>
+    <plurals name="sync_last_hours">
+        <item quantity="one">Dernière synchro il y a %d h</item>
+        <item quantity="many">Dernière synchro il y a %d h</item>
+        <item quantity="other">Dernière synchro il y a %d h</item>
+    </plurals>
+    <plurals name="sync_last_days">
+        <item quantity="one">Dernière synchro il y a %d jour</item>
+        <item quantity="many">Dernière synchro il y a %d jours</item>
+        <item quantity="other">Dernière synchro il y a %d jours</item>
+    </plurals>
+    <string name="sync_offline">Hors ligne, envoi au retour du réseau</string>
+    <string name="sync_now">Synchroniser maintenant</string>
+    <string name="sync_in_progress">Synchronisation en cours</string>
+    <string name="sync_offline_message">Pas de réseau pour le moment. Vos modifications partiront dès le retour de la connexion.</string>
+</resources>

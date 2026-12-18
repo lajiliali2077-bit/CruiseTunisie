@@ -31,16 +31,25 @@ class NotificationHelper(context: Context) {
         appContext.getSystemService(NotificationManager::class.java)?.createNotificationChannels(channels)
     }
 
+    /** True when a notification can actually be shown (system switch on and, on API 33+, permission granted). */
+    fun canPost(): Boolean {
+        if (!manager.areNotificationsEnabled()) return false
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(appContext, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
     /**
      * Shows a notification; silently does nothing when notifications are disabled or the
      * POST_NOTIFICATIONS permission is not granted (never crashes).
      */
     fun notify(id: Int, channel: String, @StringRes title: Int, text: String, deepLink: Uri? = null) {
-        if (!manager.areNotificationsEnabled()) return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(appContext, Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) return
+        notify(id, channel, appContext.getString(title), text, deepLink)
+    }
+
+    /** Same as above with an already formatted title (e.g. « Nouveau message dans <groupe> »). */
+    fun notify(id: Int, channel: String, title: String, text: String, deepLink: Uri? = null) {
+        if (!canPost()) return
 
         val intent = Intent(appContext, MainActivity::class.java).apply {
             action = Intent.ACTION_VIEW
@@ -55,7 +64,7 @@ class NotificationHelper(context: Context) {
         )
         val notification = NotificationCompat.Builder(appContext, channel)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(appContext.getString(title))
+            .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setColor(ContextCompat.getColor(appContext, R.color.cruise_red))
@@ -67,6 +76,11 @@ class NotificationHelper(context: Context) {
         } catch (_: SecurityException) {
             // Permission revoked between the check and the call: ignore.
         }
+    }
+
+    /** Removes a notification already shown (e.g. the group chat was opened). */
+    fun cancel(id: Int) {
+        manager.cancel(id)
     }
 
     private fun channel(id: String, @StringRes name: Int, @StringRes desc: Int, importance: Int) =
