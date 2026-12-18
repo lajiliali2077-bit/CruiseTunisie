@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran Administration (SPEC §5.7) : compteurs, signalements, membres et contenus modérés. -->
+<resources>
+    <string name="admin_title">Administration</string>
+    <string name="admin_back">Retour</string>
+    <string name="admin_readout_description">Tableau de bord : %1$d membres, %2$d événements à venir, %3$d publications, %4$d signalements ouverts</string>
+
+    <!-- Compteurs -->
+    <string name="admin_counter_users">Membres</string>
+    <string name="admin_counter_events">Événements à venir</string>
+    <string name="admin_counter_posts">Publications</string>
+    <string name="admin_counter_reports">Signalements ouverts</string>
+
+    <!-- Onglets -->
+    <string name="admin_tab_reports">Signalements</string>
+    <string name="admin_tab_members">Membres</string>
+    <string name="admin_tab_content">Contenus</string>
+
+    <!-- Signalements -->
+    <string name="admin_report_type_post">Publication signalée</string>
+    <string name="admin_report_type_comment">Commentaire signalé</string>
+    <string name="admin_report_type_user">Membre signalé</string>
+    <string name="admin_report_type_event">Événement signalé</string>
+    <string name="admin_report_type_unknown">Signalement</string>
+    <string name="admin_report_by">Signalé par %1$s</string>
+    <string name="admin_report_by_unknown">Auteur du signalement inconnu</string>
+    <string name="admin_report_open">Ouvrir</string>
+    <string name="admin_report_hide">Masquer le contenu</string>
+    <string name="admin_report_dismiss">Rejeter</string>
+    <string name="admin_report_resolved">Signalement traité.</string>
+    <string name="admin_report_dismissed">Signalement rejeté.</string>
+    <string name="admin_report_target_missing">Ce contenu n\'est plus disponible sur cet appareil.</string>
+    <string name="admin_reports_empty_title">Aucun signalement en attente</string>
+    <string name="admin_reports_empty_body">La communauté est calme. Les nouveaux signalements apparaîtront ici, du plus ancien au plus récent.</string>
+    <string name="admin_ago_just_now">à l\'instant</string>
+    <plurals name="admin_ago_minutes">
+        <item quantity="one">il y a %d min</item>
+        <item quantity="other">il y a %d min</item>
+    </plurals>
+    <plurals name="admin_ago_hours">
+        <item quantity="one">il y a %d h</item>
+        <item quantity="other">il y a %d h</item>
+    </plurals>
+    <plurals name="admin_ago_days">
+        <item quantity="one">il y a %d jour</item>
+        <item quantity="other">il y a %d jours</item>
+    </plurals>
+
+    <!-- Membres -->
+    <string name="admin_members_search_hint">Nom, pseudo ou e-mail</string>
+    <string name="admin_filter_all">Tous</string>
+    <string name="admin_filter_banned">Bannis</string>
+    <string name="admin_filter_admins">Admins</string>
+    <string name="admin_sort_name">Nom</string>
+    <string name="admin_sort_newest">Plus récents</string>
+    <string name="admin_member_username">\@%1$s</string>
+    <string name="admin_member_banned">Banni</string>
+    <string name="admin_member_admin">Admin</string>
+    <string name="admin_member_you">Vous</string>
+    <string name="admin_member_ban">Bannir</string>
+    <string name="admin_member_unban">Réactiver</string>
+    <string name="admin_member_avatar">Photo de %1$s</string>
+    <string name="admin_ban_title">Bannir %1$s ?</string>
+    <string name="admin_ban_message">Ce membre passera en lecture seule : il ne pourra plus publier, commenter, créer d\'événement ni écrire dans les groupes.</string>
+    <string name="admin_ban_confirm">Bannir</string>
+    <string name="admin_unban_title">Réactiver %1$s ?</string>
+    <string name="admin_unban_message">Ce membre pourra de nouveau publier et participer normalement.</string>
+    <string name="admin_unban_confirm">Réactiver</string>
+    <string name="admin_banned_done">Membre banni.</string>
+    <string name="admin_unbanned_done">Membre réactivé.</string>
+    <string name="admin_members_empty">Aucun membre ne correspond à ces critères.</string>
+    <string name="admin_members_none">Aucun membre synchronisé pour l\'instant. Tire vers le bas pour actualiser.</string>
+
+    <!-- Contenus -->
+    <string name="admin_section_hidden_posts">Publications masquées</string>
+    <string name="admin_section_hidden_events">Événements masqués</string>
+    <string name="admin_section_pinned_posts">Publications épinglées</string>
+    <string name="admin_content_show">Rendre visible</string>
+    <string name="admin_content_unpin">Désépingler</string>
+    <string name="admin_content_post_meta">Par %1$s, %2$s</string>
+    <string name="admin_content_event_meta">Organisé par %1$s, le %2$s</string>
+    <string name="admin_content_shown">Contenu de nouveau visible.</string>
+    <string name="admin_content_unpinned">Publication désépinglée.</string>
+    <string name="admin_content_empty_title">Rien à modérer</string>
+    <string name="admin_content_empty_body">Les publications et événements masqués, ainsi que les publications épinglées, apparaîtront ici.</string>
+
+    <!-- Accès refusé et erreurs -->
+    <string name="admin_blocked_title">Accès réservé</string>
+    <string name="admin_blocked_body">Cet espace est réservé aux administrateurs de Cruise Tunisie.</string>
+    <string name="admin_error_admin_only">Action réservée aux administrateurs.</string>
+    <string name="admin_error_cannot_ban">Impossible de bannir ce compte (administrateur ou vous-même).</string>
+</resources>

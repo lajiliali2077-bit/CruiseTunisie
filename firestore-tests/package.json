@@ -1,0 +1,13 @@
+{
+  "name": "cruise-tunisie-firestore-tests",
+  "private": true,
+  "type": "module",
+  "description": "Firestore security rules tests (run against the Firestore emulator, project demo-cruise).",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "5.0.2",
+    "firebase": "12.19.0"
+  }
+}

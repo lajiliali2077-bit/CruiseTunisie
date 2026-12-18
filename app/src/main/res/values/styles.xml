@@ -243,6 +243,9 @@
     <style name="ThemeOverlay.Cruise.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cruise.Panel</item>
         <item name="colorSurface">?attr/colorSurfaceRaised</item>
+        <!-- Plain navy panel: no red surface-tint overlay (it turned dialogs purple). -->
+        <item name="colorSurfaceContainerHigh">?attr/colorSurfaceRaised</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="materialAlertDialogTitleTextStyle">@style/Cruise.AlertDialog.Title</item>
         <item name="materialAlertDialogBodyTextStyle">@style/Cruise.AlertDialog.Body</item>
         <item name="buttonBarPositiveButtonStyle">@style/Widget.Cruise.Button.Text</item>

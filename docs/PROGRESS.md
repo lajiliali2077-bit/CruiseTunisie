@@ -1,14 +1,18 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 8.1 IN PROGRESS (Phase 8 admin + final rules + emulator tests)
-- Last done: Phase 7 done (forum feed, composer with photo/video upload, detail with comments + Media3, report sheet, admin pin/hide/delete)
+- Phase/task: 9.1 IN PROGRESS (Phase 9 sync hardening + notifications)
+- Last done: Phase 8 done (admin dashboard, rules fixes, 143 emulator rule tests pass, rules deployed)
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | Rules tests: @firebase/rules-unit-testing 5.0.2 + firebase 12.19.0, node:test; run with JBR (Java 25) first on PATH: firebase emulators:exec --only firestore --project demo-cruise "npm --prefix firestore-tests test" | firebase-tools 16 needs Java 25
+- 2026-12-18 | Rules hardening: banned users cannot delete, new profiles start with empty groupIds, join needs read access, usernames re-set by owner allowed | found by emulator tests
+- 2026-12-18 | Known rule limits kept: joining a private group by id (code checked in app), counters ±1 without matching doc | simplicity, documented
+- 2026-12-18 | Admin counters as 2x2 grid; dialogs without surface tint (navy) | labels broke mid-word; red tint made dialogs purple
 - 2026-12-18 | Member post queries have no orderBy (sorted in Room/ForumLogic) | avoids composite index hidden+createdAt
 - 2026-12-18 | Deleting a post leaves others' comments in Firestore (rules: only comment author/admin delete) | Room cleaned; admin can purge
 - 2026-12-18 | Report targetType stored upper case (POST/COMMENT/USER/EVENT), status OPEN | matches ReportEntity
@@ -106,11 +110,11 @@
 - [x] 7.5 Phase end: lint, smoke run, push
 
 ## Phase 8 — Admin + final rules (§5.7)
-- [ ] 8.1 Admin dashboard counters, users (ban/unban), reports queue, moderation; sorted/filtered lists
-- [ ] 8.2 Final firestore.rules + firestore.indexes.json
-- [ ] 8.3 firestore-tests/ (rules-unit-testing) via emulators:exec, every role/collection
-- [ ] 8.4 Deploy rules + indexes
-- [ ] 8.5 Phase end: lint, smoke run, push
+- [x] 8.1 Admin dashboard counters, users (ban/unban), reports queue, moderation; sorted/filtered lists
+- [x] 8.2 Final firestore.rules + firestore.indexes.json
+- [x] 8.3 firestore-tests/ (rules-unit-testing) via emulators:exec, every role/collection
+- [x] 8.4 Deploy rules + indexes
+- [x] 8.5 Phase end: lint, smoke run, push
 
 ## Phase 9 — Sync and notifications (§5.8, §5.9)
 - [ ] 9.1 Sync hardening: PendingOp queue, backoff, LWW merge, listeners limits + detach on logout (tests with fakes)

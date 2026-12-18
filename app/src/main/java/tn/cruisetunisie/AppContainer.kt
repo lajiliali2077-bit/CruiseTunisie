@@ -14,6 +14,7 @@ import tn.cruisetunisie.data.remote.OsrmApi
 import tn.cruisetunisie.data.remote.media.CloudinaryMediaStorage
 import tn.cruisetunisie.data.remote.media.LocalMediaStorage
 import tn.cruisetunisie.data.remote.media.MediaStorage
+import tn.cruisetunisie.data.repo.AdminRepo
 import tn.cruisetunisie.data.repo.AuthRepo
 import tn.cruisetunisie.data.repo.ChatRepo
 import tn.cruisetunisie.data.repo.EventRepo
@@ -74,5 +75,6 @@ class AppContainer(context: Context) {
     val eventRepo: EventRepo by lazy { EventRepo(this) }
     val locationRepo: LocationRepo by lazy { LocationRepo(this) }
     val forumRepo: ForumRepo by lazy { ForumRepo(this) }
+    val adminRepo: AdminRepo by lazy { AdminRepo(this) }
     val demoSeeder: DemoSeeder by lazy { DemoSeeder(this) }
 }

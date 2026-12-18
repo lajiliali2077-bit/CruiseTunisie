@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran Administration : tableau de bord (4 jauges), puis trois volets sous un TabLayout, sans ViewPager.
+     Le panneau « Accès réservé » remplace tout l'écran si un non-admin arrive ici. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".ui.admin.AdminFragment">
+
+    <LinearLayout
+        android:id="@+id/adminContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/adminToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationContentDescription="@string/admin_back"
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:title="@string/admin_title" />
+
+        <!-- Tableau de bord façon combiné d'instruments : 4 jauges en grille 2 × 2 séparées par des filets. -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/readoutPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/screen_gutter"
+            android:layout_marginTop="@dimen/space_4"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+                    <include
+                        android:id="@+id/counterUsers"
+                        layout="@layout/item_admin_counter"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                    <View
+                        android:layout_width="@dimen/stroke_hairline"
+                        android:layout_height="match_parent"
+                        android:layout_marginVertical="@dimen/space_12"
+                        android:background="?attr/colorOutlineVariant" />
+                    <include
+                        android:id="@+id/counterEvents"
+                        layout="@layout/item_admin_counter"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                </LinearLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/stroke_hairline"
+                    android:layout_marginHorizontal="@dimen/space_16"
+                    android:background="?attr/colorOutlineVariant" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+                    <include
+                        android:id="@+id/counterPosts"
+                        layout="@layout/item_admin_counter"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                    <View
+                        android:layout_width="@dimen/stroke_hairline"
+                        android:layout_height="match_parent"
+                        android:layout_marginVertical="@dimen/space_12"
+                        android:background="?attr/colorOutlineVariant" />
+                    <include
+                        android:id="@+id/counterReports"
+                        layout="@layout/item_admin_counter"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/adminTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_8"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@android:color/transparent"
+            app:tabGravity="start"
+            app:tabIndicatorColor="?attr/colorPrimary"
+            app:tabIndicatorFullWidth="false"
+            app:tabIndicatorHeight="@dimen/route_line_width"
+            app:tabMode="scrollable"
+            app:tabSelectedTextColor="?attr/colorOnSurface"
+            app:tabTextAppearance="@style/TextAppearance.Cruise.Subtitle"
+            app:tabTextColor="?attr/colorTextSecondary">
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_tab_reports" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_tab_members" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_tab_content" />
+        </com.google.android.material.tabs.TabLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/stroke_hairline"
+            android:background="@drawable/bg_divider" />
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/adminRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Volet 1 : file des signalements ouverts -->
+                <FrameLayout
+                    android:id="@+id/paneReports"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/reportsList"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="false"
+                        android:paddingBottom="@dimen/space_24"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_admin_report" />
+
+                    <LinearLayout
+                        android:id="@+id/reportsEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:paddingTop="@dimen/space_32"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="@dimen/space_24"
+                            android:layout_height="@dimen/route_line_width"
+                            android:background="?attr/colorSuccess" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_12"
+                            android:text="@string/admin_reports_empty_title"
+                            android:textAppearance="@style/TextAppearance.Cruise.Title"
+                            android:textColor="?attr/colorOnSurface" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_8"
+                            android:text="@string/admin_reports_empty_body"
+                            android:textAppearance="@style/TextAppearance.Cruise.Body"
+                            android:textColor="?attr/colorTextSecondary" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- Volet 2 : membres (recherche, filtres, tri) -->
+                <LinearLayout
+                    android:id="@+id/paneMembers"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/membersSearchLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/screen_gutter"
+                        android:layout_marginTop="@dimen/space_16"
+                        android:hint="@string/admin_members_search_hint"
+                        app:endIconMode="clear_text">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/membersSearchInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionSearch"
+                            android:inputType="text"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:clipToPadding="false"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/membersFilterGroup"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:checkedChip="@id/chipFilterAll"
+                                app:selectionRequired="true"
+                                app:singleLine="true"
+                                app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipFilterAll"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checkable="true"
+                                    android:text="@string/admin_filter_all" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipFilterBanned"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checkable="true"
+                                    android:text="@string/admin_filter_banned" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipFilterAdmins"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checkable="true"
+                                    android:text="@string/admin_filter_admins" />
+                            </com.google.android.material.chip.ChipGroup>
+
+                            <View
+                                android:layout_width="@dimen/stroke_hairline"
+                                android:layout_height="@dimen/space_24"
+                                android:layout_marginHorizontal="@dimen/space_12"
+                                android:background="?attr/colorOutline" />
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/membersSortGroup"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:checkedChip="@id/chipSortName"
+                                app:selectionRequired="true"
+                                app:singleLine="true"
+                                app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipSortName"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checkable="true"
+                                    android:text="@string/admin_sort_name" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipSortNewest"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checkable="true"
+                                    android:text="@string/admin_sort_newest" />
+                            </com.google.android.material.chip.ChipGroup>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:layout_weight="1">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/membersList"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clipToPadding="false"
+                            android:paddingBottom="@dimen/space_24"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            tools:listitem="@layout/item_admin_member" />
+
+                        <TextView
+                            android:id="@+id/membersEmpty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="@dimen/screen_gutter"
+                            android:paddingTop="@dimen/space_24"
+                            android:textAppearance="@style/TextAppearance.Cruise.Body"
+                            android:textColor="?attr/colorTextSecondary"
+                            android:visibility="gone" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- Volet 3 : contenus masqués et épinglés -->
+                <FrameLayout
+                    android:id="@+id/paneContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/contentList"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="false"
+                        android:paddingBottom="@dimen/space_24"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_admin_content" />
+
+                    <LinearLayout
+                        android:id="@+id/contentEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/screen_gutter"
+                        android:paddingTop="@dimen/space_32"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/admin_content_empty_title"
+                            android:textAppearance="@style/TextAppearance.Cruise.Title"
+                            android:textColor="?attr/colorOnSurface" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_8"
+                            android:text="@string/admin_content_empty_body"
+                            android:textAppearance="@style/TextAppearance.Cruise.Body"
+                            android:textColor="?attr/colorTextSecondary" />
+                    </LinearLayout>
+                </FrameLayout>
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <!-- Accès refusé (non-admin) : affiché brièvement avant le retour arrière. -->
+    <LinearLayout
+        android:id="@+id/adminBlocked"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_gutter"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="@dimen/space_32"
+            android:layout_height="@dimen/route_line_width"
+            android:background="?attr/colorPrimary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/admin_blocked_title"
+            android:textAppearance="@style/TextAppearance.Cruise.Headline"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:text="@string/admin_blocked_body"
+            android:textAppearance="@style/TextAppearance.Cruise.Body"
+            android:textColor="?attr/colorTextSecondary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/adminBlockedBack"
+            style="@style/Widget.Cruise.Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/admin_back" />
+    </LinearLayout>
+</FrameLayout>

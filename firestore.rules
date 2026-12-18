@@ -27,9 +27,11 @@ service cloud.firestore {
       return signedIn() && request.auth.token.email == 'admin@cruisetunisie.tn';
     }
 
+    // Phase 8: a banned demo account is read-only too (it can no longer seed demo_ documents).
     function isDemo() {
       return signedIn()
-        && request.auth.token.email in ['membre@cruisetunisie.tn', 'admin@cruisetunisie.tn'];
+        && request.auth.token.email in ['membre@cruisetunisie.tn', 'admin@cruisetunisie.tn']
+        && notBanned();
     }
 
     // A banned user is read-only.
@@ -98,6 +100,9 @@ service cloud.firestore {
       allow create: if signedIn() && (
         (u == uid()
           && incoming().get('banned', false) == false
+          // Phase 8: a new profile belongs to no group yet; otherwise a user could create it with
+          // groupIds of private groups and read their GROUPS events (canReadEvent trusts users.groupIds).
+          && incoming().get('groupIds', []).size() == 0
           && (incoming().get('role', 'MEMBER') == 'MEMBER'
               || (incoming().get('role', 'MEMBER') == 'ADMIN' && isAdmin())))
         || (isDemo() && isDemoId(u))
@@ -124,7 +129,9 @@ service cloud.firestore {
         incoming().uid == uid()
         || (isDemo() && incoming().uid.matches('demo_.*'))
       );
-      allow update: if false;
+      // Phase 8: rewriting my own reservation with the same uid is a no-op (AuthRepo's transaction always
+      // calls set(), which is an update when the document already exists for me).
+      allow update: if signedIn() && existing().uid == uid() && incoming().uid == uid();
       allow delete: if signedIn() && existing().uid == uid();
     }
 
@@ -155,7 +162,8 @@ service cloud.firestore {
         && incoming().status == 'ACCEPTED'
         && existing().requesterId != uid();
 
-      allow delete: if signedIn() && uid() in existing().users;
+      // Phase 8: notBanned() on the member deletes (a banned user is strictly read-only).
+      allow delete: if signedIn() && uid() in existing().users && notBanned();
     }
 
     // ------------------------------------------------------------------ groups
@@ -189,7 +197,7 @@ service cloud.firestore {
         || (isDemo() && isDemoId(g))
       );
 
-      allow delete: if signedIn() && (existing().ownerId == uid() || isAdmin());
+      allow delete: if signedIn() && ((existing().ownerId == uid() && notBanned()) || isAdmin());
 
       // ---------------------------------------------------------------- members
       match /members/{m} {
@@ -211,7 +219,7 @@ service cloud.firestore {
             || (isGroupManager(g) && existing().role != 'OWNER' && incoming().role != 'OWNER')
           );
 
-        allow delete: if signedIn() && (m == uid() || isGroupOwner(g) || isGroupManager(g));
+        allow delete: if signedIn() && notBanned() && (m == uid() || isGroupOwner(g) || isGroupManager(g));
       }
 
       // ---------------------------------------------------------------- chat messages
@@ -224,7 +232,7 @@ service cloud.firestore {
         );
 
         allow update: if false;
-        allow delete: if signedIn() && (existing().senderId == uid() || isAdmin());
+        allow delete: if signedIn() && ((existing().senderId == uid() && notBanned()) || isAdmin());
       }
     }
 
@@ -255,6 +263,8 @@ service cloud.firestore {
         let removed = existing().participantIds.toSet().difference(incoming().participantIds.toSet());
         return changedKeys().hasOnly(['participantIds', 'updatedAt'])
           && notBanned()
+          // Phase 8: I can only join an event I am allowed to see (no joining another group's sortie).
+          && canReadEvent()
           && (
             (added == [uid()].toSet() && removed.size() == 0
               && incoming().participantIds.size() <= existing().capacity)
@@ -280,7 +290,7 @@ service cloud.firestore {
         || (isDemo() && isDemoId(e))
       );
 
-      allow delete: if signedIn() && (existing().organizerId == uid() || isAdmin());
+      allow delete: if signedIn() && ((existing().organizerId == uid() && notBanned()) || isAdmin());
     }
 
     // ------------------------------------------------------------------ live locations
@@ -306,6 +316,7 @@ service cloud.firestore {
         || (isDemo() && isDemoId(u) && demoLocationUpdate())
       );
 
+      // Deleting my own position stays allowed even when banned: it only stops sharing (ghost mode, privacy).
       allow delete: if signedIn() && u == uid();
     }
 
@@ -347,7 +358,7 @@ service cloud.firestore {
           && counterStep())
       );
 
-      allow delete: if signedIn() && (existing().authorId == uid() || isAdmin());
+      allow delete: if signedIn() && ((existing().authorId == uid() && notBanned()) || isAdmin());
 
       match /comments/{c} {
         allow read: if signedIn();
@@ -356,7 +367,7 @@ service cloud.firestore {
           || (isDemo() && isDemoId(c))
         );
         allow update: if false;
-        allow delete: if signedIn() && (existing().authorId == uid() || isAdmin());
+        allow delete: if signedIn() && ((existing().authorId == uid() && notBanned()) || isAdmin());
       }
 
       match /likes/{l} {

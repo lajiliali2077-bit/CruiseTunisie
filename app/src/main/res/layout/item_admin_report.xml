@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne de la file des signalements : type, ancienneté, motif, auteur, puis trois actions. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/space_16">
+
+    <!-- Repère vertical : la file se lit comme une route, un signalement par étape. -->
+    <View
+        android:id="@+id/reportRail"
+        android:layout_width="@dimen/route_line_width"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/screen_gutter"
+        android:background="?attr/colorOutline"
+        app:layout_constraintBottom_toBottomOf="@id/reportReporter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/reportType" />
+
+    <TextView
+        android:id="@+id/reportType"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_12"
+        android:layout_marginEnd="@dimen/space_12"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Cruise.Subtitle"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintEnd_toStartOf="@id/reportAgo"
+        app:layout_constraintStart_toEndOf="@id/reportRail"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Publication signalée" />
+
+    <TextView
+        android:id="@+id/reportAgo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/screen_gutter"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        app:layout_constraintBaseline_toBaselineOf="@id/reportType"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="il y a 12 min" />
+
+    <TextView
+        android:id="@+id/reportReason"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:layout_marginEnd="@dimen/screen_gutter"
+        android:ellipsize="end"
+        android:maxLines="3"
+        android:textAppearance="@style/TextAppearance.Cruise.Body"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/reportType"
+        app:layout_constraintTop_toBottomOf="@id/reportType"
+        tools:text="Contenu inapproprié" />
+
+    <TextView
+        android:id="@+id/reportReporter"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        app:layout_constraintEnd_toEndOf="@id/reportReason"
+        app:layout_constraintStart_toStartOf="@id/reportType"
+        app:layout_constraintTop_toBottomOf="@id/reportReason"
+        tools:text="Signalé par Yassine Ben Salah" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/reportHide"
+        style="@style/Widget.Cruise.Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/admin_report_hide" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/reportOpen"
+        style="@style/Widget.Cruise.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/space_48"
+        android:text="@string/admin_report_open"
+        android:textColor="?attr/colorOnSurface" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/reportDismiss"
+        style="@style/Widget.Cruise.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/space_48"
+        android:text="@string/admin_report_dismiss"
+        android:textColor="?attr/colorTextSecondary" />
+
+    <!-- Les actions passent à la ligne sur les écrans étroits. -->
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/reportActions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:layout_marginEnd="@dimen/screen_gutter"
+        app:constraint_referenced_ids="reportHide,reportOpen,reportDismiss"
+        app:flow_horizontalBias="0"
+        app:flow_horizontalGap="@dimen/space_4"
+        app:flow_horizontalStyle="packed"
+        app:flow_verticalGap="@dimen/space_4"
+        app:flow_wrapMode="chain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/reportType"
+        app:layout_constraintTop_toBottomOf="@id/reportReporter" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="@dimen/stroke_hairline"
+        android:layout_marginTop="@dimen/space_12"
+        android:background="@drawable/bg_divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/reportType"
+        app:layout_constraintTop_toBottomOf="@id/reportActions" />
+</androidx.constraintlayout.widget.ConstraintLayout>

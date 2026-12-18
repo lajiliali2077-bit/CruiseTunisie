@@ -242,10 +242,20 @@
         android:name="tn.cruisetunisie.ui.settings.SettingsFragment"
         android:label="@string/profile_action_settings" />
 
-    <!-- Admin dashboard: placeholder until Phase 8 (SPEC §5.7). -->
+    <!-- Admin dashboard (SPEC §5.7): « Ouvrir » leads to the reported post, event or profile. -->
     <fragment
         android:id="@+id/adminFragment"
         android:name="tn.cruisetunisie.ui.admin.AdminFragment"
-        android:label="@string/profile_action_admin" />
+        android:label="@string/profile_action_admin">
+        <action
+            android:id="@+id/action_admin_to_postDetail"
+            app:destination="@id/postDetailFragment" />
+        <action
+            android:id="@+id/action_admin_to_eventDetail"
+            app:destination="@id/eventDetailFragment" />
+        <action
+            android:id="@+id/action_admin_to_userProfile"
+            app:destination="@id/userProfileFragment" />
+    </fragment>
 
 </navigation>

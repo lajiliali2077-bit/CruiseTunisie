@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une jauge du tableau de bord : repère en haut, valeur sur 3 chiffres (zéros fantômes), libellé. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:importantForAccessibility="noHideDescendants"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/space_12"
+    android:paddingTop="@dimen/space_12"
+    android:paddingBottom="@dimen/space_16">
+
+    <View
+        android:id="@+id/counterTick"
+        android:layout_width="@dimen/space_16"
+        android:layout_height="@dimen/route_line_width"
+        android:background="?attr/colorOutline" />
+
+    <TextView
+        android:id="@+id/counterValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Cruise.Number"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="012" />
+
+    <TextView
+        android:id="@+id/counterLabel"
+        android:hyphenationFrequency="none"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.Cruise.Caption"
+        android:textColor="?attr/colorTextSecondary"
+        tools:text="Événements à venir" />
+</LinearLayout>
