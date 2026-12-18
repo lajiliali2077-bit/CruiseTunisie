@@ -95,4 +95,8 @@ docs/                                              SPEC, avancement, notes d'ét
 - Le salon vocal et la musique synchronisée (SPEC §7) ne sont pas réalisés : l'écran affiche « Bientôt disponible ».
 - Pendant une sortie publique, la carte en direct ne montre que les participants amis ou membres d'un de tes groupes.
 - Pas de notifications envoyées par un serveur (FCM) : les notifications de messages arrivent tant que l'application tourne.
-- Le détail complet est dans `docs/student_notes.md`, section 9.
+- Le code d'invitation d'un groupe privé est vérifié dans l'application, pas par les règles Firestore.
+- Les compteurs (likes, commentaires, membres) sont mis à jour par l'application ; les règles limitent seulement l'écart à 1.
+- Les événements terminés ne sont pas synchronisés sur un nouveau téléphone.
+- Une écriture hors ligne qui échoue 5 fois est abandonnée.
+- Sans clés Cloudinary, les photos et vidéos restent sur le téléphone qui les a créées.

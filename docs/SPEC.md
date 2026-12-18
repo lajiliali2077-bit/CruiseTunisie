@@ -142,8 +142,6 @@ events (Sidi Bou Saïd, Hammamet, Tabarka–Aïn Draham, Bizerte, Kélibia, Zagh
 positions of fictional friends around Tunis. Idempotent (no duplicates).
 
 ## 6. Grading rubric → implementation
-The matching files and screens are listed in `docs/student_notes.md`, section 4.
-
 | Criterion (points) | Implementation |
 |---|---|
 | Environment installed (2) | Working Android Studio project, instructions in `README.md` |

@@ -14,4 +14,4 @@ l'instant « Bientôt disponible ».
 - [ ] Choisir une option
 - [ ] La réaliser, si A ou B
 
-Les autres améliorations possibles sont dans `docs/student_notes.md`, section 9.
+Les autres limites connues sont dans le `README.md`.

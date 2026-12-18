@@ -56,7 +56,7 @@ Phases 0 to 10 are complete. One feature remains open: the voice room and synchr
 - The length of a voice message is not stored; the player reads it from the file.
 - Deleting a post leaves other users' comments in Firestore, where an administrator can remove them.
 
-Known limitations are listed in `docs/student_notes.md`, section 9.
+Known limitations are listed in `README.md`.
 
 ## Completed tasks
 
@@ -144,6 +144,6 @@ Known limitations are listed in `docs/student_notes.md`, section 9.
 ### Phase 10 — Finishing
 - [x] Foreground service checked on the emulator: tracking, notification, stop reached
 - [x] Empty/error/loading states, contentDescriptions, app icon
-- [x] README + complete student_notes
+- [x] README
 - [x] Final review against the rubric, and fixes
 - [x] Final build, tests and lint, debug APK
