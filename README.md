@@ -417,7 +417,8 @@ Il y a deux façons d'essayer l'application : installer l'APK déjà prêt, ou c
 
 **Sur un émulateur**
 
-Démarrer un émulateur depuis le *Device Manager* d'Android Studio, puis faire glisser le fichier APK sur sa fenêtre.
+Dans Android Studio, ouvrir le *Device Manager*. Si la liste est vide, créer un appareil virtuel avec une image système
+« Google Play » ou « Google APIs ». Le démarrer, puis faire glisser le fichier APK sur sa fenêtre.
 
 Une connexion Internet est nécessaire pour la première connexion et pour la carte.
 
@@ -425,10 +426,12 @@ Une connexion Internet est nécessaire pour la première connexion et pour la ca
 
 **Prérequis**
 
-- Android Studio. Le projet a été réalisé avec la version 2026.2.3 ; une version plus ancienne peut refuser le plugin
-  Android 9.5.
-- Une connexion Internet et quelques gigaoctets libres : Gradle et les bibliothèques sont téléchargés au premier lancement.
-- Un émulateur, ou un téléphone avec le débogage USB activé, sous Android 8.0 ou plus.
+- [Android Studio](https://developer.android.com/studio) 2026.2.2 ou plus récent (le projet a été réalisé avec la 2026.2.3).
+- [Git](https://git-scm.com/downloads). Sans Git, choisir **Code > Download ZIP** sur GitHub et extraire l'archive.
+- Une connexion Internet et quelques gigaoctets libres : Gradle et les bibliothèques sont téléchargés au premier lancement,
+  ce qui prend une dizaine de minutes.
+- Un émulateur ou un téléphone avec le débogage USB activé, sous Android 8.0 ou plus. Les services Google Play sont
+  nécessaires pour la localisation.
 
 **Avec Android Studio**
 
@@ -442,13 +445,22 @@ Une connexion Internet est nécessaire pour la première connexion et pour la ca
 3. Attendre la fin de la synchronisation Gradle. Si Android Studio propose d'installer le SDK 37, accepter.
 4. Choisir l'appareil dans la barre d'outils et cliquer sur **Run**.
 
-Le projet se compile sans aucune configuration. Il démarre alors en **mode local** : les comptes et les données restent sur
-l'appareil.
+Le projet se compile sans aucune configuration. Il démarre alors en **mode local** : les données restent sur l'appareil et
+sont effacées à la déconnexion, y compris un compte créé avec **Créer un compte**. Pour essayer ce mode, utiliser les comptes
+de démonstration, qui reçoivent des données d'exemple.
 
 **En ligne de commande**
 
-Il faut un JDK 17 ou plus récent, et la variable `ANDROID_HOME` qui indique le dossier du SDK Android. Le terminal
-d'Android Studio convient aussi, une fois le projet ouvert.
+Ouvrir d'abord le projet une fois dans Android Studio, qui configure le SDK. Il faut aussi un JDK 17 ou plus récent. Celui
+d'Android Studio convient ; l'indiquer dans le terminal :
+
+| Système | Commande |
+|---|---|
+| Windows (PowerShell) | `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"` |
+| macOS | `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"` |
+| Linux | `export JAVA_HOME=/dossier/android-studio/jbr` |
+
+Puis, depuis la racine du dépôt :
 
 | Système | Installer sur l'appareil connecté |
 |---|---|
@@ -467,14 +479,18 @@ pas versionné ; chacun peut créer le sien gratuitement :
    placer dans le dossier `app/`.
 3. Dans **Authentication**, activer la méthode **Adresse e-mail/Mot de passe**.
 4. Dans **Firestore Database**, créer la base de données `(default)`.
-5. Envoyer les règles et les index du dépôt, avec l'outil [Firebase CLI](https://firebase.google.com/docs/cli) :
+5. Depuis la racine du dépôt, envoyer les règles et les index avec l'outil
+   [Firebase CLI](https://firebase.google.com/docs/cli) :
 
    ```
    firebase login
    firebase deploy --only firestore --project IDENTIFIANT_DU_PROJET
    ```
 
-6. Relancer l'application.
+   Attendre ensuite que les index soient activés dans **Firestore Database > Index** (quelques minutes).
+
+6. Si l'application a déjà servi en mode local, la désinstaller. Recompiler avec **Run**, puis se connecter avec un compte de
+   démonstration : les données d'exemple sont créées à la première connexion.
 
 Pour que les photos, vidéos et messages vocaux soient visibles sur les autres appareils, ajouter aussi un compte
 [Cloudinary](https://cloudinary.com/) dans `local.properties`, avec un *upload preset* de type *unsigned* :
@@ -494,6 +510,10 @@ L'écran de connexion propose deux comptes de démonstration, sans mot de passe 
 Il est aussi possible de créer son propre compte avec **Créer un compte**. Avec l'APK, les comptes de démonstration et leurs
 données sont communs à tous : les modifications sont visibles par les autres.
 
+> **Position :** avec l'APK, si la localisation est acceptée, la position réelle est partagée avec les amis et les membres des
+> mêmes groupes, et la dernière reste enregistrée après la déconnexion. Pour l'effacer, activer le **mode fantôme** depuis
+> l'onglet **Carte** avant de se déconnecter, ou refuser la localisation.
+
 Un parcours d'essai :
 
 1. **Accueil** : accepter la localisation pour voir les distances, changer le tri, ouvrir **Filtres**.
@@ -504,16 +524,18 @@ Un parcours d'essai :
 5. **Groupes** : ouvrir un groupe et envoyer un message, une photo ou un vocal.
 6. **Forum** : publier, aimer et commenter.
 7. **Profil > Paramètres** : changer le thème. Couper ensuite le réseau pour vérifier que les données restent consultables.
-8. Se déconnecter, revenir en **admin** et ouvrir **Profil > Administration**.
+8. Rétablir le réseau, se déconnecter, revenir en **admin** et ouvrir **Profil > Administration**.
 
 ### 6.5 En cas de problème
 
 | Problème | Solution |
 |---|---|
 | « Application non installée » ou `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Une autre version est déjà installée (l'APK et un projet compilé n'ont pas la même signature). La désinstaller, puis recommencer. |
+| « JAVA_HOME is not set » | Définir `JAVA_HOME` comme indiqué en [6.2](#62-compiler-le-projet). |
+| PowerShell refuse d'exécuter `firebase` ou `npm` | Utiliser l'Invite de commandes (cmd), ou écrire `firebase.cmd` et `npm.cmd`. |
 | « SDK location not found » | Ouvrir le projet une fois dans Android Studio, ou définir `ANDROID_HOME`. |
 | Le plugin Android demande une version plus récente d'Android Studio | Mettre à jour Android Studio. |
-| « Distance inconnue » sur l'accueil | Autoriser la localisation dans les paramètres Android de l'application. |
+| « Distance inconnue » sur l'accueil | Autoriser la localisation, ouvrir l'onglet **Carte** quelques secondes, puis revenir sur **Accueil**. Sur un émulateur, définir d'abord une position en Tunisie dans *Extended controls > Location*. |
 
 ## 7. Tests
 
@@ -523,7 +545,12 @@ Un parcours d'essai :
 | Règles Firestore | 149 tests par rôle et par collection | voir ci-dessous |
 | Analyse statique | Lint ; un texte écrit en dur dans un layout est une erreur | `./gradlew lintDebug` |
 
-Les règles se testent sur l'émulateur Firestore, avec Node.js, `firebase-tools` et Java 25 (celui d'Android Studio convient) :
+Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`. Les prérequis sont ceux de la
+[compilation en ligne de commande](#62-compiler-le-projet).
+
+Les règles se testent sur l'émulateur Firestore. Il faut Node.js 22 ou plus récent, `firebase-tools`
+(`npm install -g firebase-tools`) et Java 25 : celui d'Android Studio convient, avec `JAVA_HOME` défini comme en 6.2 et, sous
+macOS ou Linux, `$JAVA_HOME/bin` ajouté au `PATH`. Depuis la racine du dépôt :
 
 ```
 npm --prefix firestore-tests install
