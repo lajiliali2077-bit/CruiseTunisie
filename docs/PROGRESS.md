@@ -1,9 +1,10 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 10.3 IN PROGRESS (final review)
-- Last done: 10.1 states/a11y/icon and 10.2 README + student_notes done, gate green
-- Next: continue with the first open task below
+- PROJECT COMPLETE
+- Phase/task: all phases done (11.2 waits for the owner, referenced in OWNER_TODO)
+- Last done: final review fixes pushed, rules redeployed, APK in release/CruiseTunisie-debug.apk, final gate assembleDebug testDebugUnitTest lintDebug BUILD SUCCESSFUL
+- Next: only if the owner ticks an option in OWNER_TODO (SPEC §7) -> Phase 11.2
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
@@ -138,8 +139,8 @@
 - [x] 10.2 README + complete student_notes (§9)
 - [x] 10.3 Final review (rubric §6, required tests, no English UI) → fixes
 - [x] 10.4 Final assembleDebug testDebugUnitTest lintDebug + APK to release/
-- [ ] 10.5 Push
+- [x] 10.5 Push
 
 ## Phase 11 — §7 voice room / music
 - [x] 11.1 OWNER_TODO item with options A/B/C (created in Phase 0)
-- [ ] 11.2 Implement the ticked option (only once the owner ticks it; else referenced in OWNER_TODO)
+- [ ] 11.2 Implement the ticked option (only once the owner ticks it; else referenced in OWNER_TODO) → referenced in docs/OWNER_TODO.md (item 2026-12-17 « Choix : salon vocal + musique synchronisée (SPEC §7) »), not ticked by the owner
