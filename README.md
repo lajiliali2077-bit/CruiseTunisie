@@ -14,6 +14,9 @@ avec Firebase.
   <img src="docs/screenshots/chat-groupe.jpg" alt="Chat de groupe" width="200">
 </p>
 
+**[Télécharger l'application (APK)](https://github.com/lajiliali2077-bit/CruiseTunisie/releases/latest/download/CruiseTunisie.apk)**,
+puis suivre la [section 6](#6-installation-et-lancement).
+
 ## Sommaire
 
 1. [Contexte et objectifs](#1-contexte-et-objectifs)
@@ -390,18 +393,127 @@ Autres documents : [spécification](docs/SPEC.md), [journal de développement](d
 
 ## 6. Installation et lancement
 
-**Prérequis :** Android Studio récent (compatible avec le plugin Android 9.5) et un émulateur ou un téléphone sous
-Android 8.0 ou plus, avec les services Google Play.
+Il y a deux façons d'essayer l'application : installer l'APK déjà prêt, ou compiler le projet.
 
-1. Cloner le dépôt et l'ouvrir dans Android Studio, puis attendre la synchronisation Gradle.
-2. Placer le fichier `google-services.json` du projet Firebase dans `app/`. Il n'est pas versionné ; sans lui,
-   l'application démarre en mode local.
-3. Facultatif : ajouter `CLOUDINARY_CLOUD_NAME` et `CLOUDINARY_UPLOAD_PRESET` dans `local.properties` pour que les médias
-   soient visibles sur les autres téléphones.
-4. Lancer la configuration `app`, ou `./gradlew installDebug` (sous macOS ou Linux, exécuter d'abord `chmod +x gradlew`).
+| | [Installer l'APK](#61-installer-lapk) | [Compiler le projet](#62-compiler-le-projet) |
+|---|---|---|
+| Pour | Tester l'application rapidement | Lire, modifier et lancer le code |
+| Matériel | Téléphone ou émulateur sous Android 8.0 ou plus | Ordinateur avec Android Studio |
+| Données | Base Firebase du projet, partagée entre les utilisateurs | Mode local par défaut, Firebase en option |
 
-**Comptes de démonstration :** les boutons « Se connecter en tant que membre » et « Se connecter en tant qu'admin » de
-l'écran de connexion créent le compte et les données de démonstration au premier usage.
+### 6.1 Installer l'APK
+
+**[Télécharger CruiseTunisie.apk](https://github.com/lajiliali2077-bit/CruiseTunisie/releases/latest/download/CruiseTunisie.apk)**
+(environ 20 Mo), ou passer par la page
+[Releases](https://github.com/lajiliali2077-bit/CruiseTunisie/releases/latest).
+
+**Sur un téléphone**
+
+1. Ouvrir le lien depuis le téléphone, puis le fichier téléchargé.
+2. Android demande d'autoriser l'installation depuis cette source (navigateur ou gestionnaire de fichiers) : accepter,
+   puis revenir en arrière et appuyer sur **Installer**.
+3. Si Google Play Protect affiche un avertissement, c'est parce que l'application ne vient pas du Play Store. Choisir
+   d'installer quand même.
+
+**Sur un émulateur**
+
+Démarrer un émulateur depuis le *Device Manager* d'Android Studio, puis faire glisser le fichier APK sur sa fenêtre.
+
+Une connexion Internet est nécessaire pour la première connexion et pour la carte.
+
+### 6.2 Compiler le projet
+
+**Prérequis**
+
+- Android Studio. Le projet a été réalisé avec la version 2026.2.3 ; une version plus ancienne peut refuser le plugin
+  Android 9.5.
+- Une connexion Internet et quelques gigaoctets libres : Gradle et les bibliothèques sont téléchargés au premier lancement.
+- Un émulateur, ou un téléphone avec le débogage USB activé, sous Android 8.0 ou plus.
+
+**Avec Android Studio**
+
+1. Cloner le dépôt :
+
+   ```
+   git clone https://github.com/lajiliali2077-bit/CruiseTunisie.git
+   ```
+
+2. Dans Android Studio, choisir **File > Open** et sélectionner le dossier `CruiseTunisie`.
+3. Attendre la fin de la synchronisation Gradle. Si Android Studio propose d'installer le SDK 37, accepter.
+4. Choisir l'appareil dans la barre d'outils et cliquer sur **Run**.
+
+Le projet se compile sans aucune configuration. Il démarre alors en **mode local** : les comptes et les données restent sur
+l'appareil.
+
+**En ligne de commande**
+
+Il faut un JDK 17 ou plus récent, et la variable `ANDROID_HOME` qui indique le dossier du SDK Android. Le terminal
+d'Android Studio convient aussi, une fois le projet ouvert.
+
+| Système | Installer sur l'appareil connecté |
+|---|---|
+| Windows | `.\gradlew.bat installDebug` |
+| macOS, Linux | `./gradlew installDebug` |
+
+L'APK compilé se trouve dans `app/build/outputs/apk/debug/app-debug.apk`.
+
+### 6.3 Activer Firebase (facultatif)
+
+Pour synchroniser un projet compilé entre plusieurs appareils, il faut un projet Firebase. Le fichier de configuration n'est
+pas versionné ; chacun peut créer le sien gratuitement :
+
+1. Créer un projet dans la [console Firebase](https://console.firebase.google.com/).
+2. Y ajouter une application Android avec le nom de package `tn.cruisetunisie`, télécharger `google-services.json` et le
+   placer dans le dossier `app/`.
+3. Dans **Authentication**, activer la méthode **Adresse e-mail/Mot de passe**.
+4. Dans **Firestore Database**, créer la base de données `(default)`.
+5. Envoyer les règles et les index du dépôt, avec l'outil [Firebase CLI](https://firebase.google.com/docs/cli) :
+
+   ```
+   firebase login
+   firebase deploy --only firestore --project IDENTIFIANT_DU_PROJET
+   ```
+
+6. Relancer l'application.
+
+Pour que les photos, vidéos et messages vocaux soient visibles sur les autres appareils, ajouter aussi un compte
+[Cloudinary](https://cloudinary.com/) dans `local.properties`, avec un *upload preset* de type *unsigned* :
+
+```
+CLOUDINARY_CLOUD_NAME=nom_du_cloud
+CLOUDINARY_UPLOAD_PRESET=nom_du_preset
+```
+
+### 6.4 Tester l'application
+
+L'écran de connexion propose deux comptes de démonstration, sans mot de passe à saisir :
+
+- **Se connecter en tant que membre** pour l'usage normal ;
+- **Se connecter en tant qu'admin** pour l'espace d'administration.
+
+Il est aussi possible de créer son propre compte avec **Créer un compte**. Avec l'APK, les comptes de démonstration et leurs
+données sont communs à tous : les modifications sont visibles par les autres.
+
+Un parcours d'essai :
+
+1. **Accueil** : accepter la localisation pour voir les distances, changer le tri, ouvrir **Filtres**.
+2. Ouvrir un événement : compte à rebours, parcours, participants, inscription.
+3. **Créer une sortie** : placer le départ et l'arrivée par un appui long sur la carte, puis publier.
+4. **Carte** : voir les amis et les événements proches. Sur un émulateur, la position se règle dans
+   *Extended controls > Location*.
+5. **Groupes** : ouvrir un groupe et envoyer un message, une photo ou un vocal.
+6. **Forum** : publier, aimer et commenter.
+7. **Profil > Paramètres** : changer le thème. Couper ensuite le réseau pour vérifier que les données restent consultables.
+8. Se déconnecter, revenir en **admin** et ouvrir **Profil > Administration**.
+
+### 6.5 En cas de problème
+
+| Problème | Solution |
+|---|---|
+| « Application non installée » ou `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Une autre version est déjà installée (l'APK et un projet compilé n'ont pas la même signature). La désinstaller, puis recommencer. |
+| « SDK location not found » | Ouvrir le projet une fois dans Android Studio, ou définir `ANDROID_HOME`. |
+| Le plugin Android demande une version plus récente d'Android Studio | Mettre à jour Android Studio. |
+| « Distance inconnue » sur l'accueil | Autoriser la localisation dans les paramètres Android de l'application. |
 
 ## 7. Tests
 
