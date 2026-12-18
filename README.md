@@ -92,7 +92,7 @@ docs/                                              SPEC, avancement, notes d'ét
 
 ## Limites connues
 
-- Le salon vocal et la musique synchronisée (SPEC §7) attendent le choix du propriétaire : l'écran affiche « Bientôt disponible ».
+- Le salon vocal et la musique synchronisée (SPEC §7) ne sont pas réalisés : l'écran affiche « Bientôt disponible ».
 - Pendant une sortie publique, la carte en direct ne montre que les participants amis ou membres d'un de tes groupes.
 - Pas de notifications envoyées par un serveur (FCM) : les notifications de messages arrivent tant que l'application tourne.
 - Le détail complet est dans `docs/student_notes.md`, section 9.

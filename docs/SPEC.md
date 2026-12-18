@@ -1,4 +1,7 @@
-# SPEC — Cruise Tunisie
+# Cruise Tunisie: project specification
+
+What the application does and how it is built. The section numbers are referenced in code comments (`SPEC §x`).
+The visual identity is described in `docs/DESIGN.md`, and the remaining work in `docs/TODO.md`.
 
 ## 1. Product
 A community Android app for car enthusiasts in Tunisia:
@@ -9,10 +12,10 @@ Cruise groups (like Discord/Messenger groups), live location of friends and grou
 community forum.
 UI language: strictly French, everywhere the user can see or hear text. Code and identifiers: English.
 
-## 2. Technical choices (decided; don't re-evaluate; only the owner may change them)
+## 2. Technical choices
 | Topic | Choice |
 |---|---|
-| IDE / build | Android Studio, Gradle Kotlin DSL, version catalog `gradle/libs.versions.toml` (template versions; add libraries at their newest mature, stable, compatible version) |
+| IDE / build | Android Studio, Gradle Kotlin DSL, version catalog `gradle/libs.versions.toml`, with mature and stable library versions |
 | Language / UI | Kotlin, **XML Views** (ConstraintLayout, RecyclerView, Material 3 Components), ViewBinding |
 | Navigation | 1 Activity + Fragments, Navigation Component + Safe Args, BottomNavigationView |
 | Architecture | MVVM: Fragment → ViewModel (StateFlow `UiState`) → Repository → (Room DAO + Firebase data source). Manual DI through `AppContainer` (no Hilt) |
@@ -25,28 +28,33 @@ UI language: strictly French, everywhere the user can see or hear text. Code and
 | Location | Play Services FusedLocationProviderClient; Foreground Service during an ongoing sortie |
 | Images / video | Coil; Media3 ExoPlayer; camera through `ActivityResultContracts.TakePicture` / `CaptureVideo`; audio through `MediaRecorder` |
 | Background work | WorkManager (sync, reminders) |
-| Tests | JUnit4 + kotlinx-coroutines-test + fakes (no Mockito unless needed) |
-| SDK | minSdk 26, target/compile = the template's |
+| Tests | JUnit4 + kotlinx-coroutines-test + fakes (no mocking library) |
+| SDK | minSdk 26, targetSdk 37 |
 | Package | `tn.cruisetunisie` |
-| Firebase missing | If `app/google-services.json` is missing: apply the google-services plugin conditionally, `FirebaseAvailability.isConfigured = false`, the app runs in local mode (Room only) + OWNER_TODO item. The build must NEVER break because of it |
+| Firebase missing | Without `app/google-services.json`, the google-services plugin is not applied, `FirebaseAvailability.isConfigured` is false and the app runs in local mode (Room only). The build still succeeds |
 | google-services.json | Ignored by git |
-| Recent-Android rules | The template targets a very recent API: handle edge-to-edge (apply `WindowInsets` padding to every screen's root and to the bottom nav), declare `foregroundServiceType="location"` with `FOREGROUND_SERVICE_LOCATION`, request `POST_NOTIFICATIONS` at runtime |
-| Theme | Dark by default, night-drive automotive mood: black/charcoal, red accent (#E10600), light text; light mode available in preferences |
+| Recent-Android rules | Edge-to-edge display (`WindowInsets` padding on every screen and on the bottom nav), `foregroundServiceType="location"` with `FOREGROUND_SERVICE_LOCATION`, `POST_NOTIFICATIONS` requested at runtime |
+| Theme | Dark by default, night-drive automotive mood: navy background (#0A1428), red accent (#E10600), light text; light mode available in preferences |
 
-## 3. Target structure (`app/src/main/java/tn/cruisetunisie/`)
+## 3. Code structure (`app/src/main/java/tn/cruisetunisie/`)
 ```
 CruiseApp.kt            AppContainer.kt        MainActivity.kt
-core/      UiState, Result, extensions, BaseFragment, GenericListAdapter, DateFormats, Validators, PolylineCodec, GeoUtils
-data/local/   AppDatabase, entities/, dao/, PendingOpEntity, Converters
-data/remote/  FirebaseAvailability, FirestoreDataSource, AuthDataSource, OsrmApi (HttpURLConnection, no Retrofit), media/
-data/repo/    AuthRepo, UserRepo, FriendRepo, GroupRepo, ChatRepo, EventRepo, LocationRepo, ForumRepo, AdminRepo
-sync/      SyncManager, SyncWorker, RemoteListeners
-location/  LocationTracker, CruiseForegroundService
-notif/     NotificationHelper (channels), ReminderWorker
-ui/        auth/ home/ events/ eventdetail/ eventcreate/ cruise/(ongoing sortie) map/ groups/ chat/ forum/ post/ profile/ friends/ settings/ admin/
+core/            Pure logic and shared classes: UiState, Result, BaseFragment, GenericListAdapter, validators,
+                 filters and sorting, RolePolicy, GeoUtils, PolylineCodec, SyncEngine, SyncLogic
+data/local/      AppDatabase, AppPreferences (DataStore), Converters, entities/, dao/
+data/remote/     AuthDataSource, FirestoreDataSource, FirebaseAvailability, OsrmApi (HttpURLConnection), mappers/, media/
+data/repo/       AuthRepo, UserRepo, FriendRepo, GroupRepo, ChatRepo, EventRepo, LocationRepo, ForumRepo, AdminRepo
+data/location/   LocationTracker, ForegroundLocationPublisher, LocationPublishPolicy
+data/seed/       DemoData, DemoSeeder
+data/sync/       SyncStatus
+sync/            SyncManager, SyncWorker, RemoteListeners
+service/         CruiseForegroundService
+notif/           NotificationHelper (channels), NotificationRouter, ReminderScheduler, ReminderWorker
+ui/              auth/ home/ events/create/ events/detail/ sortie/ map/ groups/ chat/ forum/ friends/ profile/
+                 settings/ admin/ common/
 ```
-`docs/`: SPEC.md, PROGRESS.md, student_notes.md, OWNER_TODO.md. Root: `firestore.rules`, `firestore.indexes.json`,
-`firebase.json`, `.firebaserc`, `README.md`.
+Firestore configuration is at the root (`firestore.rules`, `firestore.indexes.json`, `firebase.json`, `.firebaserc`),
+and the security rules tests are in `firestore-tests/`.
 
 ## 4. Data model
 ### Firestore
@@ -60,16 +68,14 @@ ui/        auth/ home/ events/ eventdetail/ eventcreate/ cruise/(ongoing sortie)
 - `locations/{uid}`: lat, lng, speedKmh?, updatedAt, audience[] (uids of friends ∪ members of my groups, recomputed on every change)
 - `posts/{pid}`: authorId, authorName, text, mediaUrl?, mediaType (`IMAGE`|`VIDEO`|null), tags[], likeCount, commentCount, pinned, hidden, createdAt, updatedAt; subcollections `comments/{cid}`, `likes/{uid}`
 - `reports/{rid}`: targetType, targetId, reporterId, reason, status, createdAt
-### Security rules (`firestore.rules`) — write them carefully
+### Security rules (`firestore.rules`)
 Authenticated read/write only; a user writes only their own profile and can NOT give themselves `role: ADMIN` (only the
 demo admin account, matched by email, is admin); `locations` readable if `request.auth.uid in resource.data.audience`;
 messages readable and writable by group members; `GROUPS` events readable by members of one of the groups; admin can
 hide/delete posts and events and ban users. Rules are not filters: every query must be constrained exactly as the rules require, or Firestore rejects the whole
 query (e.g. `locations` with `audience array-contains myUid`; `GROUPS` events with `groupIds array-contains-any` my
-group ids, at most 30 values, plus a separate `visibility == PUBLIC` query). Prefer queries that need NO composite index
-(filter/sort client-side);
-otherwise declare it in `firestore.indexes.json`. Deploy with `firebase deploy --only firestore`; if that
-fails, OWNER_TODO item "paste firestore.rules in the console".
+group ids, at most 30 values, plus a separate `visibility == PUBLIC` query). Composite indexes
+are declared in `firestore.indexes.json`. Rules and indexes are deployed with `firebase deploy --only firestore`.
 ### Room
 Mirror entities (User, Friendship, Group, GroupMember, Message, Event, Post, Comment, FriendLocation) with `updatedAt`,
 + `PendingOpEntity`(id, op `CREATE|UPDATE|DELETE`, collection, docId, payloadJson, createdAt, attempts).
@@ -79,8 +85,9 @@ Mirror entities (User, Friendship, Group, GroupMember, Message, Event, Post, Com
 - Splash (logo + indeterminate ProgressBar) → existing session? Home : Login.
 - Login (email, password, validation, readable errors), Sign-up (unique username, displayName, email, password ×2, optional car).
 - Buttons **« Se connecter en tant que membre »** and **« Se connecter en tant qu'admin »**: demo accounts
-  `membre@cruisetunisie.tn` / `admin@cruisetunisie.tn`, demo password `CruiseDemo2026!` (BuildConfig, a test value).
-  If they don't exist: create them automatically + profile + demo data.
+  `membre@cruisetunisie.tn` / `admin@cruisetunisie.tn`, test password in the BuildConfig field
+  `DEMO_PASSWORD` (`app/build.gradle.kts`). On first use, the accounts, their profiles and the demo data are created
+  automatically.
 - Global roles `MEMBER`/`ADMIN` (Admin menu visible to ADMIN only); group roles `OWNER`/`MODERATOR`/`MEMBER`; `banned` user = read-only.
 - Offline mode: last session kept (DataStore), Room data shown.
 ### 5.2 Cruise groups
@@ -134,10 +141,12 @@ On the first demo login: 3 groups (e.g. « Night Cruisers Tunis », « Sahel Dri
 events (Sidi Bou Saïd, Hammamet, Tabarka–Aïn Draham, Bizerte, Kélibia, Zaghouan; real coordinates), 8 posts, a few
 positions of fictional friends around Tunis. Idempotent (no duplicates).
 
-## 6. Rubric → implementation (checklist to tick in student_notes §4)
-| Criterion (points) | Evidence to deliver |
+## 6. Grading rubric → implementation
+The matching files and screens are listed in `docs/student_notes.md`, section 4.
+
+| Criterion (points) | Implementation |
 |---|---|
-| Environment installed (2) | Working Android Studio project, README "how to run" |
+| Environment installed (2) | Working Android Studio project, instructions in `README.md` |
 | Project structure and navigation (3) | Packages §3, readable nav_graph.xml |
 | Interfaces, layouts, widgets (10) | §5 screens in Material XML, ConstraintLayout, RecyclerView, empty/error/loading states |
 | Smooth navigation (5) | Bottom nav (Accueil, Carte, Groupes, Forum, Profil), Safe Args, correct back stack, notification deep links |
@@ -156,49 +165,33 @@ positions of fictional friends around Tunis. Idempotent (no duplicates).
 | Bonus multimedia (5) | Photo/video camera, voice audio, video playback |
 | Bonus notifications (5) | §5.9 |
 
-## 7. Voice room + synchronized music (DO NOT implement without the owner's approval)
-Create an OWNER_TODO item (medium priority) with this choice for the owner:
-A) Voice room (Agora or LiveKit SDK, account + App ID required) + synchronized music;
-B) Synchronized music only, free: the host picks a track (audio URL), Firestore stores
-`{trackUrl, startedAtServerTime, paused, positionMs}`, each client computes the position and calls `seekTo` with
-ExoPlayer, resync every 10 s;
-C) Nothing (placeholder kept).
-Include a complexity estimate for each option. Implement only the option the owner ticks, after everything else.
+## 7. Voice room and synchronized music (not implemented)
+The group screen « Salon vocal & musique » shows « Bientôt disponible ». Two designs are possible:
+- **Voice room + synchronized music**: Agora or LiveKit SDK, with an account and an App ID.
+- **Synchronized music only**, at no cost: the host picks a track (audio URL), Firestore stores
+  `{trackUrl, startedAtServerTime, paused, positionMs}`, and each phone computes the position and calls `seekTo` with
+  ExoPlayer, with a resync every 10 s.
 
-## 8. Phases (Phase 0 generates `docs/PROGRESS.md`: one checkbox per task, numbered N.x)
-`docs/PROGRESS.md` layout: a "Resume" block (≤ 10 lines) at the top, then "Decisions to review"
-(one line each: date | decision | reason), then the phases with their tasks.
-0. **Bootstrap**: check the shell, `JAVA_HOME`/gradlew, the template structure, `.gitignore`, the version catalog +
-   §2 dependencies; create the docs (PROGRESS, student_notes skeleton §9, OWNER_TODO); check
-   `app/google-services.json`, the Cloudinary keys in `local.properties`, `firebase projects:list`, `adb devices`;
-   record the results in the Resume block. First green build. Commit.
-1. **Foundations**: theme, MainActivity + nav_graph + bottom nav, AppContainer, Room (all entities + PendingOp),
-   DataStore, core/, FirebaseAvailability, SyncManager/SyncWorker skeleton, NotificationHelper (channels), lint
-   `HardcodedText` as an error, tests for Validators/PolylineCodec/GeoUtils.
-2. **Auth and roles** §5.1 + seed §5.10 + `firestore.rules` v1 (deployed).
-3. **Profile, friends, preferences** §5.5.
-4. **Groups and chat** §5.2.
-5. **Events**: list/sort/filters, creation (OSRM), detail (CountDownTimer, intents) §5.3.
-6. **Map and location** §5.4 + **ongoing sortie** (service, stopwatch, progress).
-7. **Forum** §5.6 + media.
-8. **Admin** §5.7 + final `firestore.rules` and indexes, tested with the Firestore emulator (a small Node project in
-   `firestore-tests/` using `@firebase/rules-unit-testing`, run with `firebase emulators:exec --only firestore "npm test"`;
-   cover each role and each collection), then deployed.
-9. **Sync and notifications**: hardening §5.8, reminders/notifications §5.9, sync tests (fakes).
-10. **Finishing**: empty/error states, accessibility (contentDescription), app icon, clean lint, README, complete
-    student_notes, final review (rubric §6 vs the code, required tests, no English text anywhere in the UI) → fix, final `assembleDebug`,
-    copy the APK to `release/CruiseTunisie-debug.apk` (ignored by git).
-11. **§7**: OWNER_TODO item; implement the option only once ticked.
+## 8. Development phases
+Details and decisions are in `docs/PROGRESS.md`.
 
-## 9. Required content of `docs/student_notes.md` (in French, for a student; clear, concrete, no needless jargon)
-1. Overview and how to run (prerequisites, open in Android Studio, run on the emulator, demo accounts)
-2. Project structure explained (role of each package and key file)
-3. Architecture (ASCII diagram of MVVM + sync), the path of a piece of data from the screen to Firestore and back
-4. Rubric → where it is in the code (file, screen, how to demonstrate it): ticked checklist
-5. Decision entries, with: concept, reason, trade-off, jury question
-6. Android concepts explained simply (Activity/Fragment, lifecycle, Navigation, RecyclerView, ViewModel/StateFlow,
-   coroutines, Room/SQLite, Firestore/listeners, security rules, runtime permissions, implicit intents, Foreground
-   Service, WorkManager, notifications, Timer/CountDownTimer, ProgressBar)
-7. A 5-minute demo script for the defense (step by step)
-8. Likely jury questions + answers
-9. Known limitations and ideas for improvement
+| Phase | Content |
+|---|---|
+| 0 | Project setup: version catalog, dependencies, Firebase and Cloudinary configuration |
+| 1 | Foundations: theme, navigation, Room, DataStore, shared classes, sync and notification skeletons |
+| 2 | Authentication and roles (§5.1), demo data (§5.10), first security rules |
+| 3 | Profile, friends, preferences (§5.5) |
+| 4 | Groups and chat (§5.2) |
+| 5 | Events: list, creation, detail (§5.3) |
+| 6 | Map and location (§5.4), ongoing sortie |
+| 7 | Forum and media (§5.6) |
+| 8 | Administration (§5.7), final security rules and their tests |
+| 9 | Synchronization (§5.8) and notifications (§5.9) |
+| 10 | Finishing: screen states, accessibility, app icon, documentation, final review |
+
+## 9. Quality rules
+- Business logic lives in plain Kotlin classes, covered by JVM unit tests.
+- `firestore.rules` is tested with the Firestore emulator for each role and each collection.
+- Every UI string is in `strings*.xml`; lint reports hardcoded text as an error.
+- Dates, times, numbers and distances use French formatting.
+- Keys stay in `local.properties`; `google-services.json` is not versioned.

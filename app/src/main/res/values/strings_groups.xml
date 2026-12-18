@@ -114,7 +114,7 @@
     <string name="group_events_cancelled">Annulé</string>
     <string name="group_events_meeting">Rendez-vous : %1$s</string>
 
-    <!-- Salon vocal & musique (SPEC §7, en attente du choix du propriétaire). -->
+    <!-- Salon vocal & musique (SPEC §7, non réalisé). -->
     <string name="voice_room_title">Salon vocal &amp; musique</string>
     <string name="voice_room_back">Retour</string>
     <string name="voice_room_soon">Bientôt disponible</string>
