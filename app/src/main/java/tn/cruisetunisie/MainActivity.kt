@@ -9,8 +9,10 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -39,6 +41,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // French only, whatever the phone language: library widgets (date/time pickers) speak French too.
+        // Must run from an Activity: on API 33+ AppCompat finds the LocaleManager through it. Once set, the
+        // system keeps it (the activity is recreated a single time on the very first launch).
+        if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != FRENCH) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(FRENCH))
+        }
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
@@ -116,3 +124,5 @@ class MainActivity : AppCompatActivity() {
         const val KEY_NOTIF_ASKED = "notif_permission_asked"
     }
 }
+
+private const val FRENCH = "fr-FR"

@@ -2,13 +2,15 @@
 
 ## Resume
 - Phase/task: 10.x IN PROGRESS (Phase 10 finishing)
-- Last done: Phase 9 done (sync engine + tests, indicator, reminders, notifications, bounded listeners + indexes deployed)
+- Last done: 10.0 FGS device check OK (service + notifications + stop reached + finish); app locale forced to fr-FR
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | App locale forced to fr-FR (AppCompatDelegate.setApplicationLocales from MainActivity + localeConfig) | Material date/time pickers showed English on an English phone (§15)
+- 2026-12-18 | FGS check left a FINISHED test event « Test suivi GPS » (admin, 18 déc.) in Firestore; past events are not synced, so it is invisible | no delete action for finished events
 - 2026-12-18 | Event listeners limited to startAt >= now-6h, orderBy startAt, limit 200; member post queries orderBy createdAt desc limit 100; 6 composite indexes deployed | SPEC 5.8 bounded listening
 - 2026-12-18 | Added testImplementation org.json:json 20260814 (mature stable release) so SyncLogic.mergeJson is tested on the JVM | android.jar stubs org.json
 - 2026-12-18 | Sync drain stops at the first RETRY to keep write order; op dropped after 5 attempts | ordering over throughput
@@ -126,7 +128,7 @@
 - [x] 9.4 Phase end: lint, smoke run, push
 
 ## Phase 10 — Finishing
-- [ ] 10.0 FGS device check: organizer starts a sortie, « Démarrer le suivi », notification + stop reached, no crash
+- [x] 10.0 FGS device check: organizer starts a sortie, « Démarrer le suivi », notification + stop reached, no crash
 - [ ] 10.1 Empty/error/loading states, contentDescriptions, app icon
 - [ ] 10.2 README + complete student_notes (§9)
 - [ ] 10.3 Final review (rubric §6, required tests, no English UI) → fixes

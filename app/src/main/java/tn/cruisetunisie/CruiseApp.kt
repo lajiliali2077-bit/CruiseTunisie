@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
+import java.util.Locale
 import tn.cruisetunisie.notif.NotificationRouter
 
 /**
@@ -23,6 +24,8 @@ class CruiseApp : Application() {
         super.onCreate()
         // Dark theme is the default: apply it before any Activity is created.
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        // Default formats (dates, numbers) in French whatever the phone language (SPEC §1).
+        Locale.setDefault(Locale.FRANCE)
 
         container = AppContainer(this)
 
