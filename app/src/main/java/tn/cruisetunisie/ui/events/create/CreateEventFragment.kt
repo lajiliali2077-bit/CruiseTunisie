@@ -147,8 +147,10 @@ class CreateEventFragment : BaseFragment<FragmentCreateEventBinding>(FragmentCre
         val draft = viewModel.draft
         titleInput.setText(draft.title)
         descriptionInput.setText(draft.description)
+        phoneInput.setText(draft.organizerPhone)
         titleInput.doAfterTextChanged { viewModel.setTitle(it?.toString().orEmpty()) }
         descriptionInput.doAfterTextChanged { viewModel.setDescription(it?.toString().orEmpty()) }
+        phoneInput.doAfterTextChanged { viewModel.setOrganizerPhone(it?.toString().orEmpty()) }
     }
 
     private fun setupDateStep() = with(binding.stepDate) {
@@ -345,6 +347,7 @@ class CreateEventFragment : BaseFragment<FragmentCreateEventBinding>(FragmentCre
     private fun renderDetails(ui: CreateEventUi) = with(binding.stepDetails) {
         titleLayout.error = errorFor(ui, EventError.TITLE_REQUIRED, EventError.TITLE_TOO_LONG)
         descriptionLayout.error = errorFor(ui, EventError.DESCRIPTION_TOO_LONG)
+        phoneLayout.error = errorFor(ui, EventError.PHONE_INVALID)
     }
 
     private fun renderDate(draft: EventDraft, ui: CreateEventUi) = with(binding.stepDate) {
@@ -486,9 +489,16 @@ class CreateEventFragment : BaseFragment<FragmentCreateEventBinding>(FragmentCre
             val n = draft.groupIds.size
             resources.getQuantityString(R.plurals.create_event_summary_groups, n, n)
         }
-        summaryCapacity.text = resources.getQuantityString(
+        val capacityText = resources.getQuantityString(
             R.plurals.create_event_summary_capacity, draft.capacity, draft.capacity,
         )
+        // The organizer phone, when given, is shown under the capacity (same caption style).
+        val phone = EventValidator.normalizePhone(draft.organizerPhone)
+        summaryCapacity.text = if (phone == null) {
+            capacityText
+        } else {
+            getString(R.string.create_event_summary_capacity_phone, capacityText, phone)
+        }
     }
 
     /** Red line with one amber dot per stop and the destination ring at the bottom. */
@@ -542,6 +552,9 @@ class CreateEventFragment : BaseFragment<FragmentCreateEventBinding>(FragmentCre
         EventError.TITLE_TOO_LONG -> getString(R.string.create_event_error_title_long, EventValidator.TITLE_MAX)
         EventError.DESCRIPTION_TOO_LONG ->
             getString(R.string.create_event_error_description_long, EventValidator.DESCRIPTION_MAX)
+        EventError.PHONE_INVALID -> getString(
+            R.string.create_event_error_phone, EventValidator.PHONE_DIGITS_MIN, EventValidator.PHONE_DIGITS_MAX,
+        )
         EventError.DATE_REQUIRED -> getString(R.string.create_event_error_date_required)
         EventError.DATE_IN_PAST -> getString(R.string.create_event_error_date_past)
         EventError.MEETING_REQUIRED -> getString(R.string.create_event_error_meeting_required)

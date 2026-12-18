@@ -18,6 +18,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import tn.cruisetunisie.CruiseApp
 import tn.cruisetunisie.MainActivity
@@ -51,6 +53,7 @@ class CruiseForegroundService : LifecycleService() {
     private val container by lazy { (application as CruiseApp).container }
 
     private var trackingJob: Job? = null
+    private var sessionJob: Job? = null
     private var event: EventEntity? = null
     private var stops: List<Stop> = emptyList()
 
@@ -73,6 +76,7 @@ class CruiseForegroundService : LifecycleService() {
         }
         val startedAt = if (current?.eventId == eventId) current.startedAtMs else System.currentTimeMillis()
         if (!enterForeground(eventId, startedAt)) return START_NOT_STICKY
+        watchSession()
         if (current?.eventId == eventId && trackingJob?.isActive == true) return START_NOT_STICKY
 
         trackingJob?.cancel()
@@ -82,7 +86,26 @@ class CruiseForegroundService : LifecycleService() {
         return START_NOT_STICKY
     }
 
+    /**
+     * The tracking belongs to the account that started it: it ends on logout (session null) or when
+     * another account signs in. Started only after startForeground() (stopping earlier would crash).
+     */
+    private fun watchSession() {
+        if (sessionJob?.isActive == true) return
+        sessionJob = lifecycleScope.launch {
+            var owner: String? = null
+            container.authRepo.session.map { it?.uid }.distinctUntilChanged().collect { uid ->
+                if (uid == null || (owner != null && uid != owner)) {
+                    endSession()
+                } else {
+                    owner = uid
+                }
+            }
+        }
+    }
+
     override fun onDestroy() {
+        sessionJob?.cancel()
         trackingJob?.cancel()
         _session.value = null
         super.onDestroy()

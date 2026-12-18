@@ -13,6 +13,8 @@ data class EventDraft(
     var type: EventType? = null,
     var title: String = "",
     var description: String = "",
+    /** Optional organizer phone, as typed (spaces allowed). Enables « Appeler » / « SMS » on the event page. */
+    var organizerPhone: String = "",
     var startAt: Long? = null,
     /** Meeting point (kind MEET). */
     var meeting: Waypoint? = null,
@@ -31,6 +33,7 @@ enum class EventError {
     TITLE_REQUIRED,
     TITLE_TOO_LONG,
     DESCRIPTION_TOO_LONG,
+    PHONE_INVALID,
     DATE_REQUIRED,
     DATE_IN_PAST,
     MEETING_REQUIRED,
@@ -51,6 +54,11 @@ object EventValidator {
     const val DESCRIPTION_MAX = 500
     const val CAPACITY_MIN = 2
     const val CAPACITY_MAX = 200
+    const val PHONE_DIGITS_MIN = 8
+    const val PHONE_DIGITS_MAX = 15
+
+    /** Digits only, with an optional leading « + » (Tunisian « 20123456 » or international « +21620123456 »). */
+    private val PHONE_REGEX = Regex("^\\+?\\d{$PHONE_DIGITS_MIN,$PHONE_DIGITS_MAX}$")
 
     /** Default duration used for endAt (a car meet or a sortie without a computed route). */
     private const val DEFAULT_DURATION_MS = 3L * 60 * 60 * 1000
@@ -66,6 +74,9 @@ object EventValidator {
                 if (title.isEmpty()) errors += EventError.TITLE_REQUIRED
                 if (title.length > TITLE_MAX) errors += EventError.TITLE_TOO_LONG
                 if (d.description.trim().length > DESCRIPTION_MAX) errors += EventError.DESCRIPTION_TOO_LONG
+                if (d.organizerPhone.isNotBlank() && normalizePhone(d.organizerPhone) == null) {
+                    errors += EventError.PHONE_INVALID
+                }
             }
             Step.DATE -> {
                 val start = d.startAt
@@ -89,6 +100,15 @@ object EventValidator {
                 if (d.capacity !in CAPACITY_MIN..CAPACITY_MAX) errors += EventError.CAPACITY_RANGE
         }
         return errors
+    }
+
+    /**
+     * Removes every whitespace, then checks the format: optional « + » followed by 8 to 15 digits.
+     * Returns the normalized number, or null when the input is blank or invalid.
+     */
+    fun normalizePhone(raw: String?): String? {
+        val compact = raw?.filterNot { it.isWhitespace() }.orEmpty()
+        return compact.takeIf { PHONE_REGEX.matches(it) }
     }
 
     fun validateAll(d: EventDraft, nowMs: Long): List<EventError> =
@@ -121,7 +141,7 @@ object EventValidator {
             description = d.description.trim(),
             organizerId = organizerId,
             organizerName = organizerName,
-            organizerPhone = organizerPhone?.trim()?.takeIf { it.isNotEmpty() },
+            organizerPhone = normalizePhone(organizerPhone),
             visibility = d.visibility,
             groupIds = if (d.visibility == Visibility.GROUPS) d.groupIds.sorted() else emptyList(),
             startAt = start,

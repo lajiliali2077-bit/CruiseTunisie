@@ -56,7 +56,8 @@ class GroupsFragment : BaseFragment<FragmentGroupsBinding>(FragmentGroupsBinding
             joinCodeButton.setOnClickListener { showJoinCodeDialog() }
             createGroupFab.setOnClickListener {
                 if (viewModel.canWrite()) {
-                    findNavController().navigate(R.id.action_groups_to_createGroup)
+                    val nav = findNavController()
+                    if (nav.currentDestination?.id == R.id.groupsFragment) nav.navigate(R.id.action_groups_to_createGroup)
                 } else {
                     showMessage(R.string.error_banned)
                 }

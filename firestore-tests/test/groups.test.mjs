@@ -73,6 +73,9 @@ describe('groups: create / join / leave', () => {
     await assertFails(joinBatch(db(env, ALICE), ALICE, 'g2', { count: 2 }));
     await assertFails(joinBatch(db(env, ALICE), ALICE, 'g2', { role: 'OWNER' }));
   });
+  it('banned user cannot create a lone membership doc', async () => {
+    await assertFails(db(env, CARL).doc(`groups/g2/members/${CARL}`).set(memberDoc('MEMBER')));
+  });
   it('banned member cannot join', async () => {
     await assertFails(joinBatch(db(env, CARL), CARL, 'g2'));
   });
@@ -91,10 +94,35 @@ describe('groups: create / join / leave', () => {
 });
 
 describe('groups: management', () => {
-  it('owner, moderator and admin edit the group', async () => {
+  it('owner and admin edit the group', async () => {
     await assertSucceeds(db(env, BOB).doc('groups/g1').update({ name: 'Nouveau', updatedAt: 2 }));
-    await assertSucceeds(db(env, ALICE).doc('groups/g1').update({ description: 'Desc', updatedAt: 3 }));
     await assertSucceeds(db(env, ADMIN).doc('groups/g1').update({ name: 'Admin', updatedAt: 4 }));
+  });
+  it('moderator cannot edit group fields or change ownerId', async () => {
+    await assertFails(db(env, ALICE).doc('groups/g1').update({ description: 'Desc', updatedAt: 3 }));
+    await assertFails(db(env, ALICE).doc('groups/g1').update({ ownerId: ALICE, updatedAt: 3 }));
+    // Even hidden inside a legitimate removal batch.
+    const f = db(env, ALICE);
+    const b = f.batch();
+    b.delete(f.doc(`groups/g1/members/${DAVE}`));
+    b.update(f.doc('groups/g1'), { ownerId: ALICE, memberIds: FV.arrayRemove(DAVE), memberCount: FV.increment(-1), updatedAt: 2 });
+    await assertFails(b.commit());
+  });
+  it('moderator removes a MEMBER (membership doc + memberIds in one batch)', async () => {
+    const f = db(env, ALICE);
+    const b = f.batch();
+    b.delete(f.doc(`groups/g1/members/${DAVE}`));
+    b.update(f.doc('groups/g1'), { memberIds: FV.arrayRemove(DAVE), memberCount: FV.increment(-1), updatedAt: 2 });
+    await assertSucceeds(b.commit());
+  });
+  it('moderator cannot remove the owner (membership doc or memberIds)', async () => {
+    await assertFails(db(env, ALICE).doc(`groups/g1/members/${BOB}`).delete());
+    await assertFails(db(env, ALICE).doc('groups/g1').update({ memberIds: FV.arrayRemove(BOB), memberCount: FV.increment(-1), updatedAt: 2 }));
+  });
+  it('a moderator cannot remove another moderator or the owner', async () => {
+    await seed(env, (f) => f.doc(`groups/g1/members/${DAVE}`).set(memberDoc('MODERATOR')));
+    await assertFails(db(env, DAVE).doc(`groups/g1/members/${BOB}`).delete());
+    await assertFails(db(env, DAVE).doc(`groups/g1/members/${ALICE}`).delete());
   });
   it('plain member cannot edit the group', async () => {
     await assertFails(db(env, DAVE).doc('groups/g1').update({ name: 'Pirate' }));

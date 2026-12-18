@@ -126,13 +126,14 @@ service cloud.firestore {
     match /usernames/{name} {
       allow read: if signedIn();
       allow create: if signedIn() && (
-        incoming().uid == uid()
+        (incoming().uid == uid() && notBanned())
         || (isDemo() && incoming().uid.matches('demo_.*'))
       );
       // Phase 8: rewriting my own reservation with the same uid is a no-op (AuthRepo's transaction always
       // calls set(), which is an update when the document already exists for me).
-      allow update: if signedIn() && existing().uid == uid() && incoming().uid == uid();
-      allow delete: if signedIn() && existing().uid == uid();
+      // Phase 10: notBanned() on the self branches (a banned user is strictly read-only).
+      allow update: if signedIn() && existing().uid == uid() && incoming().uid == uid() && notBanned();
+      allow delete: if signedIn() && existing().uid == uid() && notBanned();
     }
 
     // ------------------------------------------------------------------ friendships/{a_b}
@@ -183,6 +184,22 @@ service cloud.firestore {
           );
       }
 
+      // Phase 10: a non-owner manager (MODERATOR) may only remove members, exactly as GroupRepo.removeMember
+      // writes it: memberIds loses exactly one id (never the owner, ownerId unchanged), memberCount - 1,
+      // and that member's membership document is deleted in the same batch.
+      function moderatorRemoveMember() {
+        let removedIds = existing().memberIds.removeAll(incoming().memberIds);
+        return isGroupManager(g)
+          && notBanned()
+          && changedKeys().hasOnly(['memberIds', 'memberCount', 'updatedAt'])
+          && incoming().ownerId == existing().ownerId
+          && incoming().memberIds.toSet().difference(existing().memberIds.toSet()).size() == 0
+          && removedIds.size() == 1
+          && removedIds[0] != existing().ownerId
+          && incoming().memberCount == existing().memberCount - 1
+          && !existsAfter(/databases/$(database)/documents/groups/$(g)/members/$(removedIds[0]));
+      }
+
       allow read: if signedIn();
 
       allow create: if signedIn() && (
@@ -191,7 +208,8 @@ service cloud.firestore {
       );
 
       allow update: if signedIn() && (
-        ((existing().ownerId == uid() || isGroupManager(g)) && notBanned())
+        (existing().ownerId == uid() && notBanned())
+        || moderatorRemoveMember()
         || isAdmin()
         || selfJoinLeave()
         || (isDemo() && isDemoId(g))
@@ -204,7 +222,7 @@ service cloud.firestore {
         allow read: if signedIn();
 
         allow create: if signedIn() && (
-          (m == uid() && incoming().role == 'MEMBER')
+          (m == uid() && incoming().role == 'MEMBER' && notBanned())
           || (notBanned() && isGroupOwnerAfter(g))
           || (notBanned() && isGroupManager(g) && incoming().role != 'OWNER')
           || (isDemo() && (isDemoId(m) || m == uid()))
@@ -219,7 +237,13 @@ service cloud.firestore {
             || (isGroupManager(g) && existing().role != 'OWNER' && incoming().role != 'OWNER')
           );
 
-        allow delete: if signedIn() && notBanned() && (m == uid() || isGroupOwner(g) || isGroupManager(g));
+        // Phase 10: nobody removes the OWNER's membership; a moderator removes only MEMBERs
+        // (GroupLogic.canRemove / RolePolicy.canManageMembers).
+        allow delete: if signedIn() && notBanned() && (
+          m == uid()
+          || (isGroupOwner(g) && existing().role != 'OWNER')
+          || (isGroupManager(g) && existing().role == 'MEMBER')
+        );
       }
 
       // ---------------------------------------------------------------- chat messages

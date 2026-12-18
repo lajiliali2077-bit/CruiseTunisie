@@ -32,6 +32,11 @@
     <string name="create_event_title_helper">Par exemple : Balade du dimanche à Sidi Bou Saïd</string>
     <string name="create_event_description_hint">Description (facultative)</string>
     <string name="create_event_description_helper">Programme, tenue, conditions pour participer…</string>
+    <string name="create_event_phone_hint">Téléphone de l\'organisateur (facultatif)</string>
+    <string name="create_event_phone_helper">Permet aux participants de t\'appeler ou de t\'envoyer un SMS depuis la fiche de l\'événement.</string>
+    <string name="create_event_phone_icon_desc">Téléphone</string>
+    <string name="create_event_error_phone">Numéro invalide : chiffres uniquement, « + » facultatif au début, entre %1$d et %2$d chiffres.</string>
+    <string name="create_event_summary_capacity_phone">%1$s\nContact : %2$s</string>
 
     <!-- Étape 3 : date et heure -->
     <string name="create_event_date_label">Date</string>

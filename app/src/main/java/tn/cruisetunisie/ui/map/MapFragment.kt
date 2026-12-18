@@ -126,15 +126,17 @@ class MapFragment : BaseFragment<FragmentMapBinding>(FragmentMapBinding::inflate
         val granted = locationPermission.isGranted()
         binding.permissionBanner.isVisible = !granted
         permissionGranted.value = granted
+        container.locationPublisher.onPermissionChanged()
     }
 
     private fun onPermissionResult(granted: Boolean) {
         if (view == null) return
         binding.permissionBanner.isVisible = !granted
         permissionGranted.value = granted
+        container.locationPublisher.onPermissionChanged()
     }
 
-    /** Foreground updates every 60 s while the view is STARTED and permission is granted. */
+    /** Updates every 60 s while the view is STARTED, to draw my dot (sharing is app-wide, SPEC §5.4). */
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun observeTracking() {
         val appContext = requireContext().applicationContext
@@ -400,7 +402,10 @@ class MapFragment : BaseFragment<FragmentMapBinding>(FragmentMapBinding::inflate
     private fun openEvent() {
         val id = lastUi?.selectedEvent?.event?.id ?: return
         viewModel.select(null)
-        findNavController().navigate(MapFragmentDirections.actionMapFragmentToEventDetailFragment(id))
+        val nav = findNavController()
+        if (nav.currentDestination?.id == R.id.mapFragment) {
+            nav.navigate(MapFragmentDirections.actionMapFragmentToEventDetailFragment(id))
+        }
     }
 
     private fun themeColor(@AttrRes attr: Int): Int = MaterialColors.getColor(binding.root, attr)

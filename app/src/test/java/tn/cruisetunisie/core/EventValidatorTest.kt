@@ -153,4 +153,32 @@ class EventValidatorTest {
         assertEquals(LatLng(dest.lat, dest.lng), pts.last())
         assertEquals(1, EventValidator.routePoints(carMeet().apply { destination = dest }).size)
     }
+
+    @Test fun phoneIsOptional() {
+        val d = sortie().apply { organizerPhone = "" }
+        assertTrue(EventValidator.validateStep(Step.DETAILS, d, now).isEmpty())
+        d.organizerPhone = "   "
+        assertTrue(EventValidator.validateStep(Step.DETAILS, d, now).isEmpty())
+        assertNull(EventValidator.toEntity(d, "e4", "u1", "Ali", d.organizerPhone, now).organizerPhone)
+    }
+
+    @Test fun validPhonesAreNormalized() {
+        assertEquals("20123456", EventValidator.normalizePhone("20 123 456"))
+        assertEquals("+21620123456", EventValidator.normalizePhone("+216 20 123 456"))
+        assertEquals("12345678", EventValidator.normalizePhone("12345678"))
+        assertEquals("+123456789012345", EventValidator.normalizePhone("+123456789012345"))
+        val d = sortie().apply { organizerPhone = " +216 98 765 432 " }
+        assertTrue(EventValidator.validateStep(Step.DETAILS, d, now).isEmpty())
+        assertEquals("+21698765432", EventValidator.toEntity(d, "e5", "u1", "Ali", d.organizerPhone, now).organizerPhone)
+    }
+
+    @Test fun invalidPhonesAreRejected() {
+        listOf("1234567", "1234567890123456", "20-123-456", "+216 2O 123 456", "++21620123456", "2012+3456", "abc")
+            .forEach { raw ->
+                assertNull(raw, EventValidator.normalizePhone(raw))
+                val d = sortie().apply { organizerPhone = raw }
+                assertEquals(raw, listOf(EventError.PHONE_INVALID), EventValidator.validateStep(Step.DETAILS, d, now))
+                assertTrue(raw, EventError.PHONE_INVALID in EventValidator.validateAll(d, now))
+            }
+    }
 }

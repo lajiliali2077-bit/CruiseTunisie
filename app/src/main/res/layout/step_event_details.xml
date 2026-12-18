@@ -48,4 +48,26 @@
             android:maxLength="600"
             android:minLines="4" />
     </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Téléphone facultatif : active « Appeler » / « SMS » sur la fiche de l'événement (SPEC §5.3). -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/phoneLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:hint="@string/create_event_phone_hint"
+        app:helperText="@string/create_event_phone_helper"
+        app:startIconContentDescription="@string/create_event_phone_icon_desc"
+        app:startIconDrawable="@drawable/ic_detail_call">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/phoneInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="phone"
+            android:imeOptions="actionDone"
+            android:inputType="phone"
+            android:maxLength="24"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

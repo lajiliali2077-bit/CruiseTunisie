@@ -9,6 +9,9 @@
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | Final review fixes: video player first-open bug, rules (banned self-join/usernames, moderators only remove MEMBERs, ownerId locked) 149/149 tests + redeployed, optional organizer phone in wizard, app-level 60 s location publishing (ProcessLifecycleOwner), listeners started from CruiseApp, logout stops FGS, nav double-tap guards | verified findings
+- 2026-12-18 | Not fixed, documented: ongoing public sortie map shows only friends/group co-members | needs a new rule + listener
+- 2026-12-18 | Moderators can no longer edit group name/description (rules) | no app flow uses it; least privilege
 - 2026-12-18 | Group/chat list errors ask the user to reopen the screen (no in-place retry) | Room flow completes on error, retry plumbing judged not worth it
 - 2026-12-18 | Adaptive launcher icon: chamfered red C route mark on navy, monochrome layer for themed icons | brand identity
 - 2026-12-18 | App locale forced to fr-FR (AppCompatDelegate.setApplicationLocales from MainActivity + localeConfig) | Material date/time pickers showed English on an English phone (§15)
@@ -133,8 +136,8 @@
 - [x] 10.0 FGS device check: organizer starts a sortie, « Démarrer le suivi », notification + stop reached, no crash
 - [x] 10.1 Empty/error/loading states, contentDescriptions, app icon
 - [x] 10.2 README + complete student_notes (§9)
-- [ ] 10.3 Final review (rubric §6, required tests, no English UI) → fixes
-- [ ] 10.4 Final assembleDebug testDebugUnitTest lintDebug + APK to release/
+- [x] 10.3 Final review (rubric §6, required tests, no English UI) → fixes
+- [x] 10.4 Final assembleDebug testDebugUnitTest lintDebug + APK to release/
 - [ ] 10.5 Push
 
 ## Phase 11 — §7 voice room / music

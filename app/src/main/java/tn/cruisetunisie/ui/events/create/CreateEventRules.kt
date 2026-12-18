@@ -17,7 +17,8 @@ object CreateEventRules {
         EventError.TYPE_REQUIRED -> EventValidator.Step.TYPE
         EventError.TITLE_REQUIRED,
         EventError.TITLE_TOO_LONG,
-        EventError.DESCRIPTION_TOO_LONG -> EventValidator.Step.DETAILS
+        EventError.DESCRIPTION_TOO_LONG,
+        EventError.PHONE_INVALID -> EventValidator.Step.DETAILS
         EventError.DATE_REQUIRED,
         EventError.DATE_IN_PAST -> EventValidator.Step.DATE
         EventError.MEETING_REQUIRED,

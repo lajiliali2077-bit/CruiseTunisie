@@ -133,7 +133,7 @@ class PostDetailFragment : BaseFragment<FragmentPostDetailBinding>(FragmentPostD
         renderSendButton(busy)
 
         if (post == null) {
-            video?.release()
+            video?.clear()
             return@with
         }
 
@@ -176,7 +176,7 @@ class PostDetailFragment : BaseFragment<FragmentPostDetailBinding>(FragmentPostD
             postImage.load(url)
         }
         if (isVideo && url != null) video?.setUrl(url)
-        if (!isVideo) video?.release()
+        if (!isVideo) video?.clear()
     }
 
     /** Tags as quiet « #sortie » text, no coloured chips. */

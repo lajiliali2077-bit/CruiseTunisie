@@ -28,6 +28,7 @@ import tn.cruisetunisie.data.remote.UsernameTakenException
 import tn.cruisetunisie.data.remote.mappers.toMap
 import tn.cruisetunisie.data.remote.mappers.toUserEntity
 import tn.cruisetunisie.data.remote.runCatchingFirebase
+import tn.cruisetunisie.service.CruiseForegroundService
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -183,6 +184,8 @@ class AuthRepo(private val container: AppContainer) {
     }
 
     suspend fun logout(): Unit = withContext(Dispatchers.IO) {
+        // The ongoing sortie belongs to this account: stop its location tracking before signing out.
+        CruiseForegroundService.stop(container.appContext)
         container.remoteListeners.stop() // detach before signing out (no PERMISSION_DENIED callbacks)
         auth.signOut()
         container.prefs.setSession(null, null)

@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -35,7 +34,7 @@ import tn.cruisetunisie.data.repo.Session
 /**
  * Map screen state (SPEC §5.4): visible friends / group co-members from Room (fed by the Firestore
  * listener on `locations`), nearby events within the radius from settings, ghost mode, my position.
- * The Fragment feeds [onFix] with foreground location updates (every 60 s while STARTED).
+ * The Fragment feeds [onFix] with location updates for display only (sharing: ForegroundLocationPublisher).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class MapViewModel(private val container: AppContainer) : ViewModel() {
@@ -145,16 +144,12 @@ class MapViewModel(private val container: AppContainer) : ViewModel() {
         if (point != null && myPosition.value == null) myPosition.value = point
     }
 
-    /** A foreground location update: moves my dot and shares it (unless ghost mode or banned). */
+    /**
+     * A location update while the map is visible: only moves my dot. Sharing is done app-wide by
+     * ForegroundLocationPublisher (every 60 s while the app is in the foreground, SPEC §5.4).
+     */
     fun onFix(fix: LatLngFix) {
         myPosition.value = fix.point
-        viewModelScope.launch {
-            val s = container.authRepo.currentSession.value ?: return@launch
-            if (s.banned) return@launch
-            if (container.prefs.settings.first().ghostMode) return@launch
-            // Failures (offline, rules) are silent: the next fix retries in 60 s.
-            container.locationRepo.publish(fix)
-        }
     }
 
     fun select(value: Selection?) {
@@ -171,8 +166,9 @@ class MapViewModel(private val container: AppContainer) : ViewModel() {
             } else {
                 container.locationRepo.leaveGhost()
                 _messages.trySend(R.string.map_ghost_off)
-                // Share right away instead of waiting for the next 60 s fix.
-                myPosition.value?.let { onFix(LatLngFix(it, null, System.currentTimeMillis())) }
+                // Share right away (one shot) instead of waiting for the publisher's next 60 s fix;
+                // publish() itself re-checks session, ghost mode and ban. Failures are silent.
+                myPosition.value?.let { container.locationRepo.publish(LatLngFix(it, null, System.currentTimeMillis())) }
             }
         }
     }

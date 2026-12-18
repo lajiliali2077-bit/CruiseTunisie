@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import tn.cruisetunisie.data.local.AppDatabase
 import tn.cruisetunisie.data.local.AppPreferences
+import tn.cruisetunisie.data.location.ForegroundLocationPublisher
 import tn.cruisetunisie.data.location.LocationTracker
 import tn.cruisetunisie.data.remote.AuthDataSource
 import tn.cruisetunisie.data.remote.FirebaseAvailability
@@ -55,6 +56,9 @@ class AppContainer(context: Context) {
 
     /** Live GPS fixes (fused provider), collected by the map and the ongoing sortie screens. */
     val locationTracker: LocationTracker by lazy { LocationTracker(appContext) }
+
+    /** Shares my position every 60 s while the app is in the foreground (SPEC §5.4), started by CruiseApp. */
+    val locationPublisher: ForegroundLocationPublisher by lazy { ForegroundLocationPublisher(this) }
 
     /** Snapshot listeners Firestore -> Room, started at login and stopped at logout. */
     val remoteListeners: RemoteListeners by lazy { RemoteListeners(this) }

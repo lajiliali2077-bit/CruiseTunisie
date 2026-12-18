@@ -265,7 +265,11 @@ class FriendsFragment : BaseFragment<FragmentFriendsBinding>(FragmentFriendsBind
     }
 
     private fun openProfile(uid: String) {
-        findNavController().navigate(R.id.action_friends_to_userProfile, bundleOf("uid" to uid))
+        val nav = findNavController()
+        // Guard against a double tap firing the action from the next screen.
+        if (nav.currentDestination?.id == R.id.friendsFragment) {
+            nav.navigate(R.id.action_friends_to_userProfile, bundleOf("uid" to uid))
+        }
     }
 
     private companion object {

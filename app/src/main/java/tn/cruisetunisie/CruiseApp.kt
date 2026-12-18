@@ -40,6 +40,30 @@ class CruiseApp : Application() {
         container.syncManager.schedulePeriodic()
         // Phase 9: message / friend request notifications and event reminders (SPEC §5.9).
         NotificationRouter.install(container)
+        // Remote layer and position sharing follow the stored session, not the splash screen:
+        // they also run when the system recreates the app after process death (no splash then).
+        observeSessionForListeners()
+        container.locationPublisher.start()
+    }
+
+    /**
+     * Attaches the Firestore listeners whenever a session is stored (start() is idempotent for the
+     * same uid, so login / restore calling it too is harmless) and detaches them when it is cleared.
+     */
+    private fun observeSessionForListeners() {
+        container.appScope.launch {
+            container.prefs.settings
+                .map { it.sessionUid }
+                .distinctUntilChanged()
+                .collect { uid ->
+                    if (uid == null) {
+                        container.remoteListeners.stop()
+                    } else if (!container.firebase.isConfigured || container.authDataSource.currentUid == uid) {
+                        // With Firebase, only while FirebaseAuth still holds that account (else the rules refuse).
+                        container.remoteListeners.start(uid)
+                    }
+                }
+        }
     }
 
     /** Follows the "dark theme" preference for the whole lifetime of the process (main thread). */

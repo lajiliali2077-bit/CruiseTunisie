@@ -133,6 +133,12 @@ describe('usernames', () => {
     await assertSucceeds(db(env, 'dave').doc('usernames/dave').set({ uid: 'dave' }));
     await assertFails(db(env, 'dave').doc('usernames/erin').set({ uid: 'erin' }));
   });
+  it('banned user cannot reserve, rewrite or release a username', async () => {
+    await assertFails(db(env, CARL).doc('usernames/carl2').set({ uid: CARL }));
+    await seed(env, (f) => f.doc(`usernames/${CARL}`).set({ uid: CARL }));
+    await assertFails(db(env, CARL).doc(`usernames/${CARL}`).set({ uid: CARL }));
+    await assertFails(db(env, CARL).doc(`usernames/${CARL}`).delete());
+  });
   it('re-setting my own reservation is allowed, stealing is not', async () => {
     await assertSucceeds(db(env, ALICE).doc(`usernames/${ALICE}`).set({ uid: ALICE }));
     await assertFails(db(env, ALICE).doc(`usernames/${BOB}`).set({ uid: ALICE }));

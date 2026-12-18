@@ -127,6 +127,12 @@ class CreateEventViewModel(private val container: AppContainer) : ViewModel() {
         changed(EventError.DESCRIPTION_TOO_LONG)
     }
 
+    fun setOrganizerPhone(text: String) {
+        if (draft.organizerPhone == text) return
+        draft.organizerPhone = text
+        changed(EventError.PHONE_INVALID)
+    }
+
     // ---- Step 3: date and time -------------------------------------------------------------------------------
 
     fun setDate(utcMs: Long) {
@@ -312,7 +318,7 @@ class CreateEventViewModel(private val container: AppContainer) : ViewModel() {
                 id = container.eventRepo.newId(),
                 organizerId = uid,
                 organizerName = organizerName,
-                organizerPhone = null,
+                organizerPhone = draft.organizerPhone,
                 nowMs = now,
             )
             when (val result = container.eventRepo.create(entity)) {

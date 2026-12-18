@@ -89,3 +89,10 @@ docs/                                              SPEC, avancement, notes d'ét
 - osmdroid (OpenStreetMap), OSRM public pour les itinéraires
 - Coil (images), Media3 ExoPlayer (vidéo, audio), MediaRecorder (messages vocaux), Cloudinary (envoi des médias)
 - Tests : JUnit 4, kotlinx-coroutines-test, @firebase/rules-unit-testing
+
+## Limites connues
+
+- Le salon vocal et la musique synchronisée (SPEC §7) attendent le choix du propriétaire : l'écran affiche « Bientôt disponible ».
+- Pendant une sortie publique, la carte en direct ne montre que les participants amis ou membres d'un de tes groupes.
+- Pas de notifications envoyées par un serveur (FCM) : les notifications de messages arrivent tant que l'application tourne.
+- Le détail complet est dans `docs/student_notes.md`, section 9.
