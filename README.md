@@ -2,6 +2,8 @@
 
 **Rapport de projet : développement mobile Android, 2026**
 
+## Introduction
+Salutations à vous chers lecteurs. Ce projet est né dans le cadre de notre matière Développement Mobile, il part d'une réelle passion et d'un réel besoin que j'éprouve, et j'espère un jour publier pour de vrai sur les app stores;
 Cruise Tunisie est une application Android pour les passionnés d'automobile en Tunisie. Elle sert à organiser des
 **sorties** en convoi et des **car meets**, à discuter en groupe, à voir ses amis sur une carte et à partager des photos
 et des vidéos sur un forum. Elle est écrite en Kotlin, garde ses données en local dans SQLite (Room) et les synchronise
