@@ -41,6 +41,7 @@ class GroupMembersFragment : BaseFragment<FragmentGroupMembersBinding>(FragmentG
         super.onViewCreated(view, savedInstanceState)
         binding.membersList.adapter = adapter
         viewModel.members.collectWithLifecycle { rows ->
+            binding.membersLoading.isVisible = rows == null
             if (rows == null) return@collectWithLifecycle
             adapter.submitList(rows)
             binding.membersEmpty.isVisible = rows.isEmpty()

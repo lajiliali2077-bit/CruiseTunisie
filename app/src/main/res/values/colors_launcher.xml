@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon palette, aliased to the brand colors so the icon follows the design system. -->
+<resources>
+    <color name="launcher_background">@color/navy_900</color>
+    <color name="launcher_route">@color/cruise_red</color>
+    <color name="launcher_waypoint">@color/accent_amber</color>
+</resources>

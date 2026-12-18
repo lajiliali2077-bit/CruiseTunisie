@@ -112,6 +112,7 @@ class FriendsFragment : BaseFragment<FragmentFriendsBinding>(FragmentFriendsBind
     }
 
     private fun renderFriends(state: UiState<FriendsViewModel.FriendsUi>): Unit = with(binding) {
+        friendsLoading.isVisible = state is UiState.Loading
         when (state) {
             UiState.Loading -> {
                 friendsEmpty.isVisible = false
@@ -134,7 +135,10 @@ class FriendsFragment : BaseFragment<FragmentFriendsBinding>(FragmentFriendsBind
                 friendsFilterEmpty.text = getString(R.string.friends_filter_empty, ui.query)
             }
             is UiState.Error -> {
+                friendsAdapter.submitList(emptyList())
                 friendsEmpty.isVisible = false
+                friendsSortGroup.isVisible = false
+                friendsFilterLayout.isVisible = false
                 friendsFilterEmpty.isVisible = true
                 friendsFilterEmpty.setText(state.messageRes)
             }

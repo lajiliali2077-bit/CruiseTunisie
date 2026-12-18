@@ -1,14 +1,16 @@
 # PROGRESS — Cruise Tunisie
 
 ## Resume
-- Phase/task: 10.x IN PROGRESS (Phase 10 finishing)
-- Last done: 10.0 FGS device check OK (service + notifications + stop reached + finish); app locale forced to fr-FR
+- Phase/task: 10.3 IN PROGRESS (final review)
+- Last done: 10.1 states/a11y/icon and 10.2 README + student_notes done, gate green
 - Next: continue with the first open task below
 - Uncommitted: none
 - Shell: Git Bash (Bash tool) works; JAVA_HOME = Android Studio JBR; `./gradlew` OK
 - Env: google-services.json present (project `cruise-tunisie`), Cloudinary keys set, firebase CLI logged in, AVD `Medium_Phone_API_37.0`, origin = GitHub
 
 ## Decisions to review
+- 2026-12-18 | Group/chat list errors ask the user to reopen the screen (no in-place retry) | Room flow completes on error, retry plumbing judged not worth it
+- 2026-12-18 | Adaptive launcher icon: chamfered red C route mark on navy, monochrome layer for themed icons | brand identity
 - 2026-12-18 | App locale forced to fr-FR (AppCompatDelegate.setApplicationLocales from MainActivity + localeConfig) | Material date/time pickers showed English on an English phone (§15)
 - 2026-12-18 | FGS check left a FINISHED test event « Test suivi GPS » (admin, 18 déc.) in Firestore; past events are not synced, so it is invisible | no delete action for finished events
 - 2026-12-18 | Event listeners limited to startAt >= now-6h, orderBy startAt, limit 200; member post queries orderBy createdAt desc limit 100; 6 composite indexes deployed | SPEC 5.8 bounded listening
@@ -129,8 +131,8 @@
 
 ## Phase 10 — Finishing
 - [x] 10.0 FGS device check: organizer starts a sortie, « Démarrer le suivi », notification + stop reached, no crash
-- [ ] 10.1 Empty/error/loading states, contentDescriptions, app icon
-- [ ] 10.2 README + complete student_notes (§9)
+- [x] 10.1 Empty/error/loading states, contentDescriptions, app icon
+- [x] 10.2 README + complete student_notes (§9)
 - [ ] 10.3 Final review (rubric §6, required tests, no English UI) → fixes
 - [ ] 10.4 Final assembleDebug testDebugUnitTest lintDebug + APK to release/
 - [ ] 10.5 Push

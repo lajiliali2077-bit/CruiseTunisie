@@ -31,11 +31,29 @@ object DateFormats {
     fun formatTime(epochMs: Long, zone: ZoneId = ZoneId.systemDefault()): String =
         TIME.format(Instant.ofEpochMilli(epochMs).atZone(zone))
 
-    /** 12.5 -> "12,5"; 12.0 -> "12" (one decimal max, French comma, no grouping). */
+    /**
+     * 12.5 -> "12,5"; 12.0 -> "12"; 10415.94 -> "10 415,9" (one decimal max, French comma,
+     * thousands grouped with the Locale.FRANCE separator, a no-break space).
+     */
     fun formatKm(km: Double): String {
-        val df = DecimalFormat("0.#", DecimalFormatSymbols(Locale.FRANCE))
+        val df = DecimalFormat("#,##0.#", DecimalFormatSymbols(Locale.FRANCE))
         df.roundingMode = RoundingMode.HALF_UP
         return df.format(km)
+    }
+
+    /** A distance ready for a "%d m" or "%s km" string resource. */
+    sealed class Distance {
+        /** Under 1 km, rounded to 10 m: 0.343 km -> Meters(340). */
+        data class Meters(val meters: Int) : Distance()
+        /** From 1 km, French number: 10415.94 km -> Km("10 415,9"). */
+        data class Km(val text: String) : Distance()
+    }
+
+    /** Picks metres below 1 km (rounded to 10 m), kilometres above. Negative values count as 0. */
+    fun distance(km: Double): Distance {
+        val safe = km.coerceAtLeast(0.0)
+        val meters = Math.round(safe * 100.0).toInt() * 10
+        return if (meters < 1000) Distance.Meters(meters) else Distance.Km(formatKm(safe))
     }
 
     /** Relative time bucket for "il y a X min" (the UI maps it to French plurals). */

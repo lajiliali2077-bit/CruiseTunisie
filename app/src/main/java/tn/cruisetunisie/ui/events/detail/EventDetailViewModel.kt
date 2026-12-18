@@ -64,6 +64,10 @@ class EventDetailViewModel(
         val session: Session? = null,
         val participants: List<ParticipantRow> = emptyList(),
         val units: Units = Units.KM,
+        /** True while the event, missing from Room, is fetched from the server (deep link, notification). */
+        val fetching: Boolean = false,
+        /** French message of the failed fetch; the screen then offers « Réessayer ». */
+        @StringRes val fetchError: Int? = null,
     ) {
         val myUid: String? get() = session?.uid
         val role: Role? get() = session?.role
@@ -73,6 +77,9 @@ class EventDetailViewModel(
         /** Participants without a known profile, shown as « et N autres ». */
         val unknownCount: Int get() = ((event?.participantIds?.size ?: 0) - participants.size).coerceAtLeast(0)
     }
+
+    private val fetching = MutableStateFlow(true)
+    private val fetchError = MutableStateFlow<Int?>(null)
 
     private val _busy = MutableStateFlow(false)
     /** True while a join/leave/cancel/hide/start request runs (buttons disabled). */
@@ -110,13 +117,32 @@ class EventDetailViewModel(
             .sortedWith(compareByDescending<ParticipantRow> { it.isOrganizer }.thenByDescending { it.isMe })
         DetailUi(loaded = true, event = event, session = session, participants = rows, units = unit)
     }
+        .combine(fetching) { ui, f -> ui.copy(fetching = f) }
+        .combine(fetchError) { ui, e -> ui.copy(fetchError = e) }
         .catch { emit(DetailUi(loaded = true)) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DetailUi())
 
     init {
-        // Opened from a deep link or a notification: the event may not be in Room yet.
+        fetchIfMissing()
+    }
+
+    /** « Réessayer » of the error state. */
+    fun retry() {
+        if (!fetching.value) fetchIfMissing()
+    }
+
+    /** Opened from a deep link or a notification: the event may not be in Room yet. */
+    private fun fetchIfMissing() {
+        fetching.value = true
+        fetchError.value = null
         viewModelScope.launch {
-            if (eventDao.getById(eventId) == null) eventRepo.refresh()
+            try {
+                if (eventDao.getById(eventId) == null) {
+                    fetchError.value = (eventRepo.refresh() as? Result.Failure)?.messageRes
+                }
+            } finally {
+                fetching.value = false
+            }
         }
     }
 

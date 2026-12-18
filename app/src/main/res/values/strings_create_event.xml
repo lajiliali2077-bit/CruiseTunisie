@@ -89,7 +89,7 @@
     <string name="create_event_visibility_groups">Mes groupes</string>
     <string name="create_event_visibility_groups_hint">Visible seulement par les membres des groupes choisis.</string>
     <string name="create_event_groups_header">Groupes concernés</string>
-    <string name="create_event_groups_empty">Tu n\'es membre d\'aucun groupe pour le moment.</string>
+    <string name="create_event_groups_empty">Tu n\'es membre d\'aucun groupe. Rejoins-en un depuis l\'onglet Groupes, ou choisis Publique.</string>
 
     <!-- Étape 6 : capacité et récapitulatif -->
     <string name="create_event_capacity_caption">voitures au maximum, organisateur compris</string>

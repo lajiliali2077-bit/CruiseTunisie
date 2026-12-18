@@ -71,14 +71,22 @@ class ForumFragment : BaseFragment<FragmentForumBinding>(FragmentForumBinding::i
             }
 
             emptyResetButton.setOnClickListener {
-                searchInput.text = null
-                viewModel.resetFilters()
+                if (showsLoadError()) {
+                    viewModel.refresh()
+                } else {
+                    searchInput.text = null
+                    viewModel.resetFilters()
+                }
             }
             publishFab.setOnClickListener { createPost() }
         }
 
         viewModel.ui.collectWithLifecycle(::render)
-        viewModel.refreshing.collectWithLifecycle { binding.forumRefresh.isRefreshing = it }
+        viewModel.refreshing.collectWithLifecycle {
+            binding.forumRefresh.isRefreshing = it
+            render(viewModel.ui.value)
+        }
+        viewModel.loadFailed.collectWithLifecycle { render(viewModel.ui.value) }
         viewModel.messages.collectWithLifecycle { showMessage(it) }
     }
 
@@ -110,13 +118,29 @@ class ForumFragment : BaseFragment<FragmentForumBinding>(FragmentForumBinding::i
         if (tagChip != null && tagGroup.checkedChipId != tagChip) tagGroup.check(tagChip)
 
         val empty = ui.rows.isEmpty()
-        emptyCard.isVisible = empty
-        if (empty) {
+        // First load with an empty cache: the pull-to-refresh spinner is the loading state.
+        val firstLoad = empty && !ui.hasAnyPost && viewModel.refreshing.value
+        emptyCard.isVisible = empty && !firstLoad
+        if (empty && !firstLoad) {
+            if (showsLoadError()) {
+                emptyTitle.setText(R.string.forum_error_title)
+                emptyBody.setText(R.string.forum_error_body)
+                emptyResetButton.setText(R.string.retry)
+                emptyResetButton.isVisible = true
+                return@with
+            }
             val narrowed = ui.hasAnyPost && (ui.query.tag != null || ui.query.text.isNotBlank())
             emptyTitle.setText(if (narrowed) R.string.forum_empty_filtered_title else R.string.forum_empty_title)
             emptyBody.setText(if (narrowed) R.string.forum_empty_filtered_body else R.string.forum_empty_body)
+            emptyResetButton.setText(R.string.forum_empty_reset)
             emptyResetButton.isVisible = narrowed
         }
+    }
+
+    /** Error state: the server could not be reached and nothing is cached locally. */
+    private fun showsLoadError(): Boolean {
+        val ui = viewModel.ui.value ?: return false
+        return viewModel.loadFailed.value && !ui.hasAnyPost && !viewModel.refreshing.value
     }
 
     /**

@@ -96,6 +96,4 @@
     <string name="profile_friend_declined_msg">Demande retirée.</string>
     <string name="profile_user_not_found">Ce profil est introuvable.</string>
 
-    <!-- Administration (écran provisoire, phase 8) -->
-    <string name="admin_placeholder">Le tableau de bord d\'administration arrive bientôt.</string>
 </resources>

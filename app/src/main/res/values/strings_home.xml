@@ -44,6 +44,7 @@
     <string name="home_empty_filtered_title">Rien ne correspond à ces filtres</string>
     <string name="home_empty_filtered_body">Élargis le rayon ou la période, ou repars de zéro.</string>
     <string name="home_empty_reset">Effacer les filtres</string>
+    <string name="home_error_title">Impossible de charger les événements</string>
 
     <!-- Localisation -->
     <string name="home_location_title">Afficher la distance</string>

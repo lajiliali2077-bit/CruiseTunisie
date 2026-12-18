@@ -129,7 +129,11 @@ class AdminFragment : BaseFragment<FragmentAdminBinding>(FragmentAdminBinding::i
         viewModel.reports.collectWithLifecycle(::renderReports)
         viewModel.members.collectWithLifecycle(::renderMembers)
         viewModel.content.collectWithLifecycle(::renderContent)
-        viewModel.refreshing.collectWithLifecycle { binding.adminRefresh.isRefreshing = it }
+        viewModel.refreshing.collectWithLifecycle {
+            binding.adminRefresh.isRefreshing = it
+            renderReports(viewModel.reports.value)
+        }
+        viewModel.loadFailed.collectWithLifecycle { renderReports(viewModel.reports.value) }
         viewModel.messages.collectWithLifecycle { showMessage(it) }
         viewModel.navigation.collectWithLifecycle(::navigate)
         // Refreshes "il y a X min" once a minute while the screen is visible.
@@ -221,7 +225,14 @@ class AdminFragment : BaseFragment<FragmentAdminBinding>(FragmentAdminBinding::i
     private fun renderReports(state: UiState<List<ReportRow>>): Unit = with(binding) {
         val rows = (state as? UiState.Success)?.data.orEmpty()
         reportsAdapter.submitList(rows)
-        reportsEmpty.isVisible = state is UiState.Empty
+        // While the first refresh runs, the pull-to-refresh spinner is the loading state.
+        val showEmpty = state is UiState.Empty && !viewModel.refreshing.value
+        reportsEmpty.isVisible = showEmpty
+        if (showEmpty) {
+            val failed = viewModel.loadFailed.value
+            reportsEmptyTitle.setText(if (failed) R.string.admin_error_load_title else R.string.admin_reports_empty_title)
+            reportsEmptyBody.setText(if (failed) R.string.admin_error_load_body else R.string.admin_reports_empty_body)
+        }
     }
 
     private fun renderMembers(state: UiState<AdminViewModel.MembersUi>): Unit = with(binding) {

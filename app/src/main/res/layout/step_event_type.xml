@@ -44,6 +44,7 @@
                     android:layout_height="@dimen/route_stop_size"
                     android:layout_marginVertical="@dimen/space_4"
                     android:importantForAccessibility="no"
+                    android:contentDescription="@null"
                     android:src="@drawable/route_stop_dot" />
 
                 <View
@@ -56,6 +57,7 @@
                     android:layout_width="@dimen/route_end_size"
                     android:layout_height="@dimen/route_end_size"
                     android:importantForAccessibility="no"
+                    android:contentDescription="@null"
                     android:src="@drawable/route_end_ring" />
             </LinearLayout>
 
@@ -114,6 +116,7 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/space_4"
                     android:importantForAccessibility="no"
+                    android:contentDescription="@null"
                     android:src="@drawable/meet_pin" />
             </FrameLayout>
 

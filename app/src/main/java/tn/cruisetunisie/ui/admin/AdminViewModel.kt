@@ -85,6 +85,10 @@ class AdminViewModel(private val container: AppContainer) : ViewModel() {
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
+    private val _loadFailed = MutableStateFlow(false)
+    /** True when the last server refresh failed: an empty queue then shows an error, not "nothing to do". */
+    val loadFailed: StateFlow<Boolean> = _loadFailed.asStateFlow()
+
     private val _messages = Channel<Int>(Channel.BUFFERED)
     /** One-shot French messages (string resources) for the Snackbar. */
     val messages: Flow<Int> = _messages.receiveAsFlow()
@@ -176,6 +180,7 @@ class AdminViewModel(private val container: AppContainer) : ViewModel() {
         _refreshing.value = true
         viewModelScope.launch {
             val result = adminRepo.refreshAll()
+            _loadFailed.value = result is Result.Failure
             _refreshing.value = false
             if (result is Result.Failure) _messages.trySend(result.messageRes)
         }

@@ -51,6 +51,10 @@ class ForumViewModel(private val container: AppContainer) : ViewModel() {
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
+    private val _loadFailed = MutableStateFlow(false)
+    /** True when the last server refresh failed: with an empty cache the screen shows an error state. */
+    val loadFailed: StateFlow<Boolean> = _loadFailed.asStateFlow()
+
     private val _messages = Channel<Int>(Channel.BUFFERED)
     /** One-shot French messages (string resources) for the Snackbar. */
     val messages: Flow<Int> = _messages.receiveAsFlow()
@@ -109,6 +113,7 @@ class ForumViewModel(private val container: AppContainer) : ViewModel() {
         _refreshing.value = true
         viewModelScope.launch {
             val result = forumRepo.refresh()
+            _loadFailed.value = result is Result.Failure
             if (result is Result.Failure) _messages.send(result.messageRes)
             _refreshing.value = false
         }

@@ -41,4 +41,13 @@
             android:textAppearance="@style/TextAppearance.Cruise.Body"
             android:textColor="?attr/colorTextSecondary" />
     </LinearLayout>
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/eventsLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_48"
+        android:contentDescription="@string/group_events_loading"
+        android:indeterminate="true" />
 </FrameLayout>

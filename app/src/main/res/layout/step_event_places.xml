@@ -113,7 +113,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:contentDescription="@null" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -196,6 +197,7 @@
                         android:layout_height="@dimen/route_end_size"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
+                        android:contentDescription="@null"
                         android:src="@drawable/route_end_ring" />
                 </FrameLayout>
 

@@ -67,6 +67,10 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
+    private val _refreshError = MutableStateFlow<Int?>(null)
+    /** French message of the last failed refresh (null once a refresh succeeds): error state when the list is empty. */
+    val refreshError: StateFlow<Int?> = _refreshError.asStateFlow()
+
     private val _messages = Channel<Int>(Channel.BUFFERED)
     /** One-shot French messages (string resources) for the Snackbar. */
     val messages: Flow<Int> = _messages.receiveAsFlow()
@@ -181,6 +185,7 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
         _refreshing.value = true
         viewModelScope.launch {
             val result = eventRepo.refresh()
+            _refreshError.value = (result as? Result.Failure)?.messageRes
             if (result is Result.Failure) _messages.send(result.messageRes)
             _refreshing.value = false
         }

@@ -20,8 +20,6 @@
     <string name="save">Enregistrer</string>
     <string name="delete">Supprimer</string>
 
-    <!-- Écrans provisoires -->
-    <string name="placeholder_title_format">%1$s — écran en construction</string>
 
     <!-- Canaux de notification -->
     <string name="channel_reminders_name">Rappels</string>

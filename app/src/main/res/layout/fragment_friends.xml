@@ -124,6 +124,15 @@
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     tools:listitem="@layout/item_friend" />
 
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/friendsLoading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/space_48"
+                    android:contentDescription="@string/friends_loading"
+                    android:indeterminate="true" />
+
                 <TextView
                     android:id="@+id/friendsFilterEmpty"
                     android:layout_width="match_parent"

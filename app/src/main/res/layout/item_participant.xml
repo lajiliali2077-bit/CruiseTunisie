@@ -14,6 +14,7 @@
         android:layout_width="@dimen/avatar_small"
         android:layout_height="@dimen/avatar_small"
         android:importantForAccessibility="no"
+        android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

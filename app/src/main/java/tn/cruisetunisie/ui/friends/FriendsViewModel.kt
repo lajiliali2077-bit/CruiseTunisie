@@ -79,7 +79,7 @@ class FriendsViewModel(
                 UiState.Success(FriendsUi(FriendSorting.sort(FriendSorting.filter(all, q), s), q.trim(), s))
             }
         }
-            .catch { emit(UiState.Error(R.string.error_generic)) }
+            .catch { emit(UiState.Error(R.string.friends_load_error)) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
     val requests: StateFlow<RequestsUi> = myUid

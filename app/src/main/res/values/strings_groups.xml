@@ -27,7 +27,7 @@
     <string name="groups_discover_empty">Aucun groupe public pour le moment. Tire l\'écran vers le bas pour actualiser, ou lance le premier.</string>
     <string name="groups_search_empty">Aucun groupe ne correspond à « %1$s ».</string>
     <string name="groups_joined">Bienvenue dans le groupe</string>
-    <string name="groups_load_error">Impossible d\'afficher tes groupes pour le moment.</string>
+    <string name="groups_load_error">Impossible d\'afficher tes groupes pour le moment. Quitte cet écran puis reviens pour réessayer.</string>
 
     <!-- Dialogue « Rejoindre avec un code ». -->
     <string name="groups_code_dialog_title">Rejoindre avec un code</string>
@@ -102,11 +102,13 @@
     <string name="group_member_confirm">Confirmer</string>
     <string name="group_member_role_updated">Rôle mis à jour</string>
     <string name="group_member_removed">Membre retiré du groupe</string>
-    <string name="group_members_empty">Les membres du groupe apparaîtront ici.</string>
+    <string name="group_members_empty">Aucun membre à afficher. Partage le code d\'invitation pour faire venir tes amis.</string>
+    <string name="group_members_loading">Chargement des membres</string>
 
     <!-- Onglet Événements. -->
     <string name="group_events_empty_title">Aucun événement pour ce groupe</string>
-    <string name="group_events_empty_body">Les sorties et les car meets partagés avec ce groupe apparaîtront ici.</string>
+    <string name="group_events_empty_body">Crée une sortie ou un car meet depuis l\'accueil et partage-le avec ce groupe pour le retrouver ici.</string>
+    <string name="group_events_loading">Chargement des événements</string>
     <string name="group_events_type_sortie">Sortie</string>
     <string name="group_events_type_car_meet">Car meet</string>
     <string name="group_events_cancelled">Annulé</string>

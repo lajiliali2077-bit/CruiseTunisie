@@ -6,6 +6,8 @@
     <string name="chat_yesterday">Hier</string>
     <string name="chat_empty_title">Pas encore de message</string>
     <string name="chat_empty_body">Lance la conversation : un point de rendez-vous, une photo ou un vocal.</string>
+    <string name="chat_load_error_title">Messages indisponibles</string>
+    <string name="chat_load_error_body">Le chat n\'a pas pu être chargé. Quitte l\'onglet puis reviens pour réessayer.</string>
     <string name="chat_image_description">Photo envoyée par %1$s</string>
     <string name="chat_image_description_mine">Photo que tu as envoyée</string>
 

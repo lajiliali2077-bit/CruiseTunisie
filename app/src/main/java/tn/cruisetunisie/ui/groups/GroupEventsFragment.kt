@@ -37,6 +37,7 @@ class GroupEventsFragment : BaseFragment<FragmentGroupEventsBinding>(FragmentGro
         super.onViewCreated(view, savedInstanceState)
         binding.eventsList.adapter = adapter
         viewModel.events.collectWithLifecycle { events ->
+            binding.eventsLoading.isVisible = events == null
             if (events == null) return@collectWithLifecycle
             adapter.submitList(events)
             binding.eventsEmpty.isVisible = events.isEmpty()

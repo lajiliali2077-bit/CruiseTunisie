@@ -36,4 +36,4 @@ fun Fragment.hideKeyboard() {
 }
 
 /** One decimal, French formatting: 12.5 -> "12,5". */
-fun Double.format1(): String = String.format(Locale.FRANCE, "%.1f", this)
+fun Double.format1(): String = String.format(Locale.FRANCE, "%,.1f", this)

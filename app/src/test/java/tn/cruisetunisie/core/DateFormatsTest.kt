@@ -1,9 +1,13 @@
 package tn.cruisetunisie.core
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.text.DecimalFormatSymbols
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.util.Locale
 
 class DateFormatsTest {
 
@@ -22,6 +26,35 @@ class DateFormatsTest {
         assertEquals("0,3", DateFormats.formatKm(0.25))
         assertEquals("118,4", DateFormats.formatKm(118.42))
         assertEquals("12,5", 12.5.format1())
+    }
+
+    /** Grouping separator exactly as Locale.FRANCE produces it (no-break or narrow no-break space). */
+    private val sep: Char = DecimalFormatSymbols(Locale.FRANCE).groupingSeparator
+
+    @Test fun formatKm_groupsThousandsTheFrenchWay() {
+        assertEquals("10${sep}415,9", DateFormats.formatKm(10_415.94))
+        assertEquals("1${sep}000", DateFormats.formatKm(1_000.0))
+        assertEquals("999,9", DateFormats.formatKm(999.94))
+        assertEquals("1${sep}234${sep}567,8", DateFormats.formatKm(1_234_567.8))
+        assertEquals("10${sep}415,9", 10_415.94.format1())
+    }
+
+    @Test fun formatKm_separatorIsANonBreakingSpace() {
+        assertTrue(sep == ' ' || sep == ' ')
+        assertFalse(DateFormats.formatKm(10_415.94).contains(' '))
+    }
+
+    @Test fun distance_smallValuesAreInMetres() {
+        assertEquals(DateFormats.Distance.Meters(340), DateFormats.distance(0.343))
+        assertEquals(DateFormats.Distance.Meters(0), DateFormats.distance(0.0))
+        assertEquals(DateFormats.Distance.Meters(0), DateFormats.distance(-2.0))
+        assertEquals(DateFormats.Distance.Meters(990), DateFormats.distance(0.994))
+    }
+
+    @Test fun distance_fromOneKilometreIsInKilometres() {
+        assertEquals(DateFormats.Distance.Km("1"), DateFormats.distance(0.996))
+        assertEquals(DateFormats.Distance.Km("12,5"), DateFormats.distance(12.46))
+        assertEquals(DateFormats.Distance.Km("10${sep}415,9"), DateFormats.distance(10_415.94))
     }
 
     @Test fun agoBoundaries() {

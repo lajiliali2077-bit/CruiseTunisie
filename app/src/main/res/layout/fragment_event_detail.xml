@@ -260,6 +260,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_detail_route"
                             app:tint="?attr/colorOnSurface" />
                     </com.google.android.material.card.MaterialCardView>
@@ -304,6 +305,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_detail_call"
                             app:tint="?attr/colorOnSurface" />
                     </com.google.android.material.card.MaterialCardView>
@@ -348,6 +350,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_detail_sms"
                             app:tint="?attr/colorOnSurface" />
                     </com.google.android.material.card.MaterialCardView>
@@ -392,6 +395,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_group_share"
                             app:tint="?attr/colorOnSurface" />
                     </com.google.android.material.card.MaterialCardView>
@@ -436,6 +440,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_detail_calendar"
                             app:tint="?attr/colorOnSurface" />
                     </com.google.android.material.card.MaterialCardView>
@@ -690,17 +695,36 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:contentDescription="@string/event_detail_loading"
         android:indeterminate="true" />
 
-    <TextView
-        android:id="@+id/notFoundText"
+    <!-- État introuvable ou erreur de chargement (avec « Réessayer » quand le réseau a échoué). -->
+    <LinearLayout
+        android:id="@+id/notFoundGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         android:paddingHorizontal="@dimen/screen_gutter"
-        android:text="@string/event_detail_not_found"
-        android:textAppearance="@style/TextAppearance.Cruise.Body"
-        android:textColor="?attr/colorTextSecondary"
-        android:visibility="gone" />
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/notFoundText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/event_detail_not_found"
+            android:textAppearance="@style/TextAppearance.Cruise.Body"
+            android:textColor="?attr/colorTextSecondary" />
+
+        <Button
+            android:id="@+id/notFoundRetry"
+            style="@style/Widget.Cruise.Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/retry"
+            android:visibility="gone" />
+    </LinearLayout>
 </FrameLayout>

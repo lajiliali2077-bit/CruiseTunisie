@@ -30,6 +30,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private val adapter = eventAdapter { event -> openEvent(event.id) }
 
+    // Latest values of the three streams that decide the empty / error / loading area.
+    private var lastUi: HomeViewModel.HomeUi? = null
+    private var isRefreshing = false
+    private var refreshError: Int? = null
+    private var emptyShowsRetry = false
+
     private val locationPermission = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { result ->
@@ -67,8 +73,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             }
             filtersButton.setOnClickListener { openFilters() }
             emptyResetButton.setOnClickListener {
-                searchInput.text = null
-                viewModel.resetFilters()
+                if (emptyShowsRetry) {
+                    viewModel.refresh()
+                } else {
+                    searchInput.text = null
+                    viewModel.resetFilters()
+                }
             }
             createEventFab.setOnClickListener { createEvent() }
         }
@@ -77,13 +87,22 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             binding.greeting.text = if (name == null) getString(R.string.home_greeting_anonymous) else getString(R.string.home_greeting, name)
         }
         viewModel.ui.collectWithLifecycle(::render)
-        viewModel.refreshing.collectWithLifecycle { binding.homeRefresh.isRefreshing = it }
+        viewModel.refreshing.collectWithLifecycle {
+            binding.homeRefresh.isRefreshing = it
+            isRefreshing = it
+            renderEmptyState()
+        }
+        viewModel.refreshError.collectWithLifecycle {
+            refreshError = it
+            renderEmptyState()
+        }
         viewModel.messages.collectWithLifecycle { showMessage(it) }
 
         setUpLocation()
     }
 
     private fun render(ui: HomeViewModel.HomeUi?): Unit = with(binding) {
+        lastUi = ui
         if (ui == null) return@with
         adapter.submitList(ui.items.map { EventRow(it, ui.units) })
 
@@ -100,14 +119,39 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             getString(R.string.home_filters_active, ui.activeFilters)
         }
 
-        val empty = ui.items.isEmpty()
-        emptyCard.isVisible = empty
-        if (empty) {
-            val narrowed = ui.hasAnyEvent && (ui.activeFilters > 0 || ui.query.text.isNotBlank())
-            emptyTitle.setText(if (narrowed) R.string.home_empty_filtered_title else R.string.home_empty_title)
-            emptyBody.setText(if (narrowed) R.string.home_empty_filtered_body else R.string.home_empty_body)
-            emptyResetButton.isVisible = narrowed
+        renderEmptyState()
+    }
+
+    /**
+     * Area under the chips when the list is empty: hidden while the first refresh runs (the pull-to-refresh
+     * spinner is the loading state), an error with « Réessayer » when nothing is cached and the refresh failed,
+     * otherwise an invitation to create an event or to clear the filters.
+     */
+    private fun renderEmptyState(): Unit = with(binding) {
+        val ui = lastUi
+        val empty = ui != null && ui.items.isEmpty()
+        emptyCard.isVisible = empty && !isRefreshing
+        if (ui == null || !emptyCard.isVisible) return@with
+        val error = refreshError
+        val narrowed = ui.hasAnyEvent && (ui.activeFilters > 0 || ui.query.text.isNotBlank())
+        emptyShowsRetry = !ui.hasAnyEvent && error != null
+        when {
+            emptyShowsRetry -> {
+                emptyTitle.setText(R.string.home_error_title)
+                emptyBody.text = getString(error ?: R.string.error_generic)
+                emptyResetButton.setText(R.string.retry)
+            }
+            narrowed -> {
+                emptyTitle.setText(R.string.home_empty_filtered_title)
+                emptyBody.setText(R.string.home_empty_filtered_body)
+                emptyResetButton.setText(R.string.home_empty_reset)
+            }
+            else -> {
+                emptyTitle.setText(R.string.home_empty_title)
+                emptyBody.setText(R.string.home_empty_body)
+            }
         }
+        emptyResetButton.isVisible = emptyShowsRetry || narrowed
     }
 
     private fun openFilters() {

@@ -2,6 +2,7 @@
 <!-- Détail d'un événement (SPEC §5.3). Français uniquement. -->
 <resources>
     <string name="event_detail_back">Retour</string>
+    <string name="event_detail_loading">Chargement de l\'événement</string>
     <string name="event_detail_not_found">Événement introuvable. Il a peut-être été supprimé, ou tu n\'y as pas accès.</string>
 
     <!-- Carte -->

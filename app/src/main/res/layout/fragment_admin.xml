@@ -170,6 +170,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_12"
+                            android:id="@+id/reportsEmptyTitle"
                             android:text="@string/admin_reports_empty_title"
                             android:textAppearance="@style/TextAppearance.Cruise.Title"
                             android:textColor="?attr/colorOnSurface" />
@@ -178,6 +179,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_8"
+                            android:id="@+id/reportsEmptyBody"
                             android:text="@string/admin_reports_empty_body"
                             android:textAppearance="@style/TextAppearance.Cruise.Body"
                             android:textColor="?attr/colorTextSecondary" />

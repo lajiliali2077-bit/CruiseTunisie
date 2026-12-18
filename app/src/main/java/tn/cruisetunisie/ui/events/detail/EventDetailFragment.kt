@@ -80,6 +80,7 @@ class EventDetailFragment : BaseFragment<FragmentEventDetailBinding>(FragmentEve
             participantsList.adapter = participantAdapter
             joinButton.setOnClickListener { viewModel.join() }
             leaveButton.setOnClickListener { viewModel.leave() }
+            notFoundRetry.setOnClickListener { viewModel.retry() }
             startButton.setOnClickListener { onStartButton() }
             actionRoute.setOnClickListener { openNavigation() }
             actionCall.setOnClickListener { currentEvent()?.organizerPhone?.let { launch(EventIntents.dial(it)) } }
@@ -134,8 +135,13 @@ class EventDetailFragment : BaseFragment<FragmentEventDetailBinding>(FragmentEve
 
     private fun render(ui: EventDetailViewModel.DetailUi, busy: Boolean): Unit = with(binding) {
         val event = ui.event
-        detailLoading.isVisible = !ui.loaded
-        notFoundText.isVisible = ui.loaded && event == null
+        val waiting = !ui.loaded || (event == null && ui.fetching)
+        detailLoading.isVisible = waiting
+        notFoundGroup.isVisible = !waiting && event == null
+        if (event == null && !waiting) {
+            notFoundText.setText(ui.fetchError ?: R.string.event_detail_not_found)
+            notFoundRetry.isVisible = ui.fetchError != null
+        }
         detailScroll.isVisible = event != null
         bottomBar.isVisible = event != null
         renderMenu(ui)

@@ -17,20 +17,25 @@
     <string name="friends_ago_just_now">À l\'instant</string>
     <plurals name="friends_ago_minutes">
         <item quantity="one">Il y a %d min</item>
+        <item quantity="many">Il y a %d min</item>
         <item quantity="other">Il y a %d min</item>
     </plurals>
     <plurals name="friends_ago_hours">
         <item quantity="one">Il y a %d heure</item>
+        <item quantity="many">Il y a %d heures</item>
         <item quantity="other">Il y a %d heures</item>
     </plurals>
     <plurals name="friends_ago_days">
         <item quantity="one">Il y a %d jour</item>
+        <item quantity="many">Il y a %d jours</item>
         <item quantity="other">Il y a %d jours</item>
     </plurals>
     <string name="friends_ago_unknown">Pas encore actif</string>
     <string name="friends_empty_title">Ta bande est encore vide</string>
     <string name="friends_empty_body">Cherche un pseudo dans l\'onglet Rechercher et envoie ta première demande.</string>
     <string name="friends_empty_action">Trouver des amis</string>
+    <string name="friends_loading">Chargement de tes amis</string>
+    <string name="friends_load_error">Impossible d\'afficher tes amis pour le moment. Ferme puis rouvre cet écran pour réessayer.</string>
     <string name="friends_filter_empty">Aucun ami ne correspond à « %1$s ».</string>
     <string name="friends_avatar_description">Photo de profil de %1$s</string>
 
@@ -43,14 +48,14 @@
     <string name="friends_action_decline">Refuser</string>
     <string name="friends_action_cancel">Annuler</string>
     <string name="friends_requests_empty_title">Aucune demande en attente</string>
-    <string name="friends_requests_empty_body">Quand quelqu\'un voudra rouler avec toi, sa demande arrivera ici.</string>
+    <string name="friends_requests_empty_body">Ajoute des pilotes depuis l\'onglet Rechercher : leurs réponses et tes nouvelles demandes s\'afficheront ici.</string>
 
     <!-- Recherche -->
     <string name="friends_search_hint">Pseudo</string>
     <string name="friends_search_prefix" translatable="false">\@</string>
     <string name="friends_search_helper">Au moins 2 caractères</string>
     <string name="friends_search_idle">Tape le pseudo d\'un pilote pour l\'ajouter à tes amis.</string>
-    <string name="friends_search_empty">Personne ne porte ce pseudo pour l\'instant.</string>
+    <string name="friends_search_empty">Aucun pilote ne porte ce pseudo. Vérifie l\'orthographe ou essaie le début du pseudo.</string>
     <string name="friends_action_add">Ajouter</string>
     <string name="friends_action_sent">Demande envoyée</string>
     <string name="friends_action_friend">Ami</string>

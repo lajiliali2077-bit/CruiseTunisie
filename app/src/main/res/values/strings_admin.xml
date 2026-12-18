@@ -31,7 +31,7 @@
     <string name="admin_report_dismissed">Signalement rejeté.</string>
     <string name="admin_report_target_missing">Ce contenu n\'est plus disponible sur cet appareil.</string>
     <string name="admin_reports_empty_title">Aucun signalement en attente</string>
-    <string name="admin_reports_empty_body">La communauté est calme. Les nouveaux signalements apparaîtront ici, du plus ancien au plus récent.</string>
+    <string name="admin_reports_empty_body">Les nouveaux signalements apparaîtront ici, du plus ancien au plus récent. Tire vers le bas pour actualiser.</string>
     <string name="admin_ago_just_now">à l\'instant</string>
     <plurals name="admin_ago_minutes">
         <item quantity="one">il y a %d min</item>
@@ -56,7 +56,7 @@
     <string name="admin_member_username">\@%1$s</string>
     <string name="admin_member_banned">Banni</string>
     <string name="admin_member_admin">Admin</string>
-    <string name="admin_member_you">Vous</string>
+    <string name="admin_member_you">Toi</string>
     <string name="admin_member_ban">Bannir</string>
     <string name="admin_member_unban">Réactiver</string>
     <string name="admin_member_avatar">Photo de %1$s</string>
@@ -87,6 +87,8 @@
     <!-- Accès refusé et erreurs -->
     <string name="admin_blocked_title">Accès réservé</string>
     <string name="admin_blocked_body">Cet espace est réservé aux administrateurs de Cruise Tunisie.</string>
+    <string name="admin_error_load_title">Impossible de charger les signalements</string>
+    <string name="admin_error_load_body">Vérifie ta connexion, puis tire vers le bas pour réessayer.</string>
     <string name="admin_error_admin_only">Action réservée aux administrateurs.</string>
-    <string name="admin_error_cannot_ban">Impossible de bannir ce compte (administrateur ou vous-même).</string>
+    <string name="admin_error_cannot_ban">Impossible de bannir ce compte (administrateur ou toi-même).</string>
 </resources>

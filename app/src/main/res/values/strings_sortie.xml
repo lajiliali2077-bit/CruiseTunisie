@@ -25,10 +25,10 @@
     <string name="sortie_distance_km">%1$s km</string>
     <string name="sortie_distance_mi">%1$s mi</string>
     <plurals name="sortie_participants_visible">
-        <item quantity="one">%1$d participant visible</item>
-        <item quantity="other">%1$d participants visibles</item>
+        <item quantity="one">%1$d autre participant visible</item>
+        <item quantity="other">%1$d autres participants visibles</item>
     </plurals>
-    <string name="sortie_participants_none">Personne n\'est encore visible sur la carte.</string>
+    <string name="sortie_participants_none">Aucun autre participant visible pour l\'instant.</string>
     <string name="sortie_recenter">Me recentrer</string>
     <string name="sortie_me">Moi</string>
     <string name="sortie_map_description">Carte en direct du parcours et des participants</string>

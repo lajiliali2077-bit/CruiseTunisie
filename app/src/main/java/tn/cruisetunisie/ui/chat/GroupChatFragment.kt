@@ -156,6 +156,8 @@ class GroupChatFragment : BaseFragment<FragmentGroupChatBinding>(FragmentGroupCh
         val b = binding
         b.chatLoading.isVisible = state.loading
         b.chatEmpty.isVisible = !state.loading && state.items.isEmpty()
+        b.chatEmptyTitle.setText(if (state.loadError) R.string.chat_load_error_title else R.string.chat_empty_title)
+        b.chatEmptyBody.setText(if (state.loadError) R.string.chat_load_error_body else R.string.chat_empty_body)
 
         val list = b.chatList
         val lm = list.layoutManager as LinearLayoutManager

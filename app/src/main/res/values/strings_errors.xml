@@ -9,6 +9,6 @@
     <string name="error_user_disabled">Ce compte a été désactivé.</string>
     <string name="error_too_many_requests">Trop de tentatives. Réessaie dans quelques minutes.</string>
     <string name="error_username_taken">Ce nom d\'utilisateur est déjà pris.</string>
-    <string name="error_banned">Votre compte est suspendu : lecture seule</string>
+    <string name="error_banned">Ton compte est suspendu : lecture seule.</string>
     <string name="error_not_found">Élément introuvable.</string>
 </resources>

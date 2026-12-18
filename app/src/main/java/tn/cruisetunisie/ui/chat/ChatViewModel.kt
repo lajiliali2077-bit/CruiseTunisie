@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -46,6 +47,8 @@ data class ChatUiState(
     val lastIsMine: Boolean = false,
     val lock: ComposerLock? = null,
     val upload: ChatUpload? = null,
+    /** Room could not be read: the screen shows an error instead of the empty state. */
+    val loadError: Boolean = false,
 )
 
 /**
@@ -90,6 +93,7 @@ class ChatViewModel(
             }
         }
         .flowOn(Dispatchers.Default)
+        .catch { emit(ChatUiState(loading = false, loadError = true)) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ChatUiState())
 
     private val _events = Channel<Int>(Channel.BUFFERED)
